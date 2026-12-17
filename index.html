@@ -831,9 +831,49 @@ function manage(){if(MG==='p')return mgBar()+photo();if(MG==='c')return mgBar()+
 <div class="c"><h2>송금 사유 관리</h2><div class="chips">${S.sr.map((x,i)=>ESR===i?`<span><input id="se" value="${esc(x).replace(/"/g,'&quot;')}"><button class="h" onclick="renameSR(${i})">저장</button><button class="h" onclick="ESR=null;draw()">취소</button></span>`:`<span>${esc(x)}<button onclick="ESR=${i};draw()" aria-label="${esc(x)} 이름 수정">✎</button><button onclick="delSR(${i})" aria-label="${esc(x)} 삭제">✕</button></span>`).join('')}</div><div class="f"><input id="sn-bk" placeholder="새 사유 (예: 적금)"><button class="h" onclick="addSR()">추가</button></div><p class="emp">사유 이름에 ‘투자’가 들어가면 ’${String(Y).slice(2)}년 종합의 투자액 누계에 더해져요. 이름을 고치면 입력한 송금 내역도 함께 바뀌어요.</p></div>`}
 function backup(){return `<div class="c"><h2>백업 · 복원</h2><p class="emp">데이터는 이 기기의 브라우저에만 저장돼요. 기기를 바꾸기 전에 아래 내용을 복사해 두세요.</p>
  <textarea id="bk">${esc(JSON.stringify(S))}</textarea><div class="f"><button onclick="restore()">붙여넣은 내용으로 복원</button></div></div>
+ <div class="c"><h2>GitHub 동기화</h2><p class="emp">가계부를 비공개 저장소에 올려 두면 다른 기기에서도 같은 데이터로 이어서 쓸 수 있어요. 저장소 이름·경로·토큰은 이 기기의 브라우저에만 저장되고, 가계부 데이터나 공개 저장소에는 들어가지 않아요.</p>
+ <div class="f"><input id="gh-repo" class="w" value="${gq(GS.repo||gDef().repo)}" placeholder="저장소 (예: tjddnd0329/asw-data)" oninput="ghCfg()" autocapitalize="off" autocorrect="off" spellcheck="false">
+ <input id="gh-path" class="w" value="${gq(GS.path||gDef().path)}" placeholder="파일 경로 (예: ledger26.json)" oninput="ghCfg()" autocapitalize="off" autocorrect="off" spellcheck="false">
+ <input id="gh-tok" class="w" type="password" value="${gq(GS.tok||'')}" placeholder="GitHub 토큰 (Contents 읽기·쓰기)" oninput="ghCfg()" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+ <button onclick="ghPull()">불러오기 (GitHub → 앱)</button><button class="h g" style="grid-column:1/3" onclick="ghPushTap(this)">올리기 (앱 → GitHub)</button>${ghBak()?'<button class="h g" style="grid-column:1/3" onclick="ghUndo()">불러오기 전 상태로 되돌리기</button>':''}</div>
+ <p class="emp">${ghWhen()}</p><p class="emp">토큰은 GitHub → Settings → Developer settings → Personal access tokens에서 만들어 그 저장소의 Contents만 읽기·쓰기로 주세요. 올리기는 한 번 더 눌러야 실행되고, 불러오기 전 데이터는 이 기기에 따로 보관돼요.</p></div>
  <div class="c"><h2>임시 데이터</h2><p class="emp">1~11월을 예시 금액으로 채워요. 지금 1~11월에 입력한 내용은 덮어써지고, 넣기 전 상태는 따로 보관돼요.</p><div class="f"><button class="h" onclick="seedTap(this)">1~11월 임시 데이터 넣기</button><button class="h g" onclick="unseed()">넣기 전으로 되돌리기</button></div></div>
  <div class="c"><h2>키즈룸 임시 데이터</h2><p class="emp">1~11월 키즈룸에만 예시 내역을 몇 줄씩 넣어요 (네이버 매출·고정 지출·매대·예약). 가계부의 다른 내용은 그대로예요. 위의 ‘넣기 전으로 되돌리기’로 취소할 수 있어요.</p><div class="f"><button class="h" style="grid-column:1/3" onclick="seedKTap(this)">키즈룸 임시 데이터 넣기</button></div></div>
  <div class="c"><h2>예약 임시 데이터</h2><p class="emp">1~12월 예약 캘린더에만 예시 예약(시간·이름·인원)과 청소 일정을 하루 0~6건씩 넣어요. 위의 ‘넣기 전으로 되돌리기’로 취소할 수 있어요.</p><div class="f"><button class="h" style="grid-column:1/3" onclick="seedRVTap(this)">예약 임시 데이터 넣기</button></div></div>`}
+/* ===== GitHub 동기화: 저장소·경로·토큰은 이 기기 브라우저(localStorage)에만, 가계부 데이터(S)에는 넣지 않아요 ===== */
+const GKEY='ledger26_gh_sync';let GS={};try{GS=JSON.parse(localStorage.getItem(GKEY))||{}}catch(e){GS={}}
+const gDef=()=>({repo:'tjddnd0329/asw-data',path:'ledger26.json'});
+const gq=v=>esc(String(v==null?'':v)).replace(/"/g,'&quot;');
+const ghSav=()=>{try{localStorage.setItem(GKEY,JSON.stringify(GS))}catch(e){}};
+const gv=k=>{const el=$('#gh-'+k);return el?String(el.value||'').trim():String(GS[k]||'').trim()};
+function ghCfg(){const d=gDef();GS.repo=gv('repo')||GS.repo||d.repo;GS.path=gv('path')||GS.path||d.path;GS.tok=gv('tok')||GS.tok||'';ghSav();return{repo:GS.repo,path:GS.path,tok:GS.tok}}
+const b64e=s=>{const u=new TextEncoder().encode(s);let b='';for(let i=0;i<u.length;i+=32768)b+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(b)};
+const b64d=s=>{const x=atob(String(s||'').replace(/\s/g,''));const u=new Uint8Array(x.length);for(let i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return new TextDecoder('utf-8').decode(u)};
+const ghUrl=c=>'https://api.github.com/repos/'+c.repo+'/contents/'+String(c.path||'').split('/').filter(Boolean).map(encodeURIComponent).join('/');
+async function ghReq(c,method,body){const r=await fetch(ghUrl(c),{method:method||'GET',cache:'no-store',headers:{Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',Authorization:'Bearer '+c.tok,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});let j=null;try{j=await r.json()}catch(e){}return{s:r.status,ok:r.ok,j:j}}
+const ghErr=(s,j,w)=>s===401?'토큰이 올바르지 않아요. GitHub에서 토큰을 다시 확인해 주세요':s===403?'권한이 없거나 요청 한도를 넘었어요. 토큰에 그 저장소의 Contents 읽기·쓰기 권한이 있는지 확인해 주세요':s===404?w==='pull'?'GitHub에 그 파일이 없어요. 저장소·경로를 확인하거나 먼저 ‘올리기’를 해 주세요':'저장소를 찾지 못했어요. 저장소 이름과 토큰 권한을 확인해 주세요':s===409||s===422?'GitHub 쪽 내용이 그사이 바뀌었어요. 잠시 뒤 다시 시도해 주세요':'GitHub에서 처리하지 못했어요 ('+s+')'+(j&&j.message?' · '+j.message:'');
+const ghStamp=()=>{const d=new Date();return d.getFullYear()+'-'+pd(d.getMonth()+1)+'-'+pd(d.getDate())+' '+pd(d.getHours())+':'+pd(d.getMinutes())};
+const ghWhen=()=>{if(!GS.at)return '아직 GitHub과 주고받은 적이 없어요';const d=new Date(GS.at);if(isNaN(d.getTime()))return '';return '마지막 동기화: '+(d.getMonth()+1)+'월 '+d.getDate()+'일 '+pd(d.getHours())+':'+pd(d.getMinutes())+' · '+(GS.dir==='push'?'올리기':'불러오기')};
+const ghBak=()=>{try{return !!localStorage.getItem(GKEY+'_bak')}catch(e){return false}};
+function ghRead(o){o.pm=o.pm||PM0.slice();o.sr=o.sr||SR0.slice();S=o;Y=S.yr||2026;S.Y=S.Y||{};S.yr=Y;ivFix();save();draw()}
+async function ghPull(){const c=ghCfg();if(!c.tok)return msg('GitHub 토큰을 입력해 주세요');
+ let r;try{r=await ghReq(c)}catch(e){return msg('GitHub에 연결하지 못했어요. 인터넷 연결을 확인해 주세요')}
+ if(!r.ok)return msg(ghErr(r.s,r.j,'pull'));
+ if(!r.j||!r.j.content)return msg('GitHub 파일이 비어 있어요. 먼저 ‘올리기’로 데이터를 올려 주세요');
+ let o;try{o=JSON.parse(b64d(r.j.content))}catch(e){return msg('GitHub 파일을 읽지 못했어요. 가계부 데이터 파일이 맞는지 확인해 주세요')}
+ if(!o||!o.m)return msg('GitHub 파일이 가계부 데이터가 아니에요. 파일 경로를 확인해 주세요');
+ try{localStorage.setItem(GKEY+'_bak',JSON.stringify(S))}catch(e){}
+ GS.at=new Date().toISOString();GS.dir='pull';GS.sha=r.j.sha||'';ghSav();
+ ghRead(o);msg('GitHub에서 가계부를 불러왔어요')}
+async function ghPush(){const c=ghCfg();if(!c.tok)return msg('GitHub 토큰을 입력해 주세요');
+ let cur;try{cur=await ghReq(c)}catch(e){return msg('GitHub에 연결하지 못했어요. 인터넷 연결을 확인해 주세요')}
+ let sha='';if(cur.ok&&cur.j&&cur.j.sha)sha=cur.j.sha;else if(cur.s!==404)return msg(ghErr(cur.s,cur.j,'push'));
+ const body={message:'가계부 데이터 동기화 '+ghStamp(),content:b64e(JSON.stringify(S,null,2))};if(sha)body.sha=sha;
+ let r;try{r=await ghReq(c,'PUT',body)}catch(e){return msg('GitHub에 올리지 못했어요. 인터넷 연결을 확인해 주세요')}
+ if(!r.ok)return msg(ghErr(r.s,r.j,'push'));
+ GS.at=new Date().toISOString();GS.dir='push';GS.sha=(r.j&&r.j.content&&r.j.content.sha)||sha;ghSav();draw();msg('GitHub에 올렸어요')}
+function ghPushTap(el){if(!el.dataset.ok){el.dataset.ok=1;el.textContent='한 번 더 누르면 GitHub 파일을 지금 화면 데이터로 덮어써요';setTimeout(()=>{if(el.isConnected){delete el.dataset.ok;el.textContent='올리기 (앱 → GitHub)'}},3000);return}ghPush()}
+function ghUndo(){try{const o=JSON.parse(localStorage.getItem(GKEY+'_bak'));if(!o||!o.m)throw 0;ghRead(o);msg('GitHub에서 불러오기 전 상태로 되돌렸어요')}catch(e){msg('되돌릴 데이터가 없거나 되돌리지 못했어요')}}
 function seedKTap(el){if(!el.dataset.ok){el.dataset.ok=1;el.textContent='한 번 더 누르면 1~11월 키즈룸 내역을 덮어써요';setTimeout(()=>{delete el.dataset.ok;el.textContent='키즈룸 임시 데이터 넣기'},3000);return}seedK()}
 function seedK(){const R=(a,b)=>a+Math.random()*(b-a),RI=(a,b)=>Math.floor(R(a,b+1)),rd=(x,u)=>Math.round(x/u)*u,pick=a=>a[RI(0,a.length-1)];
  const days=(m,k)=>{const now=new Date(),dim=new Date(Y,m,0).getDate(),mx=(now.getFullYear()===Y&&now.getMonth()+1===m)?Math.max(1,now.getDate()):dim;return [...Array(k)].map(()=>RI(1,mx)).sort((a,b)=>a-b).map(d=>Y+'-'+pd(m)+'-'+pd(d))};
