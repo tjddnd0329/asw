@@ -835,8 +835,9 @@ function backup(){return `<div class="c"><h2>백업 · 복원</h2><p class="emp"
  <div class="f"><input id="gh-repo" class="w" value="${gq(GS.repo||gDef().repo)}" placeholder="저장소 (예: tjddnd0329/asw-data)" oninput="ghCfg()" autocapitalize="off" autocorrect="off" spellcheck="false">
  <input id="gh-path" class="w" value="${gq(GS.path||gDef().path)}" placeholder="파일 경로 (예: ledger26.json)" oninput="ghCfg()" autocapitalize="off" autocorrect="off" spellcheck="false">
  <input id="gh-tok" class="w" type="password" value="${gq(GS.tok||'')}" placeholder="GitHub 토큰 (Contents 읽기·쓰기)" oninput="ghCfg()" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
- <button onclick="ghPull()">불러오기 (GitHub → 앱)</button><button class="h g" style="grid-column:1/3" onclick="ghPushTap(this)">올리기 (앱 → GitHub)</button>${ghBak()?'<button class="h g" style="grid-column:1/3" onclick="ghUndo()">불러오기 전 상태로 되돌리기</button>':''}</div>
- <p class="emp">${ghWhen()}</p><p class="emp">토큰은 GitHub → Settings → Developer settings → Personal access tokens에서 만들어 그 저장소의 Contents만 읽기·쓰기로 주세요. 올리기는 한 번 더 눌러야 실행되고, 불러오기 전 데이터는 이 기기에 따로 보관돼요.</p></div>
+ <button onclick="ghPull()">불러오기 (GitHub → 앱)</button><button class="h g" style="grid-column:1/3" onclick="ghPushTap(this)">올리기 (앱 → GitHub)</button>
+ <button class="h g" style="grid-column:1/3" onclick="ghAutoTog()" aria-pressed="${ghAutoOn()}">앱 열 때 자동 불러오기: ${ghAutoOn()?'켜짐 ●':'꺼짐 ○'}</button>${ghBak()?'<button class="h g" style="grid-column:1/3" onclick="ghUndo()">불러오기 전 상태로 되돌리기</button>':''}</div>
+ <p class="emp">${ghWhen()}</p><p class="emp">토큰은 GitHub → Settings → Developer settings → Personal access tokens에서 만들어 그 저장소의 Contents만 읽기·쓰기로 주세요. 올리기는 한 번 더 눌러야 실행되고, 불러오기 전 데이터는 이 기기에 따로 보관돼요. 앱을 열 때 GitHub에 새 내용이 있으면 자동으로 불러와요.</p></div>
  <div class="c"><h2>임시 데이터</h2><p class="emp">1~11월을 예시 금액으로 채워요. 지금 1~11월에 입력한 내용은 덮어써지고, 넣기 전 상태는 따로 보관돼요.</p><div class="f"><button class="h" onclick="seedTap(this)">1~11월 임시 데이터 넣기</button><button class="h g" onclick="unseed()">넣기 전으로 되돌리기</button></div></div>
  <div class="c"><h2>키즈룸 임시 데이터</h2><p class="emp">1~11월 키즈룸에만 예시 내역을 몇 줄씩 넣어요 (네이버 매출·고정 지출·매대·예약). 가계부의 다른 내용은 그대로예요. 위의 ‘넣기 전으로 되돌리기’로 취소할 수 있어요.</p><div class="f"><button class="h" style="grid-column:1/3" onclick="seedKTap(this)">키즈룸 임시 데이터 넣기</button></div></div>
  <div class="c"><h2>예약 임시 데이터</h2><p class="emp">1~12월 예약 캘린더에만 예시 예약(시간·이름·인원)과 청소 일정을 하루 0~6건씩 넣어요. 위의 ‘넣기 전으로 되돌리기’로 취소할 수 있어요.</p><div class="f"><button class="h" style="grid-column:1/3" onclick="seedRVTap(this)">예약 임시 데이터 넣기</button></div></div>`}
@@ -855,7 +856,24 @@ const ghErr=(s,j,w)=>s===401?'토큰이 올바르지 않아요. GitHub에서 토
 const ghStamp=()=>{const d=new Date();return d.getFullYear()+'-'+pd(d.getMonth()+1)+'-'+pd(d.getDate())+' '+pd(d.getHours())+':'+pd(d.getMinutes())};
 const ghWhen=()=>{if(!GS.at)return '아직 GitHub과 주고받은 적이 없어요';const d=new Date(GS.at);if(isNaN(d.getTime()))return '';return '마지막 동기화: '+(d.getMonth()+1)+'월 '+d.getDate()+'일 '+pd(d.getHours())+':'+pd(d.getMinutes())+' · '+(GS.dir==='push'?'올리기':'불러오기')};
 const ghBak=()=>{try{return !!localStorage.getItem(GKEY+'_bak')}catch(e){return false}};
+const ghCur=()=>{const d=gDef();return{repo:String(GS.repo||d.repo).trim(),path:String(GS.path||d.path).trim(),tok:String(GS.tok||'').trim()}};
+const ghAutoOn=()=>GS.auto!==false;
+function ghAutoTog(){GS.auto=!ghAutoOn();ghSav();draw();msg('앱 열 때 자동 불러오기를 '+(ghAutoOn()?'켰어요':'껐어요'))}
 function ghRead(o){o.pm=o.pm||PM0.slice();o.sr=o.sr||SR0.slice();S=o;Y=S.yr||2026;S.Y=S.Y||{};S.yr=Y;ivFix();save();draw()}
+let ghAutoBusy=false;
+async function ghAutoPull(){if(!ghAutoOn()||ghAutoBusy)return;const c=ghCur();if(!c.tok||!c.repo||!c.path)return;
+ ghAutoBusy=true;const before=JSON.stringify(S),sha0=GS.sha||'';
+ try{let r;try{r=await ghReq(c)}catch(e){return}
+  if(!r.ok||!r.j||!r.j.sha)return;
+  const sha=r.j.sha;if(sha===sha0)return;
+  if(JSON.stringify(S)!==before||(GS.sha||'')!==sha0)return;
+  const ae=document.activeElement,tg=ae&&ae.tagName;if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT')return;
+  if(!r.j.content)return;
+  let o;try{o=JSON.parse(b64d(r.j.content))}catch(e){return}
+  if(!o||!o.m)return;
+  try{localStorage.setItem(GKEY+'_bak',JSON.stringify(S))}catch(e){}
+  GS.at=new Date().toISOString();GS.dir='pull';GS.sha=sha;ghSav();
+  ghRead(o);msg('GitHub에서 최신 내역을 불러왔어요')}finally{ghAutoBusy=false}}
 async function ghPull(){const c=ghCfg();if(!c.tok)return msg('GitHub 토큰을 입력해 주세요');
  let r;try{r=await ghReq(c)}catch(e){return msg('GitHub에 연결하지 못했어요. 인터넷 연결을 확인해 주세요')}
  if(!r.ok)return msg(ghErr(r.s,r.j,'pull'));
@@ -1185,6 +1203,8 @@ function quickAdd(){try{const q=new URLSearchParams(location.search);if(![...q.k
  srt(d[k]);M=m;T='a';B=k==='pay'?'p':k==='ex'?'x':'l';save();
  const L={liv:'환급',ex:'추가 지출',pay:'고정비'};setTimeout(()=>msg(n(e.a)+' '+(e.n||'')+' · '+L[k]+'에 기록했어요'),300)}catch(err){}}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+const ghQ=location.search.length>1;
 quickAdd();
 draw();
+if(!ghQ)ghAutoPull();
 </script></body></html>
