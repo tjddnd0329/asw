@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 가계부 v1.2.1 (2026-12-21) -->
+<!-- 가계부 v1.2.2 (2026-12-21) -->
 <html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -340,7 +340,7 @@ function dataTab(){const X=S.xs=Object.assign({s:1,p:1,l:1,e:1,k:1,o:1},S.xs||{}
 function togG(id){const a=S.gx=S.gx||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 function togY(id){const a=S.yh=S.yh||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 const ghQ=location.search.length>1;
-const APP_VER='1.2.1',APP_DATE='2026-12-21';
+const APP_VER='1.2.2',APP_DATE='2026-12-21';
 const save=()=>{try{S.ver=APP_VER;localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const blank=()=>({a:0,n:'',d:'',p:''});
 const D=m=>{const x=S.m[m]||(S.m[m]={sal:0,extra:0,liv0:700000,hw:0,he:0,pay:[],liv:[],ex:[],kd:[]});if(!x.pi){while(x.pay.length<10)x.pay.push(blank());x.pi=1}if(!x.xi)x.xi=x.extra?[{n:'',a:x.extra}]:[];if(!x.zi)x.zi=x.zb?[{n:'',a:x.zb}]:[];if(!x.oi)x.oi=x.ob?[{n:'',a:x.ob}]:[];if(!x.bi)x.bi=[];if(!x.si)x.si=x.os?[{r:'',a:x.os}]:[];return x};
@@ -909,9 +909,9 @@ function grossAt(as,m,c){const inv=flowAt(as,m),op=as.op||{};
  if(c==='st'){const k=lastK(as.px,m),p=k?as.px[k]:op.p,f=fxAt(as,m);if(p==null||p===''||!f)return inv;return shAt(as,m)*p*f}
  if(c==='re'){const k=lastK(as.px,m);return k?as.px[k]:(has(op,'v')?op.v:inv+dbAt(as,m))}
  const lp=lastK(as.px,m);if(lp)return as.px[lp]+inv-flowAt(as,lp);if(has(op,'v'))return op.v+inv-opInv(as);return inv}
-const netAt=(as,m,c)=>grossAt(as,m,c)-(c==='re'?dbAt(as,m):0)+(c==='st'?0:cashAt(as,m));
-function ivSer(ks){const as=ks.flatMap(k=>S.iv[k].map(a=>[a,k]));let L=0;(ks.includes('st')?[[{tx:S.iv.sa.tx},'sa']]:[]).concat(as).forEach(([a,k])=>{a.tx.forEach(x=>{const m=iM(x.d);if(m<=12)L=Math.max(L,m)});for(let q=1;q<=12;q++)if(has(a.px,q)||has(a.db,q))L=Math.max(L,q)});
- const inv=[],val=[],debt=[];for(let m=1;m<=12;m++){if(m>L){inv.push(null);val.push(null);debt.push(null)}else{{const sa=ks.includes('st')?saSt(m):{p:0,c:0};inv.push(as.reduce((s,[a,k])=>s+(k==='st'?0:invAt(a,m)),0)+sa.p);val.push(as.reduce((s,[a,k])=>s+netAt(a,m,k),0)+sa.c)}debt.push(as.reduce((s,[a,k])=>s+(k==='re'?dbAt(a,m):0),0))}}return{inv,val,debt,L}}
+const netAt=(as,m,c)=>grossAt(as,m,c)-(c==='re'?dbAt(as,m):0)+(c==='re'?cashAt(as,m):0);
+function ivSer(ks){const as=ks.flatMap(k=>S.iv[k].map(a=>[a,k]));let L=0;['st','co'].filter(c=>ks.includes(c)).map(c=>[{tx:S.iv[AK[c]].tx},'acct']).concat(as).forEach(([a,k])=>{a.tx.forEach(x=>{const m=iM(x.d);if(m<=12)L=Math.max(L,m)});for(let q=1;q<=12;q++)if(has(a.px,q)||has(a.db,q))L=Math.max(L,q)});
+ const inv=[],val=[],debt=[];for(let m=1;m<=12;m++){if(m>L){inv.push(null);val.push(null);debt.push(null)}else{{const sa=['st','co'].filter(c=>ks.includes(c)).map(c=>saSt(m,c)).reduce((u,v)=>({p:u.p+v.p,c:u.c+v.c}),{p:0,c:0});inv.push(as.reduce((s,[a,k])=>s+(k==='re'?invAt(a,m):0),0)+sa.p);val.push(as.reduce((s,[a,k])=>s+netAt(a,m,k),0)+sa.c)}debt.push(as.reduce((s,[a,k])=>s+(k==='re'?dbAt(a,m):0),0))}}return{inv,val,debt,L}}
 const ivRate=(g,b)=>b>0?(g>=0?'+':'')+(g/b*100).toFixed(1)+'%':'-';
 const nn=(x,s)=>(s&&x>0?'+':'')+Math.round(x).toLocaleString('ko-KR');
 const sg=x=>(x>0?'+':'')+n(x);
@@ -943,24 +943,24 @@ function invest(){let body='';
   <div class="c A"><h2>${M}월 자산별 현황</h2><table class="tb ivt"><tr><th>자산</th><th>원금(원)</th><th>평가(원)</th><th>손익(원)</th><th>수익률</th></tr>${rows}</table></div>
   ${ser.L?`<div class="c A"><h2>월별 합계</h2>${ivTable(ser)}</div>`:''}`}
  else{const c=VT,nm=VC.find(x=>x[0]===c)[1],as=S.iv[c],ser=ivSer([c]),re=c==='re';
-  body=`${ivMonths()}${ivTiles(ser,c)}${c==='st'?saCard()+ivAuto()+ivFxCard():''}<div class="c A"><h2>${nm} 증감 추이</h2>${ivChart(ser,re?'순자산':'평가 금액')}</div>
+  body=`${ivMonths()}${ivTiles(ser,c)}${c==='st'?saCard('st')+ivAuto()+ivFxCard():c==='co'?saCard('co'):''}<div class="c A"><h2>${nm} 증감 추이</h2>${ivChart(ser,re?'순자산':'평가 금액')}</div>
   ${as.map((a,i)=>ivAsset(c,a,i)).join('')||`<div class="c A"><div class="emp">아직 ${nm} 항목이 없어요. 아래에서 추가하세요.</div></div>`}
   <div class="c A"><h2>${nm} 항목 추가</h2><div class="f"><input class="w" id="ivn-${c}" placeholder="${c==='re'?'예: 강남 아파트':c==='st'?'종목 (예: 엔비디아, 삼성전자)':'예: 비트코인'}" onkeydown="if(event.key==='Enter')ivAdd('${c}')">${c==='st'?`<input class="w" id="ivk-st" autocapitalize="characters" placeholder="티커 (달러 종목, 예: NVDA)" aria-label="티커"><select class="w" id="ivc-st" aria-label="통화"><option value="USD">달러 종목 (환율 적용)</option><option value="KRW">원화 종목</option></select>`:''}<button onclick="ivAdd('${c}')">추가</button></div></div>
   ${ser.L?`<div class="c A"><h2>${nm} 월별 합계</h2>${ivTable(ser,re)}</div>`:''}`}
  return ivSub()+body}
-function ivAsset(c,a,i){const m=M,inv=c==='st'?flowAt(a,m):invAt(a,m),val=netAt(a,m,c),g=val-inv,open=VA[c]===i,usd=c==='st'&&a.cur!=='KRW',re=c==='re',st=c==='st';
+function ivAsset(c,a,i){const m=M,inv=c!=='re'?flowAt(a,m):invAt(a,m),val=netAt(a,m,c),g=val-inv,open=VA[c]===i,usd=c==='st'&&a.cur!=='KRW',re=c==='re',st=c==='st';
  let sub=`${M}월 원금 ${n(inv)}`;if(st){const sh=shAt(a,m);let uc=0,bq=0;a.tx.forEach(x=>{if(iM(x.d)<=m&&!x.k&&x.q>0){bq+=x.q;uc+=usd&&x.fx?x.a/x.fx:x.a}});sub=`${usd&&a.tk?esc(a.tk)+' · ':''}${num(sh)}주${usd?' · 달러':' · 원화'}${bq?` · 평균 매수가 ${usd?'$':''}${num(uc/bq)}${usd?'':'원'}`:''}`}
- else if(re){sub=`시세 ${n(grossAt(a,m,c))} · 부채 ${n(dbAt(a,m))}`}{const cs=c==='st'?0:cashAt(a,m);if(cs)sub+=` · 현금 ${n(cs)}`}
+ else if(re){sub=`시세 ${n(grossAt(a,m,c))} · 부채 ${n(dbAt(a,m))}`}{const cs=c!=='re'?0:cashAt(a,m);if(cs)sub+=` · 현금 ${n(cs)}`}
  let h=`<div class="c A"><div class="ia" onclick="VA['${c}']=${open?-1:i};VE=null;VD=null;draw()"><div><b>${esc(a.n)}</b><small>${sub}</small></div><div class="rt"><b>${n(val)}</b><small class="${cls(g)}">${sg(g)} · ${ivRate(g,inv)}</small></div></div>`;
  if(open){const nm=c==='re'?'내용':'메모';
-  h+=`<div class="ivs"><h3>${re?'투자 내역 (내 돈이 들어간 금액)':'투자 내역'}</h3><div class="lk" style="color:var(--mu);margin:-2px 0 6px">${st?'입금·출금과 현금은 위의 ‘주식 계좌’에서 한 번에 관리해요 · 여기 손익은 이 종목의 순매수 금액 기준이에요':'입금·출금만 원금을 바꿔요 · 입금 없이 매수만 넣으면 그만큼 입금한 걸로 봐요 · 판 돈은 현금으로 남아 평가 금액에 들어가요'}</div><div class="r hd"><small>날짜</small><span>${st?'수량 · 환율':nm}</span><span>금액</span><small>${st?'순매수':'원금'}</small><span></span><span></span></div>`;
+  h+=`<div class="ivs"><h3>${re?'투자 내역 (내 돈이 들어간 금액)':'투자 내역'}</h3><div class="lk" style="color:var(--mu);margin:-2px 0 6px">${c!=='re'?'입금·출금과 현금은 위의 ‘'+ANM[c]+' 계좌’에서 한 번에 관리해요 · 여기 손익은 이 항목의 순매수 금액 기준이에요':'입금·출금만 원금을 바꿔요 · 입금 없이 매수만 넣으면 그만큼 입금한 걸로 봐요 · 판 돈은 현금으로 남아 평가 금액에 들어가요'}</div><div class="r hd"><small>날짜</small><span>${st?'수량 · 환율':nm}</span><span>금액</span><small>${c!=='re'?'순매수':'원금'}</small><span></span><span></span></div>`;
   let cum=0;if(!a.tx.length)h+='<div class="emp">아직 투자 내역이 없어요. 아래에서 추가하세요.</div>';
   const KO=(x,b,sl)=>[['in',b],['out',sl],['dep','입금'],['wd','출금']].map(([v,l])=>`<option value="${v}"${x&&({buy:'in',sell:'out',dep:'dep',wd:'wd'})[txK(x)]===v?' selected':''}>${l}</option>`).join('');
   const stF=(pre,x)=>`<select id="${pre}-t">${KO(x,'매수','매도').split('<option value="dep"')[0]}</select><input id="${pre}-a" inputmode="decimal" value="${x?Math.abs(x.a):''}" placeholder="투자금액 (원)" aria-label="투자금액"><input id="${pre}-q" inputmode="decimal" value="${x&&x.q?Math.abs(x.q):''}" placeholder="주식 수" aria-label="주식 수">${usd?`<input id="${pre}-f" inputmode="decimal" value="${x&&x.fx?x.fx:''}" placeholder="환율 (원/달러)" aria-label="환율">`:''}`;
-  a.tx.forEach((x,j)=>{const xk=txK(x);cum=st?flowAt({tx:a.tx.slice(0,j+1)},99):invAt({tx:a.tx.slice(0,j+1)},99);
-   if(VE&&VE.c===c&&VE.i===i&&VE.j===j)h+=`<div class="ed"><div class="f">${st?stF('ive',x):`<select id="ive-t">${KO(x,'매수 (투자)','매도 (회수)')}</select><input id="ive-a" class="w" value="${Math.abs(x.a)}" aria-label="금액"><input id="ive-m" class="w" value="${esc(x.n||'').replace(/"/g,'&quot;')}" placeholder="${nm}">`}${dateField('ive-d',x.d)}<button class="h" onclick="ivSave('${c}',${i},${j})">저장</button><button class="h g" onclick="VE=null;draw()">취소</button></div></div>`;
+  a.tx.forEach((x,j)=>{const xk=txK(x);cum=c!=='re'?flowAt({tx:a.tx.slice(0,j+1)},99):invAt({tx:a.tx.slice(0,j+1)},99);
+   if(VE&&VE.c===c&&VE.i===i&&VE.j===j)h+=`<div class="ed"><div class="f">${st?stF('ive',x):`<select id="ive-t">${c==='co'?KO(x,'매수','매도').split('<option value="dep"')[0]:KO(x,'매수 (투자)','매도 (회수)')}</select><input id="ive-a" class="w" value="${Math.abs(x.a)}" aria-label="금액"><input id="ive-m" class="w" value="${esc(x.n||'').replace(/"/g,'&quot;')}" placeholder="${nm}">`}${dateField('ive-d',x.d)}<button class="h" onclick="ivSave('${c}',${i},${j})">저장</button><button class="h g" onclick="VE=null;draw()">취소</button></div></div>`;
    else h+=`<div class="r"><small>${x.d?fmtD(x.d):''}</small><span>${st&&!x.k?`${x.q!=null?num(Math.abs(x.q))+'주':''}${usd&&x.fx?' · '+num(x.fx)+'원':''}`:esc(x.n||'')||(x.k?'':'<span class="ph">'+nm+'</span>')}${xk!=='buy'?`<span class="tag">${({sell:'매도',dep:'입금',wd:'출금'})[xk]}</span>`:''}</span><span class="${xk==='sell'||xk==='wd'?'neg':''}">${xk==='wd'?'−':''}${n(Math.abs(x.a))}</span><small>${n(cum)}</small><button class="x" onclick="VE={c:'${c}',i:${i},j:${j}};draw()" aria-label="수정">✎</button><button class="x" onclick="ivDel('${c}',${i},${j})" aria-label="삭제">✕</button></div>`});
-  h+=`<div class="f">${st?stF('ivx',null).replace(/id="ivx-(\w)"/g,(_,k)=>`id="ivx-${k}"`):`<select id="ivt-${c}">${KO(null,'매수 (투자)','매도 (회수)')}</select><input id="iva-${c}" inputmode="decimal" placeholder="금액 (식도 가능)"><input class="w" id="ivm-${c}" placeholder="${nm} (선택)">`}${dateField('ivd-'+c,dflt())}<button onclick="ivTx('${c}',${i})">내역 추가</button></div></div>`;
+  h+=`<div class="f">${st?stF('ivx',null).replace(/id="ivx-(\w)"/g,(_,k)=>`id="ivx-${k}"`):`<select id="ivt-${c}">${c==='co'?KO(null,'매수','매도').split('<option value="dep"')[0]:KO(null,'매수 (투자)','매도 (회수)')}</select><input id="iva-${c}" inputmode="decimal" placeholder="금액 (식도 가능)"><input class="w" id="ivm-${c}" placeholder="${nm} (선택)">`}${dateField('ivd-'+c,dflt())}<button onclick="ivTx('${c}',${i})">내역 추가</button></div></div>`;
   {const o=a.op||{},I=(f,v,l)=>`<label class="opl">${l}<input inputmode="decimal" value="${has(o,f)?o[f]:''}" onchange="ivOp('${c}',${i},'${f}',this.value)" aria-label="${l}"></label>`;
    h+=`<div class="ivs"><h3>기초 값 (작년 말 기준 · 선택)</h3><div class="opg">${re?I('v','시세','시세')+I('d','대출 잔액','대출 잔액'):st?I('p','종가'+(usd?' ($)':''),'종가'+(usd?' ($)':'')):I('v','평가 금액','평가 금액')}</div><div class="lk" style="color:var(--mu)">올해 이전에 산 자산은 투자 내역에 실제 매수일(예: 2024/5/3)로 넣고, 여기에 작년 말 값을 넣으면 1월부터 이어져요. 올해 시세를 입력하기 전까지 이 값을 써요.</div></div>`}
   if(st){h+=`<div class="ivs"><h3>월별 종가 ${usd?'(달러)':'(원)'}</h3><div class="vg hd"><span>월</span><span>보유 수량</span><span>종가${usd?' ($)':''}</span><span>평가(원)</span></div>`;
@@ -970,8 +970,8 @@ function ivAsset(c,a,i){const m=M,inv=c==='st'?flowAt(a,m):invAt(a,m),val=netAt(
    for(let k=1;k<=12;k++){const lp=lastK(a.px,k),ld=lastK(a.db,k),hp=has(a.px,k),hd=has(a.db,k),show=invAt(a,k)||lp||ld;h+=`<div class="vg"><span>${k}월</span><span><input inputmode="numeric" value="${hp?a.px[k]:''}" placeholder="${lp?a.px[lp]:''}" onchange="ivPx('${c}',${i},${k},this.value)" aria-label="${k}월 시세"></span><span><input inputmode="numeric" value="${hd?a.db[k]:''}" placeholder="${ld?a.db[ld]:''}" onchange="ivDb(${i},${k},this.value)" aria-label="${k}월 대출 잔액"></span><span>${show?nn(netAt(a,k,c)):'-'}</span></div>`}
    h+=`<div class="lk" style="color:var(--mu)">순자산 = 시세 − 대출 잔액 · 비워 두면 직전에 입력한 값을 써요 (흐린 숫자) · 시세를 입력하기 전에는 내 투자 원금 + 대출 잔액을 시세로 봐요</div></div>`}
   else{h+=`<div class="ivs"><h3>월별 시세 (그 달 평가 금액)</h3><div class="vg hd"><span>월</span><span>원금</span><span>평가 금액</span><span>손익</span></div>`;
-   for(let k=1;k<=12;k++){const iv=invAt(a,k),gv=grossAt(a,k,c),vv=netAt(a,k,c),hp=has(a.px,k);h+=`<div class="vg"><span>${k}월</span><span>${n(iv).replace('원','')}</span><span><input inputmode="numeric" value="${hp?a.px[k]:''}" placeholder="${(iv||hp||Object.keys(a.px||{}).length)?Math.round(gv):''}" onchange="ivPx('${c}',${i},${k},this.value)" aria-label="${k}월 평가 금액"></span><span class="${cls(vv-iv)}">${(iv||hp)?sg(vv-iv).replace('원',''):'-'}</span></div>`}
-   h+=`<div class="lk" style="color:var(--mu)">코인 평가 금액만 넣어요 (현금 제외) · 비워 두면 직전 시세에 그 뒤 매수·매도만 반영해서 보여줘요 (흐린 숫자) · 손익은 현금까지 더해서 계산해요</div></div>`}
+   for(let k=1;k<=12;k++){const iv=flowAt(a,k),gv=grossAt(a,k,c),vv=netAt(a,k,c),hp=has(a.px,k);h+=`<div class="vg"><span>${k}월</span><span>${n(iv).replace('원','')}</span><span><input inputmode="numeric" value="${hp?a.px[k]:''}" placeholder="${(iv||hp||Object.keys(a.px||{}).length)?Math.round(gv):''}" onchange="ivPx('${c}',${i},${k},this.value)" aria-label="${k}월 평가 금액"></span><span class="${cls(vv-iv)}">${(iv||hp)?sg(vv-iv).replace('원',''):'-'}</span></div>`}
+   h+=`<div class="lk" style="color:var(--mu)">코인 평가 금액만 넣어요 (현금 제외) · 비워 두면 직전 시세에 그 뒤 매수·매도만 반영해서 보여줘요 (흐린 숫자) · 원금 칸은 순매수 금액이에요</div></div>`}
   h+=`<div class="ivs"><h3>항목 관리</h3><div class="f"><input class="w" value="${esc(a.n).replace(/"/g,'&quot;')}" onchange="ivRen('${c}',${i},this.value)" aria-label="이름">${st&&usd?`<input class="w" value="${esc(a.tk||'')}" autocapitalize="characters" placeholder="티커 (예: NVDA) · 종가 자동 불러오기에 써요" onchange="ivTk(${i},this.value)" aria-label="티커">`:''}${st?`<select class="w" onchange="ivCur(${i},this.value)" aria-label="통화"><option value="USD"${usd?' selected':''}>달러 종목 (환율 적용)</option><option value="KRW"${usd?'':' selected'}>원화 종목</option></select>`:''}${VD&&VD.c===c&&VD.i===i?`<div class="w lk" style="color:var(--rd)">‘${esc(a.n)}’ 항목과 모든 내역을 삭제할까요?</div><button class="h" style="background:var(--rd)" onclick="ivDelA('${c}',${i})">삭제</button><button class="h g" onclick="VD=null;draw()">취소</button>`:`<button class="w g" style="background:var(--bg);color:var(--rd);border:1px solid var(--ln)" onclick="VD={c:'${c}',i:${i}};draw()">이 항목 삭제</button>`}</div></div>`}
  return h+'</div>'}
 function ivAdd(c){const el=$('#ivn-'+c),v=el.value.trim();if(!v)return msg('이름을 입력해 주세요');const a={n:v,tx:[],px:{}};if(c==='st'){a.cur=$('#ivc-st').value;const t=$('#ivk-st').value.trim().toUpperCase();if(t)a.tk=t}if(c==='re')a.db={};S.iv[c].push(a);VA[c]=S.iv[c].length-1;save();draw()}
@@ -1004,7 +1004,7 @@ function ivNext(){const o={re:[],st:[],co:[],fx:{}};
   else if(c==='st'){const k=lastK(a.px,12),p=k?a.px[k]:(a.op&&a.op.p);if(p!=null&&p!=='')b.op.p=p}
   else b.op.v=Math.round(grossAt(a,12,c));
   o[c].push(b)}));
- const fk=lastK(S.iv.fx,12);if(fk)o.fx0=S.iv.fx[fk];else if(has(S.iv,'fx0'))o.fx0=S.iv.fx0;o.sa={tx:((S.iv.sa&&S.iv.sa.tx)||[]).map(x=>Object.assign({},x))};return o}
+ const fk=lastK(S.iv.fx,12);if(fk)o.fx0=S.iv.fx[fk];else if(has(S.iv,'fx0'))o.fx0=S.iv.fx0;o.sa={tx:((S.iv.sa&&S.iv.sa.tx)||[]).map(x=>Object.assign({},x))};o.ca={tx:((S.iv.ca&&S.iv.ca.tx)||[]).map(x=>Object.assign({},x))};return o}
 function yrSwitch(y,quiet){y=+y;if(!(y>=2000&&y<=2100)||y===Y)return;ivFix();
  const ex=yrList();
  if(!ex.includes(y)){const mx=Math.max(...ex);if(y!==mx+1)return msg('연도는 한 해씩 이어서 시작할 수 있어요');if(Y!==mx)yrSwitch(mx,1);
@@ -1198,23 +1198,24 @@ async function ghPush(){const c=ghCfg();if(!c.tok)return msg('GitHub 토큰을 �
 function ghPushTap(el){if(!el.dataset.ok){el.dataset.ok=1;el.textContent='한 번 더 누르면 GitHub 파일을 지금 화면 데이터로 덮어써요';setTimeout(()=>{if(el.isConnected){delete el.dataset.ok;el.textContent='올리기 (앱 → GitHub)'}},3000);return}ghPush()}
 function ghUndo(){try{const o=JSON.parse(localStorage.getItem(GKEY+'_bak'));if(!o||!o.m)throw 0;ghRead(o);msg('GitHub에서 불러오기 전 상태로 되돌렸어요')}catch(e){msg('되돌릴 데이터가 없거나 되돌리지 못했어요')}}
 
-/* ===== 주식 계좌: 입금·출금·현금은 계좌 하나로 ===== */
-function saFix(){const iv=S.iv;if(!iv)return;if(!iv.sa||!Array.isArray(iv.sa.tx))iv.sa={tx:[]};(iv.st||[]).forEach(a=>{const mv=a.tx.filter(x=>x.k==='dep'||x.k==='wd');if(mv.length){mv.forEach(x=>iv.sa.tx.push({d:x.d,k:x.k,a:Math.abs(x.a),n:(x.n||a.n)}));a.tx=a.tx.filter(x=>!x.k)}});srt(iv.sa.tx)}
+/* ===== 주식·코인 계좌: 입금·출금·현금은 계좌 하나로 ===== */
+const AK={st:'sa',co:'ca'},ANM={st:'주식',co:'코인'};
+function saFix(){const iv=S.iv;if(!iv)return;['st','co'].forEach(c=>{const k=c==='st'?'sa':'ca';if(!iv[k]||!Array.isArray(iv[k].tx))iv[k]={tx:[]};(iv[c]||[]).forEach(a=>{const mv=a.tx.filter(x=>x.k==='dep'||x.k==='wd');if(mv.length){mv.forEach(x=>iv[k].tx.push({d:x.d,k:x.k,a:Math.abs(x.a),n:(x.n||a.n)}));a.tx=a.tx.filter(x=>!x.k)}});srt(iv[k].tx)})}
 saFix();
-const saList=()=>[...(S.iv.sa?S.iv.sa.tx:[]),...S.iv.st.flatMap(a=>a.tx.filter(x=>!x.k))];
-const saSt=m=>stAt({tx:saList()},m);
-let SAE=-1;
-function saCard(){const m=M,st=saSt(m),hold=S.iv.st.reduce((s,a)=>s+grossAt(a,m,'st'),0),tot=hold+st.c,g=tot-st.p,L=S.iv.sa.tx;
- let rows='';L.forEach((x,j)=>{if(SAE===j)rows+=`<div class="ed"><div class="f"><select id="sae-t"><option value="dep"${x.k==='dep'?' selected':''}>입금</option><option value="wd"${x.k==='wd'?' selected':''}>출금</option></select><input id="sae-a" inputmode="decimal" value="${x.a}" aria-label="금액"><input class="w" id="sae-m" value="${esc(x.n||'').replace(/"/g,'&quot;')}" placeholder="메모">${dateField('sae-d',x.d)}<button class="h" onclick="saSave(${j})">저장</button><button class="h g" onclick="SAE=-1;draw()">취소</button></div></div>`;
-  else rows+=`<div class="r"><small>${x.d?fmtD(x.d):''}</small><span>${esc(x.n||'')}<span class="tag">${x.k==='wd'?'출금':'입금'}</span></span><span class="${x.k==='wd'?'neg':''}">${x.k==='wd'?'−':''}${n(x.a)}</span><small></small><button class="x" onclick="SAE=${j};draw()" aria-label="수정">✎</button><button class="x" onclick="saDel(${j})" aria-label="삭제">✕</button></div>`});
- return `<div class="c A"><h2>주식 계좌 <small class="hint" style="font-size:12px">${M}월 기준</small></h2>
- ${kv('투자 원금 <small class="hint">입금 − 출금</small>',n(st.p))}${kv('현금 (예수금)',n(st.c))}${kv('주식 평가',n(hold))}${kv('계좌 총 평가',`<span class="${cls(g)}">${n(tot)}</span>`,'big')}
+const saList=(c='st')=>[...(S.iv[AK[c]]?S.iv[AK[c]].tx:[]),...S.iv[c].flatMap(a=>a.tx.filter(x=>!x.k))];
+const saSt=(m,c='st')=>stAt({tx:saList(c)},m);
+let SAE=null;
+function saCard(c='st'){const m=M,K=AK[c],st=saSt(m,c),hold=S.iv[c].reduce((s,a)=>s+grossAt(a,m,c),0),tot=hold+st.c,g=tot-st.p,L=S.iv[K].tx,on=j=>SAE&&SAE.c===c&&SAE.j===j;
+ let rows='';L.forEach((x,j)=>{if(on(j))rows+=`<div class="ed"><div class="f"><select id="sae-t"><option value="dep"${x.k==='dep'?' selected':''}>입금</option><option value="wd"${x.k==='wd'?' selected':''}>출금</option></select><input id="sae-a" inputmode="decimal" value="${x.a}" aria-label="금액"><input class="w" id="sae-m" value="${esc(x.n||'').replace(/"/g,'&quot;')}" placeholder="메모">${dateField('sae-d',x.d)}<button class="h" onclick="saSave('${c}',${j})">저장</button><button class="h g" onclick="SAE=null;draw()">취소</button></div></div>`;
+  else rows+=`<div class="r"><small>${x.d?fmtD(x.d):''}</small><span>${esc(x.n||'')}<span class="tag">${x.k==='wd'?'출금':'입금'}</span></span><span class="${x.k==='wd'?'neg':''}">${x.k==='wd'?'−':''}${n(x.a)}</span><small></small><button class="x" onclick="SAE={c:'${c}',j:${j}};draw()" aria-label="수정">✎</button><button class="x" onclick="saDel('${c}',${j})" aria-label="삭제">✕</button></div>`});
+ return `<div class="c A"><h2>${ANM[c]} 계좌 <small class="hint" style="font-size:12px">${M}월 기준</small></h2>
+ ${kv('투자 원금 <small class="hint">입금 − 출금</small>',n(st.p))}${kv(c==='st'?'현금 (예수금)':'현금 잔액',n(st.c))}${kv(ANM[c]+' 평가',n(hold))}${kv('계좌 총 평가',`<span class="${cls(g)}">${n(tot)}</span>`,'big')}
  <div class="lk" style="color:var(--mu)">손익 ${sg(g)} · ${ivRate(g,st.p)} · 입금 없이 매수만 넣으면 모자란 만큼 입금한 걸로 봐요 · 판 돈은 이 계좌 현금으로 남아요</div>
  <div class="ivs"><h3>입금·출금 내역</h3>${rows||'<div class="emp">아직 입금·출금 내역이 없어요.</div>'}
- <div class="f"><select id="sa-t"><option value="dep">입금</option><option value="wd">출금</option></select><input id="sa-a" inputmode="decimal" placeholder="금액 (원)"><input class="w" id="sa-m" placeholder="메모 (선택)">${dateField('sa-d',dflt())}<button onclick="saAdd()">추가</button></div></div></div>`}
-function saAdd(){const a=ev($('#sa-a').value);if(!(a>0))return msg('금액을 입력해 주세요');const d=parseD($('#sa-d').value);if(!d)return msg('날짜는 11/1 처럼 입력해 주세요');S.iv.sa.tx.push({d,k:$('#sa-t').value,a:Math.round(a),n:$('#sa-m').value.trim()});srt(S.iv.sa.tx);save();draw()}
-function saSave(j){const a=ev($('#sae-a').value);if(!(a>0))return msg('금액을 입력해 주세요');const d=parseD($('#sae-d').value);if(!d)return msg('날짜는 11/1 처럼 입력해 주세요');Object.assign(S.iv.sa.tx[j],{d,k:$('#sae-t').value,a:Math.round(a),n:$('#sae-m').value.trim()});srt(S.iv.sa.tx);SAE=-1;save();draw()}
-function saDel(j){S.iv.sa.tx.splice(j,1);SAE=-1;save();draw()}
+ <div class="f"><select id="sa-t-${c}"><option value="dep">입금</option><option value="wd">출금</option></select><input id="sa-a-${c}" inputmode="decimal" placeholder="금액 (원)"><input class="w" id="sa-m-${c}" placeholder="메모 (선택)">${dateField('sa-d-'+c,dflt())}<button onclick="saAdd('${c}')">추가</button></div></div></div>`}
+function saAdd(c){const a=ev($('#sa-a-'+c).value);if(!(a>0))return msg('금액을 입력해 주세요');const d=parseD($('#sa-d-'+c).value);if(!d)return msg('날짜는 11/1 처럼 입력해 주세요');const L=S.iv[AK[c]].tx;L.push({d,k:$('#sa-t-'+c).value,a:Math.round(a),n:$('#sa-m-'+c).value.trim()});srt(L);save();draw()}
+function saSave(c,j){const a=ev($('#sae-a').value);if(!(a>0))return msg('금액을 입력해 주세요');const d=parseD($('#sae-d').value);if(!d)return msg('날짜는 11/1 처럼 입력해 주세요');const L=S.iv[AK[c]].tx;Object.assign(L[j],{d,k:$('#sae-t').value,a:Math.round(a),n:$('#sae-m').value.trim()});srt(L);SAE=null;save();draw()}
+function saDel(c,j){S.iv[AK[c]].tx.splice(j,1);SAE=null;save();draw()}
 function draw(){applyTh();const t=(id,l,c)=>`<button class="${T===id?'on '+c:''}" onclick="T='${id}';draw()">${l}</button>`;
  $('#app').innerHTML=`<div class="tabs"><button class="yb${YO?' on':''}" onclick="YO=!YO;draw()" aria-label="연도 선택 · 버전 ${APP_VER}">${Y} ▾<small class="ybv">v${APP_VER}</small></button>${t('a','가계부','a')}${t('v','투자','v')}${t('k','키즈룸','k')}${t('g','관리','b')}</div>`+(YO?yrBar():'')+
  (T==='a'?books():T==='v'?'<div class="ivw">'+invest()+'</div>':T==='k'?kids():manage());if(RVE&&T==='k'&&KS==='r')rvPrev()}
