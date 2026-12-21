@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 가계부 v1.1.2 (2026-12-18) -->
+<!-- 가계부 v1.2.0 (2026-12-21) -->
 <html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -339,7 +339,8 @@ function dataTab(){const X=S.xs=Object.assign({s:1,p:1,l:1,e:1,k:1,o:1},S.xs||{}
  <p class="emp">엑셀이나 구글 스프레드시트의 빈 시트 A1 칸에 붙여넣으면 칸이 나뉘어 들어가요. 카톡·메일에 붙여넣어 보낼 수도 있어요.</p>`:'<div class="emp">위에서 시트를 하나 이상 골라 주세요.</div>'}</div>`}
 function togG(id){const a=S.gx=S.gx||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 function togY(id){const a=S.yh=S.yh||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
-const APP_VER='1.1.2',APP_DATE='2026-12-18';
+const ghQ=location.search.length>1;
+const APP_VER='1.2.0',APP_DATE='2026-12-21';
 const save=()=>{try{S.ver=APP_VER;localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const blank=()=>({a:0,n:'',d:'',p:''});
 const D=m=>{const x=S.m[m]||(S.m[m]={sal:0,extra:0,liv0:700000,hw:0,he:0,pay:[],liv:[],ex:[],kd:[]});if(!x.pi){while(x.pay.length<10)x.pay.push(blank());x.pi=1}if(!x.xi)x.xi=x.extra?[{n:'',a:x.extra}]:[];if(!x.zi)x.zi=x.zb?[{n:'',a:x.zb}]:[];if(!x.oi)x.oi=x.ob?[{n:'',a:x.ob}]:[];if(!x.bi)x.bi=[];if(!x.si)x.si=x.os?[{r:'',a:x.os}]:[];return x};
@@ -844,57 +845,6 @@ function backup(){return `<div class="c"><h2>백업 · 복원</h2><p class="emp"
  <div class="c"><h2>임시 데이터</h2><p class="emp">1~11월을 예시 금액으로 채워요. 지금 1~11월에 입력한 내용은 덮어써지고, 넣기 전 상태는 따로 보관돼요.</p><div class="f"><button class="h" onclick="seedTap(this)">1~11월 임시 데이터 넣기</button><button class="h g" onclick="unseed()">넣기 전으로 되돌리기</button></div></div>
  <div class="c"><h2>키즈룸 임시 데이터</h2><p class="emp">1~11월 키즈룸에만 예시 내역을 몇 줄씩 넣어요 (네이버 매출·고정 지출·매대·예약). 가계부의 다른 내용은 그대로예요. 위의 ‘넣기 전으로 되돌리기’로 취소할 수 있어요.</p><div class="f"><button class="h" style="grid-column:1/3" onclick="seedKTap(this)">키즈룸 임시 데이터 넣기</button></div></div>
  <div class="c"><h2>예약 임시 데이터</h2><p class="emp">1~12월 예약 캘린더에만 예시 예약(시간·이름·인원)과 청소 일정을 하루 0~6건씩 넣어요. 위의 ‘넣기 전으로 되돌리기’로 취소할 수 있어요.</p><div class="f"><button class="h" style="grid-column:1/3" onclick="seedRVTap(this)">예약 임시 데이터 넣기</button></div></div>`}
-/* ===== GitHub 동기화: 저장소·경로·토큰은 이 기기 브라우저(localStorage)에만, 가계부 데이터(S)에는 넣지 않아요 ===== */
-const GKEY='ledger26_gh_sync';let GS={};try{GS=JSON.parse(localStorage.getItem(GKEY))||{}}catch(e){GS={}}
-const gDef=()=>({repo:'tjddnd0329/asw-data',path:'ledger26.json'});
-const gq=v=>esc(String(v==null?'':v)).replace(/"/g,'&quot;');
-const ghSav=()=>{try{localStorage.setItem(GKEY,JSON.stringify(GS))}catch(e){}};
-const gv=k=>{const el=$('#gh-'+k);return el?String(el.value||'').trim():String(GS[k]||'').trim()};
-function ghCfg(){const d=gDef();GS.repo=gv('repo')||GS.repo||d.repo;GS.path=gv('path')||GS.path||d.path;GS.tok=gv('tok')||GS.tok||'';ghSav();return{repo:GS.repo,path:GS.path,tok:GS.tok}}
-const b64e=s=>{const u=new TextEncoder().encode(s);let b='';for(let i=0;i<u.length;i+=32768)b+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(b)};
-const b64d=s=>{const x=atob(String(s||'').replace(/\s/g,''));const u=new Uint8Array(x.length);for(let i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return new TextDecoder('utf-8').decode(u)};
-const ghUrl=c=>'https://api.github.com/repos/'+c.repo+'/contents/'+String(c.path||'').split('/').filter(Boolean).map(encodeURIComponent).join('/');
-async function ghReq(c,method,body){const r=await fetch(ghUrl(c),{method:method||'GET',cache:'no-store',headers:{Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',Authorization:'Bearer '+c.tok,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});let j=null;try{j=await r.json()}catch(e){}return{s:r.status,ok:r.ok,j:j}}
-const ghErr=(s,j,w)=>s===401?'토큰이 올바르지 않아요. GitHub에서 토큰을 다시 확인해 주세요':s===403?'권한이 없거나 요청 한도를 넘었어요. 토큰에 그 저장소의 Contents 읽기·쓰기 권한이 있는지 확인해 주세요':s===404?w==='pull'?'GitHub에 그 파일이 없어요. 저장소·경로를 확인하거나 먼저 ‘올리기’를 해 주세요':'저장소를 찾지 못했어요. 저장소 이름과 토큰 권한을 확인해 주세요':s===409||s===422?'GitHub 쪽 내용이 그사이 바뀌었어요. 잠시 뒤 다시 시도해 주세요':'GitHub에서 처리하지 못했어요 ('+s+')'+(j&&j.message?' · '+j.message:'');
-const ghStamp=()=>{const d=new Date();return d.getFullYear()+'-'+pd(d.getMonth()+1)+'-'+pd(d.getDate())+' '+pd(d.getHours())+':'+pd(d.getMinutes())};
-const ghWhen=()=>{if(!GS.at)return '아직 GitHub과 주고받은 적이 없어요';const d=new Date(GS.at);if(isNaN(d.getTime()))return '';return '마지막 동기화: '+(d.getMonth()+1)+'월 '+d.getDate()+'일 '+pd(d.getHours())+':'+pd(d.getMinutes())+' · '+(GS.dir==='push'?'올리기':'불러오기')};
-const ghBak=()=>{try{return !!localStorage.getItem(GKEY+'_bak')}catch(e){return false}};
-const ghCur=()=>{const d=gDef();return{repo:String(GS.repo||d.repo).trim(),path:String(GS.path||d.path).trim(),tok:String(GS.tok||'').trim()}};
-const ghAutoOn=()=>GS.auto!==false;
-function ghAutoTog(){GS.auto=!ghAutoOn();ghSav();draw();msg('앱 열 때 자동 불러오기를 '+(ghAutoOn()?'켰어요':'껐어요'))}
-function ghRead(o){o.pm=o.pm||PM0.slice();o.sr=o.sr||SR0.slice();S=o;Y=S.yr||2026;S.Y=S.Y||{};S.yr=Y;ivFix();save();draw()}
-let ghAutoBusy=false;
-async function ghAutoPull(){if(!ghAutoOn()||ghAutoBusy)return;const c=ghCur();if(!c.tok||!c.repo||!c.path)return;
- ghAutoBusy=true;const before=JSON.stringify(S),sha0=GS.sha||'';
- try{let r;try{r=await ghReq(c)}catch(e){return}
-  if(!r.ok||!r.j||!r.j.sha)return;
-  const sha=r.j.sha;if(sha===sha0)return;
-  if(JSON.stringify(S)!==before||(GS.sha||'')!==sha0)return;
-  const ae=document.activeElement,tg=ae&&ae.tagName;if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT')return;
-  if(!r.j.content)return;
-  let o;try{o=JSON.parse(b64d(r.j.content))}catch(e){return}
-  if(!o||!o.m)return;
-  try{localStorage.setItem(GKEY+'_bak',JSON.stringify(S))}catch(e){}
-  GS.at=new Date().toISOString();GS.dir='pull';GS.sha=sha;ghSav();
-  ghRead(o);msg('GitHub에서 최신 내역을 불러왔어요')}finally{ghAutoBusy=false}}
-async function ghPull(){const c=ghCfg();if(!c.tok)return msg('GitHub 토큰을 입력해 주세요');
- let r;try{r=await ghReq(c)}catch(e){return msg('GitHub에 연결하지 못했어요. 인터넷 연결을 확인해 주세요')}
- if(!r.ok)return msg(ghErr(r.s,r.j,'pull'));
- if(!r.j||!r.j.content)return msg('GitHub 파일이 비어 있어요. 먼저 ‘올리기’로 데이터를 올려 주세요');
- let o;try{o=JSON.parse(b64d(r.j.content))}catch(e){return msg('GitHub 파일을 읽지 못했어요. 가계부 데이터 파일이 맞는지 확인해 주세요')}
- if(!o||!o.m)return msg('GitHub 파일이 가계부 데이터가 아니에요. 파일 경로를 확인해 주세요');
- try{localStorage.setItem(GKEY+'_bak',JSON.stringify(S))}catch(e){}
- GS.at=new Date().toISOString();GS.dir='pull';GS.sha=r.j.sha||'';ghSav();
- ghRead(o);msg('GitHub에서 가계부를 불러왔어요')}
-async function ghPush(){const c=ghCfg();if(!c.tok)return msg('GitHub 토큰을 입력해 주세요');
- let cur;try{cur=await ghReq(c)}catch(e){return msg('GitHub에 연결하지 못했어요. 인터넷 연결을 확인해 주세요')}
- let sha='';if(cur.ok&&cur.j&&cur.j.sha)sha=cur.j.sha;else if(cur.s!==404)return msg(ghErr(cur.s,cur.j,'push'));
- const body={message:'가계부 데이터 동기화 '+ghStamp(),content:b64e(JSON.stringify(S,null,2))};if(sha)body.sha=sha;
- let r;try{r=await ghReq(c,'PUT',body)}catch(e){return msg('GitHub에 올리지 못했어요. 인터넷 연결을 확인해 주세요')}
- if(!r.ok)return msg(ghErr(r.s,r.j,'push'));
- GS.at=new Date().toISOString();GS.dir='push';GS.sha=(r.j&&r.j.content&&r.j.content.sha)||sha;ghSav();draw();msg('GitHub에 올렸어요')}
-function ghPushTap(el){if(!el.dataset.ok){el.dataset.ok=1;el.textContent='한 번 더 누르면 GitHub 파일을 지금 화면 데이터로 덮어써요';setTimeout(()=>{if(el.isConnected){delete el.dataset.ok;el.textContent='올리기 (앱 → GitHub)'}},3000);return}ghPush()}
-function ghUndo(){try{const o=JSON.parse(localStorage.getItem(GKEY+'_bak'));if(!o||!o.m)throw 0;ghRead(o);msg('GitHub에서 불러오기 전 상태로 되돌렸어요')}catch(e){msg('되돌릴 데이터가 없거나 되돌리지 못했어요')}}
 function seedKTap(el){if(!el.dataset.ok){el.dataset.ok=1;el.textContent='한 번 더 누르면 1~11월 키즈룸 내역을 덮어써요';setTimeout(()=>{delete el.dataset.ok;el.textContent='키즈룸 임시 데이터 넣기'},3000);return}seedK()}
 function seedK(){const R=(a,b)=>a+Math.random()*(b-a),RI=(a,b)=>Math.floor(R(a,b+1)),rd=(x,u)=>Math.round(x/u)*u,pick=a=>a[RI(0,a.length-1)];
  const days=(m,k)=>{const now=new Date(),dim=new Date(Y,m,0).getDate(),mx=(now.getFullYear()===Y&&now.getMonth()+1===m)?Math.max(1,now.getDate()):dim;return [...Array(k)].map(()=>RI(1,mx)).sort((a,b)=>a-b).map(d=>Y+'-'+pd(m)+'-'+pd(d))};
@@ -942,18 +892,24 @@ S.iv=S.iv||{re:[],st:[],co:[]};['re','st','co'].forEach(k=>{if(!Array.isArray(S.
 const VC=[['re','부동산','🏠'],['st','주식','📈'],['co','코인','🪙']];
 let VT='0',VA={re:-1,st:-1,co:-1},VE=null,VD=null;
 const iM=d=>{if(!d)return 1;const y=+d.slice(0,4),m=+d.slice(5,7);return y<Y?1:y>Y?99:m};
-const invAt=(as,m)=>as.tx.reduce((s,x)=>iM(x.d)<=m?s+x.a:s,0);
+const txK=x=>x.k||(x.a<0?'sell':'buy');
+const TXR={dep:0,sell:1,buy:2,wd:3};
+function stAt(as,m){let p=0,c=0;as.tx.filter(x=>iM(x.d)<=m).map((x,i)=>[x,i]).sort((u,v)=>(u[0].d||'')<(v[0].d||'')?-1:(u[0].d||'')>(v[0].d||'')?1:(TXR[txK(u[0])]-TXR[txK(v[0])])||u[1]-v[1]).forEach(([x])=>{const k=txK(x),a=Math.abs(x.a);
+ if(k==='dep'){p+=a;c+=a}else if(k==='wd'){p-=a;c-=a}else if(k==='sell')c+=a;else{if(c>=a)c-=a;else{p+=a-c;c=0}}});return{p,c}}
+const invAt=(as,m)=>stAt(as,m).p;
+const cashAt=(as,m)=>stAt(as,m).c;
+const flowAt=(as,m)=>as.tx.reduce((s,x)=>!x.k&&iM(x.d)<=m?s+x.a:s,0);
 const shAt=(as,m)=>as.tx.reduce((s,x)=>iM(x.d)<=m?s+(x.q||0):s,0);
 const has=(o,k)=>o&&o[k]!=null&&o[k]!=='';
 const lastK=(o,m)=>{for(let k=m;k>=1;k--)if(has(o,k))return k;return 0};
 function fxAt(as,m){if(as.cur==='KRW')return 1;const k=lastK(S.iv.fx,m);if(k)return S.iv.fx[k];if(has(S.iv,'fx0'))return S.iv.fx0;let f=0;as.tx.forEach(x=>{if(iM(x.d)<=m&&x.fx)f=x.fx});return f}
 const dbAt=(as,m)=>{const k=lastK(as.db,m);return k?as.db[k]:((as.op&&as.op.d)||0)};
-const opInv=as=>as.tx.reduce((s,x)=>x.d&&+x.d.slice(0,4)<Y?s+x.a:s,0);
-function grossAt(as,m,c){const inv=invAt(as,m),op=as.op||{};
+const opInv=as=>as.tx.reduce((s,x)=>!x.k&&x.d&&+x.d.slice(0,4)<Y?s+x.a:s,0);
+function grossAt(as,m,c){const inv=flowAt(as,m),op=as.op||{};
  if(c==='st'){const k=lastK(as.px,m),p=k?as.px[k]:op.p,f=fxAt(as,m);if(p==null||p===''||!f)return inv;return shAt(as,m)*p*f}
  if(c==='re'){const k=lastK(as.px,m);return k?as.px[k]:(has(op,'v')?op.v:inv+dbAt(as,m))}
- const lp=lastK(as.px,m);if(lp)return as.px[lp]+inv-invAt(as,lp);if(has(op,'v'))return op.v+inv-opInv(as);return inv}
-const netAt=(as,m,c)=>grossAt(as,m,c)-(c==='re'?dbAt(as,m):0);
+ const lp=lastK(as.px,m);if(lp)return as.px[lp]+inv-flowAt(as,lp);if(has(op,'v'))return op.v+inv-opInv(as);return inv}
+const netAt=(as,m,c)=>grossAt(as,m,c)-(c==='re'?dbAt(as,m):0)+cashAt(as,m);
 function ivSer(ks){const as=ks.flatMap(k=>S.iv[k].map(a=>[a,k]));let L=0;as.forEach(([a,k])=>{a.tx.forEach(x=>{const m=iM(x.d);if(m<=12)L=Math.max(L,m)});for(let q=1;q<=12;q++)if(has(a.px,q)||has(a.db,q))L=Math.max(L,q)});
  const inv=[],val=[],debt=[];for(let m=1;m<=12;m++){if(m>L){inv.push(null);val.push(null);debt.push(null)}else{inv.push(as.reduce((s,[a])=>s+invAt(a,m),0));val.push(as.reduce((s,[a,k])=>s+netAt(a,m,k),0));debt.push(as.reduce((s,[a,k])=>s+(k==='re'?dbAt(a,m):0),0))}}return{inv,val,debt,L}}
 const ivRate=(g,b)=>b>0?(g>=0?'+':'')+(g/b*100).toFixed(1)+'%':'-';
@@ -993,17 +949,18 @@ function invest(){let body='';
   ${ser.L?`<div class="c A"><h2>${nm} 월별 합계</h2>${ivTable(ser,re)}</div>`:''}`}
  return ivSub()+body}
 function ivAsset(c,a,i){const m=M,inv=invAt(a,m),val=netAt(a,m,c),g=val-inv,open=VA[c]===i,usd=c==='st'&&a.cur!=='KRW',re=c==='re',st=c==='st';
- let sub=`${M}월 원금 ${n(inv)}`;if(st){const sh=shAt(a,m);let uc=0,bq=0;a.tx.forEach(x=>{if(iM(x.d)<=m&&x.q>0){bq+=x.q;uc+=usd&&x.fx?x.a/x.fx:x.a}});sub=`${usd&&a.tk?esc(a.tk)+' · ':''}${num(sh)}주${usd?' · 달러':' · 원화'}${bq?` · 평균 매수가 ${usd?'$':''}${num(uc/bq)}${usd?'':'원'}`:''}`}
- else if(re){sub=`시세 ${n(val+dbAt(a,m))} · 부채 ${n(dbAt(a,m))}`}
+ let sub=`${M}월 원금 ${n(inv)}`;if(st){const sh=shAt(a,m);let uc=0,bq=0;a.tx.forEach(x=>{if(iM(x.d)<=m&&!x.k&&x.q>0){bq+=x.q;uc+=usd&&x.fx?x.a/x.fx:x.a}});sub=`${usd&&a.tk?esc(a.tk)+' · ':''}${num(sh)}주${usd?' · 달러':' · 원화'}${bq?` · 평균 매수가 ${usd?'$':''}${num(uc/bq)}${usd?'':'원'}`:''}`}
+ else if(re){sub=`시세 ${n(grossAt(a,m,c))} · 부채 ${n(dbAt(a,m))}`}{const cs=cashAt(a,m);if(cs)sub+=` · 현금 ${n(cs)}`}
  let h=`<div class="c A"><div class="ia" onclick="VA['${c}']=${open?-1:i};VE=null;VD=null;draw()"><div><b>${esc(a.n)}</b><small>${sub}</small></div><div class="rt"><b>${n(val)}</b><small class="${cls(g)}">${sg(g)} · ${ivRate(g,inv)}</small></div></div>`;
  if(open){const nm=c==='re'?'내용':'메모';
-  h+=`<div class="ivs"><h3>${re?'투자 내역 (내 돈이 들어간 금액)':'투자 내역'}</h3><div class="r hd"><small>날짜</small><span>${st?'수량 · 환율':nm}</span><span>금액</span><small>누계</small><span></span><span></span></div>`;
+  h+=`<div class="ivs"><h3>${re?'투자 내역 (내 돈이 들어간 금액)':'투자 내역'}</h3><div class="lk" style="color:var(--mu);margin:-2px 0 6px">입금·출금만 원금을 바꿔요 · 입금 없이 매수만 넣으면 그만큼 입금한 걸로 봐요 · 판 돈은 현금으로 남아 평가 금액에 들어가요</div><div class="r hd"><small>날짜</small><span>${st?'수량 · 환율':nm}</span><span>금액</span><small>원금</small><span></span><span></span></div>`;
   let cum=0;if(!a.tx.length)h+='<div class="emp">아직 투자 내역이 없어요. 아래에서 추가하세요.</div>';
-  const stF=(pre,x)=>`<select id="${pre}-t"><option value="in"${!x||x.a>=0?' selected':''}>매수</option><option value="out"${x&&x.a<0?' selected':''}>매도</option></select><input id="${pre}-a" inputmode="decimal" value="${x?Math.abs(x.a):''}" placeholder="투자금액 (원)" aria-label="투자금액"><input id="${pre}-q" inputmode="decimal" value="${x&&x.q?Math.abs(x.q):''}" placeholder="주식 수" aria-label="주식 수">${usd?`<input id="${pre}-f" inputmode="decimal" value="${x&&x.fx?x.fx:''}" placeholder="환율 (원/달러)" aria-label="환율">`:''}`;
-  a.tx.forEach((x,j)=>{cum+=x.a;
-   if(VE&&VE.c===c&&VE.i===i&&VE.j===j)h+=`<div class="ed"><div class="f">${st?stF('ive',x):`<select id="ive-t"><option value="in"${x.a>=0?' selected':''}>투자</option><option value="out"${x.a<0?' selected':''}>회수</option></select><input id="ive-a" class="w" value="${Math.abs(x.a)}" aria-label="금액"><input id="ive-m" class="w" value="${esc(x.n||'').replace(/"/g,'&quot;')}" placeholder="${nm}">`}${dateField('ive-d',x.d)}<button class="h" onclick="ivSave('${c}',${i},${j})">저장</button><button class="h g" onclick="VE=null;draw()">취소</button></div></div>`;
-   else h+=`<div class="r"><small>${x.d?fmtD(x.d):''}</small><span>${st?`${x.q!=null?num(x.q)+'주':''}${usd&&x.fx?' · '+num(x.fx)+'원':''}`:esc(x.n||'')||'<span class="ph">'+nm+'</span>'}${x.a<0?`<span class="tag">${st?'매도':'회수'}</span>`:''}</span><span class="${x.a<0?'neg':''}">${n(x.a)}</span><small>${n(cum)}</small><button class="x" onclick="VE={c:'${c}',i:${i},j:${j}};draw()" aria-label="수정">✎</button><button class="x" onclick="ivDel('${c}',${i},${j})" aria-label="삭제">✕</button></div>`});
-  h+=`<div class="f">${st?stF('ivx',null).replace(/id="ivx-(\w)"/g,(_,k)=>`id="ivx-${k}"`):`<select id="ivt-${c}"><option value="in">투자</option><option value="out">회수 (매도)</option></select><input id="iva-${c}" inputmode="decimal" placeholder="금액 (식도 가능)"><input class="w" id="ivm-${c}" placeholder="${nm} (선택)">`}${dateField('ivd-'+c,dflt())}<button onclick="ivTx('${c}',${i})">내역 추가</button></div></div>`;
+  const KO=(x,b,sl)=>[['in',b],['out',sl],['dep','입금'],['wd','출금']].map(([v,l])=>`<option value="${v}"${x&&({buy:'in',sell:'out',dep:'dep',wd:'wd'})[txK(x)]===v?' selected':''}>${l}</option>`).join('');
+  const stF=(pre,x)=>`<select id="${pre}-t" onchange="ivKind('${pre}',this.value)">${KO(x,'매수','매도')}</select><input id="${pre}-a" inputmode="decimal" value="${x?Math.abs(x.a):''}" placeholder="투자금액 (원)" aria-label="투자금액"><input id="${pre}-q" inputmode="decimal" value="${x&&x.q?Math.abs(x.q):''}" placeholder="주식 수" aria-label="주식 수">${usd?`<input id="${pre}-f" inputmode="decimal" value="${x&&x.fx?x.fx:''}" placeholder="환율 (원/달러)" aria-label="환율">`:''}`;
+  a.tx.forEach((x,j)=>{const xk=txK(x);cum=invAt({tx:a.tx.slice(0,j+1)},99);
+   if(VE&&VE.c===c&&VE.i===i&&VE.j===j)h+=`<div class="ed"><div class="f">${st?stF('ive',x):`<select id="ive-t">${KO(x,'매수 (투자)','매도 (회수)')}</select><input id="ive-a" class="w" value="${Math.abs(x.a)}" aria-label="금액"><input id="ive-m" class="w" value="${esc(x.n||'').replace(/"/g,'&quot;')}" placeholder="${nm}">`}${dateField('ive-d',x.d)}<button class="h" onclick="ivSave('${c}',${i},${j})">저장</button><button class="h g" onclick="VE=null;draw()">취소</button></div></div>`;
+   else h+=`<div class="r"><small>${x.d?fmtD(x.d):''}</small><span>${st&&!x.k?`${x.q!=null?num(Math.abs(x.q))+'주':''}${usd&&x.fx?' · '+num(x.fx)+'원':''}`:esc(x.n||'')||(x.k?'':'<span class="ph">'+nm+'</span>')}${xk!=='buy'?`<span class="tag">${({sell:'매도',dep:'입금',wd:'출금'})[xk]}</span>`:''}</span><span class="${xk==='sell'||xk==='wd'?'neg':''}">${xk==='wd'?'−':''}${n(Math.abs(x.a))}</span><small>${n(cum)}</small><button class="x" onclick="VE={c:'${c}',i:${i},j:${j}};draw()" aria-label="수정">✎</button><button class="x" onclick="ivDel('${c}',${i},${j})" aria-label="삭제">✕</button></div>`});
+  h+=`<div class="f">${st?stF('ivx',null).replace(/id="ivx-(\w)"/g,(_,k)=>`id="ivx-${k}"`):`<select id="ivt-${c}">${KO(null,'매수 (투자)','매도 (회수)')}</select><input id="iva-${c}" inputmode="decimal" placeholder="금액 (식도 가능)"><input class="w" id="ivm-${c}" placeholder="${nm} (선택)">`}${dateField('ivd-'+c,dflt())}<button onclick="ivTx('${c}',${i})">내역 추가</button></div></div>`;
   {const o=a.op||{},I=(f,v,l)=>`<label class="opl">${l}<input inputmode="decimal" value="${has(o,f)?o[f]:''}" onchange="ivOp('${c}',${i},'${f}',this.value)" aria-label="${l}"></label>`;
    h+=`<div class="ivs"><h3>기초 값 (작년 말 기준 · 선택)</h3><div class="opg">${re?I('v','시세','시세')+I('d','대출 잔액','대출 잔액'):st?I('p','종가'+(usd?' ($)':''),'종가'+(usd?' ($)':'')):I('v','평가 금액','평가 금액')}</div><div class="lk" style="color:var(--mu)">올해 이전에 산 자산은 투자 내역에 실제 매수일(예: 2024/5/3)로 넣고, 여기에 작년 말 값을 넣으면 1월부터 이어져요. 올해 시세를 입력하기 전까지 이 값을 써요.</div></div>`}
   if(st){h+=`<div class="ivs"><h3>월별 종가 ${usd?'(달러)':'(원)'}</h3><div class="vg hd"><span>월</span><span>보유 수량</span><span>종가${usd?' ($)':''}</span><span>평가(원)</span></div>`;
@@ -1013,19 +970,20 @@ function ivAsset(c,a,i){const m=M,inv=invAt(a,m),val=netAt(a,m,c),g=val-inv,open
    for(let k=1;k<=12;k++){const lp=lastK(a.px,k),ld=lastK(a.db,k),hp=has(a.px,k),hd=has(a.db,k),show=invAt(a,k)||lp||ld;h+=`<div class="vg"><span>${k}월</span><span><input inputmode="numeric" value="${hp?a.px[k]:''}" placeholder="${lp?a.px[lp]:''}" onchange="ivPx('${c}',${i},${k},this.value)" aria-label="${k}월 시세"></span><span><input inputmode="numeric" value="${hd?a.db[k]:''}" placeholder="${ld?a.db[ld]:''}" onchange="ivDb(${i},${k},this.value)" aria-label="${k}월 대출 잔액"></span><span>${show?nn(netAt(a,k,c)):'-'}</span></div>`}
    h+=`<div class="lk" style="color:var(--mu)">순자산 = 시세 − 대출 잔액 · 비워 두면 직전에 입력한 값을 써요 (흐린 숫자) · 시세를 입력하기 전에는 내 투자 원금 + 대출 잔액을 시세로 봐요</div></div>`}
   else{h+=`<div class="ivs"><h3>월별 시세 (그 달 평가 금액)</h3><div class="vg hd"><span>월</span><span>원금</span><span>평가 금액</span><span>손익</span></div>`;
-   for(let k=1;k<=12;k++){const iv=invAt(a,k),vv=grossAt(a,k,c),hp=has(a.px,k);h+=`<div class="vg"><span>${k}월</span><span>${n(iv).replace('원','')}</span><span><input inputmode="numeric" value="${hp?a.px[k]:''}" placeholder="${(iv||hp||Object.keys(a.px||{}).length)?Math.round(vv):''}" onchange="ivPx('${c}',${i},${k},this.value)" aria-label="${k}월 평가 금액"></span><span class="${cls(vv-iv)}">${(iv||hp)?sg(vv-iv).replace('원',''):'-'}</span></div>`}
-   h+=`<div class="lk" style="color:var(--mu)">비워 두면 직전에 입력한 시세에 새로 투자한 금액만 더해서 보여줘요 (흐린 숫자)</div></div>`}
+   for(let k=1;k<=12;k++){const iv=invAt(a,k),gv=grossAt(a,k,c),vv=netAt(a,k,c),hp=has(a.px,k);h+=`<div class="vg"><span>${k}월</span><span>${n(iv).replace('원','')}</span><span><input inputmode="numeric" value="${hp?a.px[k]:''}" placeholder="${(iv||hp||Object.keys(a.px||{}).length)?Math.round(gv):''}" onchange="ivPx('${c}',${i},${k},this.value)" aria-label="${k}월 평가 금액"></span><span class="${cls(vv-iv)}">${(iv||hp)?sg(vv-iv).replace('원',''):'-'}</span></div>`}
+   h+=`<div class="lk" style="color:var(--mu)">코인 평가 금액만 넣어요 (현금 제외) · 비워 두면 직전 시세에 그 뒤 매수·매도만 반영해서 보여줘요 (흐린 숫자) · 손익은 현금까지 더해서 계산해요</div></div>`}
   h+=`<div class="ivs"><h3>항목 관리</h3><div class="f"><input class="w" value="${esc(a.n).replace(/"/g,'&quot;')}" onchange="ivRen('${c}',${i},this.value)" aria-label="이름">${st&&usd?`<input class="w" value="${esc(a.tk||'')}" autocapitalize="characters" placeholder="티커 (예: NVDA) · 종가 자동 불러오기에 써요" onchange="ivTk(${i},this.value)" aria-label="티커">`:''}${st?`<select class="w" onchange="ivCur(${i},this.value)" aria-label="통화"><option value="USD"${usd?' selected':''}>달러 종목 (환율 적용)</option><option value="KRW"${usd?'':' selected'}>원화 종목</option></select>`:''}${VD&&VD.c===c&&VD.i===i?`<div class="w lk" style="color:var(--rd)">‘${esc(a.n)}’ 항목과 모든 내역을 삭제할까요?</div><button class="h" style="background:var(--rd)" onclick="ivDelA('${c}',${i})">삭제</button><button class="h g" onclick="VD=null;draw()">취소</button>`:`<button class="w g" style="background:var(--bg);color:var(--rd);border:1px solid var(--ln)" onclick="VD={c:'${c}',i:${i}};draw()">이 항목 삭제</button>`}</div></div>`}
  return h+'</div>'}
 function ivAdd(c){const el=$('#ivn-'+c),v=el.value.trim();if(!v)return msg('이름을 입력해 주세요');const a={n:v,tx:[],px:{}};if(c==='st'){a.cur=$('#ivc-st').value;const t=$('#ivk-st').value.trim().toUpperCase();if(t)a.tk=t}if(c==='re')a.db={};S.iv[c].push(a);VA[c]=S.iv[c].length-1;save();draw()}
 function ivRd(pre,st,usd){const am=ev($('#'+pre+'-a').value);if(!(am>0)){msg('금액을 입력해 주세요 (예: 10000000)');return null}
  const o={a:Math.round(am)};if(st){const q=ev($('#'+pre+'-q').value);if(!(q>0)){msg('주식 수를 입력해 주세요');return null}o.q=Math.round(q*1e6)/1e6;if(usd){const f=ev($('#'+pre+'-f').value);if(!(f>0)){msg('환율을 입력해 주세요 (예: 1380)');return null}o.fx=Math.round(f*100)/100}}return o}
-function ivTx(c,i){const a=S.iv[c][i],st=c==='st',usd=st&&a.cur!=='KRW',p=st?'ivx':'iv',dd=parseD($('#ivd-'+c).value);
- const o=st?ivRd('ivx',1,usd):(()=>{const am=ev($('#iva-'+c).value);if(!(am>0)){msg('금액을 입력해 주세요 (예: 10000000)');return null}return{a:Math.round(am)}})();if(!o)return;if(!dd)return msg('날짜는 11/1 처럼 입력해 주세요');
- const out=$(st?'#ivx-t':'#ivt-'+c).value==='out';o.d=dd;if(out){o.a=-o.a;if(st)o.q=-o.q}if(!st)o.n=$('#ivm-'+c).value.trim();a.tx.push(o);srt(a.tx);save();draw()}
-function ivSave(c,i,j){const a=S.iv[c][i],st=c==='st',usd=st&&a.cur!=='KRW',dd=parseD($('#ive-d').value);
- const o=st?ivRd('ive',1,usd):(()=>{const am=ev($('#ive-a').value);if(!(am>0)){msg('금액을 입력해 주세요');return null}return{a:Math.round(am)}})();if(!o)return;if(!dd)return msg('날짜는 11/1 처럼 입력해 주세요');
- const x=a.tx[j],out=$('#ive-t').value==='out';x.d=dd;x.a=out?-o.a:o.a;if(st){x.q=out?-o.q:o.q;if(usd)x.fx=o.fx}else x.n=$('#ive-m').value.trim();srt(a.tx);VE=null;save();draw()}
+function ivTx(c,i){const a=S.iv[c][i],kv=$(c==='st'?'#ivx-t':'#ivt-'+c).value,cf=kv==='dep'||kv==='wd',st=c==='st'&&!cf,usd=st&&a.cur!=='KRW',p=st?'ivx':'iv',dd=parseD($('#ivd-'+c).value);
+ const o=c==='st'?ivRd('ivx',st,usd):(()=>{const am=ev($('#iva-'+c).value);if(!(am>0)){msg('금액을 입력해 주세요 (예: 10000000)');return null}return{a:Math.round(am)}})();if(!o)return;if(!dd)return msg('날짜는 11/1 처럼 입력해 주세요');
+ const out=kv==='out';o.d=dd;if(cf)o.k=kv;else if(out){o.a=-o.a;if(st)o.q=-o.q}if(c!=='st')o.n=$('#ivm-'+c).value.trim();a.tx.push(o);srt(a.tx);save();draw()}
+function ivSave(c,i,j){const a=S.iv[c][i],kv=$('#ive-t').value,cf=kv==='dep'||kv==='wd',st=c==='st'&&!cf,usd=st&&a.cur!=='KRW',dd=parseD($('#ive-d').value);
+ const o=c==='st'?ivRd('ive',st,usd):(()=>{const am=ev($('#ive-a').value);if(!(am>0)){msg('금액을 입력해 주세요');return null}return{a:Math.round(am)}})();if(!o)return;if(!dd)return msg('날짜는 11/1 처럼 입력해 주세요');
+ const x=a.tx[j],out=kv==='out';x.d=dd;delete x.k;if(cf){x.k=kv;x.a=o.a;delete x.q;delete x.fx}else{x.a=out?-o.a:o.a;if(st){x.q=out?-o.q:o.q;if(usd)x.fx=o.fx}}if(c!=='st')x.n=$('#ive-m').value.trim();srt(a.tx);VE=null;save();draw()}
+function ivKind(pre,v){const cf=v==='dep'||v==='wd';['q','f'].forEach(k=>{const e=$('#'+pre+'-'+k);if(e)e.style.display=cf?'none':''});const a=$('#'+pre+'-a');if(a)a.placeholder=cf?(v==='dep'?'입금액 (원)':'출금액 (원)'):'투자금액 (원)'}
 function ivDel(c,i,j){S.iv[c][i].tx.splice(j,1);VE=null;save();draw()}
 function ivPx(c,i,k,v){const a=S.iv[c][i];v=String(v).trim();a.px=a.px||{};if(v===''){delete a.px[k]}else{const x=ev(v);if(isNaN(x)||x<0){msg('숫자나 식(예: 1500*30)을 입력해 주세요');return draw()}a.px[k]=c==='st'?Math.round(x*10000)/10000:Math.round(x)}save();draw()}
 function ivDb(i,k,v){const a=S.iv.re[i];v=String(v).trim();a.db=a.db||{};if(v===''){delete a.db[k]}else{const x=ev(v);if(isNaN(x)||x<0){msg('숫자나 식을 입력해 주세요');return draw()}a.db[k]=Math.round(x)}save();draw()}
@@ -1188,6 +1146,57 @@ const lcsK=(a,b)=>{let best=0;const p=Array(b.length+1).fill(0);for(let i=1;i<=a
 function nfixL(n){const k=nkey(n);if(k.length<4||k.replace(/\D/g,'').length>k.length/2)return '';const F=S.nfix||{},V=[...new Set([...(S.nv||[]),...Object.values(F),...NV0])];let bv='',bs=0,tie=false;
  V.forEach(v=>{const x=nkey(v);if(x.length<4)return;const l=lcsK(k,x);if(l<4||l<Math.min(k.length,x.length)*.5)return;if(l>bs){bs=l;bv=v;tie=false}else if(l===bs&&nkey(v)!==nkey(bv))tie=true});return tie?'':bv}
 function nfixA(o){if(!(o.a>=1000))return '';const c=(S.nam||{})[o.t+':'+o.a];if(!c||nkey(c)===nkey(o.n))return '';return o.a>=10000||lcsK(nkey(o.n),nkey(c))>=2?c:''}
+/* ===== GitHub 동기화: 저장소·경로·토큰은 이 기기 브라우저(localStorage)에만, 가계부 데이터(S)에는 넣지 않아요 ===== */
+const GKEY='ledger26_gh_sync';let GS={};try{GS=JSON.parse(localStorage.getItem(GKEY))||{}}catch(e){GS={}}
+const gDef=()=>({repo:'tjddnd0329/asw-data',path:'ledger26.json'});
+const gq=v=>esc(String(v==null?'':v)).replace(/"/g,'&quot;');
+const ghSav=()=>{try{localStorage.setItem(GKEY,JSON.stringify(GS))}catch(e){}};
+const gv=k=>{const el=$('#gh-'+k);return el?String(el.value||'').trim():String(GS[k]||'').trim()};
+function ghCfg(){const d=gDef();GS.repo=gv('repo')||GS.repo||d.repo;GS.path=gv('path')||GS.path||d.path;GS.tok=gv('tok')||GS.tok||'';ghSav();return{repo:GS.repo,path:GS.path,tok:GS.tok}}
+const b64e=s=>{const u=new TextEncoder().encode(s);let b='';for(let i=0;i<u.length;i+=32768)b+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(b)};
+const b64d=s=>{const x=atob(String(s||'').replace(/\s/g,''));const u=new Uint8Array(x.length);for(let i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return new TextDecoder('utf-8').decode(u)};
+const ghUrl=c=>'https://api.github.com/repos/'+c.repo+'/contents/'+String(c.path||'').split('/').filter(Boolean).map(encodeURIComponent).join('/');
+async function ghReq(c,method,body){const r=await fetch(ghUrl(c),{method:method||'GET',cache:'no-store',headers:{Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',Authorization:'Bearer '+c.tok,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});let j=null;try{j=await r.json()}catch(e){}return{s:r.status,ok:r.ok,j:j}}
+const ghErr=(s,j,w)=>s===401?'토큰이 올바르지 않아요. GitHub에서 토큰을 다시 확인해 주세요':s===403?'권한이 없거나 요청 한도를 넘었어요. 토큰에 그 저장소의 Contents 읽기·쓰기 권한이 있는지 확인해 주세요':s===404?w==='pull'?'GitHub에 그 파일이 없어요. 저장소·경로를 확인하거나 먼저 ‘올리기’를 해 주세요':'저장소를 찾지 못했어요. 저장소 이름과 토큰 권한을 확인해 주세요':s===409||s===422?'GitHub 쪽 내용이 그사이 바뀌었어요. 잠시 뒤 다시 시도해 주세요':'GitHub에서 처리하지 못했어요 ('+s+')'+(j&&j.message?' · '+j.message:'');
+const ghStamp=()=>{const d=new Date();return d.getFullYear()+'-'+pd(d.getMonth()+1)+'-'+pd(d.getDate())+' '+pd(d.getHours())+':'+pd(d.getMinutes())};
+const ghWhen=()=>{if(!GS.at)return '아직 GitHub과 주고받은 적이 없어요';const d=new Date(GS.at);if(isNaN(d.getTime()))return '';return '마지막 동기화: '+(d.getMonth()+1)+'월 '+d.getDate()+'일 '+pd(d.getHours())+':'+pd(d.getMinutes())+' · '+(GS.dir==='push'?'올리기':'불러오기')};
+const ghBak=()=>{try{return !!localStorage.getItem(GKEY+'_bak')}catch(e){return false}};
+const ghCur=()=>{const d=gDef();return{repo:String(GS.repo||d.repo).trim(),path:String(GS.path||d.path).trim(),tok:String(GS.tok||'').trim()}};
+const ghAutoOn=()=>GS.auto!==false;
+function ghAutoTog(){GS.auto=!ghAutoOn();ghSav();draw();msg('앱 열 때 자동 불러오기를 '+(ghAutoOn()?'켰어요':'껐어요'))}
+function ghRead(o){o.pm=o.pm||PM0.slice();o.sr=o.sr||SR0.slice();S=o;Y=S.yr||2026;S.Y=S.Y||{};S.yr=Y;ivFix();save();draw()}
+let ghAutoBusy=false;
+async function ghAutoPull(){if(!ghAutoOn()||ghAutoBusy)return;const c=ghCur();if(!c.tok||!c.repo||!c.path)return;
+ ghAutoBusy=true;const before=JSON.stringify(S),sha0=GS.sha||'';
+ try{let r;try{r=await ghReq(c)}catch(e){return}
+  if(!r.ok||!r.j||!r.j.sha)return;
+  const sha=r.j.sha;if(sha===sha0)return;
+  if(JSON.stringify(S)!==before||(GS.sha||'')!==sha0)return;
+  const ae=document.activeElement,tg=ae&&ae.tagName;if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT')return;
+  if(!r.j.content)return;
+  let o;try{o=JSON.parse(b64d(r.j.content))}catch(e){return}
+  if(!o||!o.m)return;
+  try{localStorage.setItem(GKEY+'_bak',JSON.stringify(S))}catch(e){}
+  GS.at=new Date().toISOString();GS.dir='pull';GS.sha=sha;ghSav();
+  ghRead(o);msg('GitHub에서 최신 내역을 불러왔어요')}finally{ghAutoBusy=false}}
+async function ghPull(){const c=ghCfg();if(!c.tok)return msg('GitHub 토큰을 입력해 주세요');
+ let r;try{r=await ghReq(c)}catch(e){return msg('GitHub에 연결하지 못했어요. 인터넷 연결을 확인해 주세요')}
+ if(!r.ok)return msg(ghErr(r.s,r.j,'pull'));
+ if(!r.j||!r.j.content)return msg('GitHub 파일이 비어 있어요. 먼저 ‘올리기’로 데이터를 올려 주세요');
+ let o;try{o=JSON.parse(b64d(r.j.content))}catch(e){return msg('GitHub 파일을 읽지 못했어요. 가계부 데이터 파일이 맞는지 확인해 주세요')}
+ if(!o||!o.m)return msg('GitHub 파일이 가계부 데이터가 아니에요. 파일 경로를 확인해 주세요');
+ try{localStorage.setItem(GKEY+'_bak',JSON.stringify(S))}catch(e){}
+ GS.at=new Date().toISOString();GS.dir='pull';GS.sha=r.j.sha||'';ghSav();
+ ghRead(o);msg('GitHub에서 가계부를 불러왔어요')}
+async function ghPush(){const c=ghCfg();if(!c.tok)return msg('GitHub 토큰을 입력해 주세요');
+ let cur;try{cur=await ghReq(c)}catch(e){return msg('GitHub에 연결하지 못했어요. 인터넷 연결을 확인해 주세요')}
+ let sha='';if(cur.ok&&cur.j&&cur.j.sha)sha=cur.j.sha;else if(cur.s!==404)return msg(ghErr(cur.s,cur.j,'push'));
+ const body={message:'가계부 데이터 동기화 '+ghStamp(),content:b64e(JSON.stringify(S,null,2))};if(sha)body.sha=sha;
+ let r;try{r=await ghReq(c,'PUT',body)}catch(e){return msg('GitHub에 올리지 못했어요. 인터넷 연결을 확인해 주세요')}
+ if(!r.ok)return msg(ghErr(r.s,r.j,'push'));
+ GS.at=new Date().toISOString();GS.dir='push';GS.sha=(r.j&&r.j.content&&r.j.content.sha)||sha;ghSav();draw();msg('GitHub에 올렸어요')}
+function ghPushTap(el){if(!el.dataset.ok){el.dataset.ok=1;el.textContent='한 번 더 누르면 GitHub 파일을 지금 화면 데이터로 덮어써요';setTimeout(()=>{if(el.isConnected){delete el.dataset.ok;el.textContent='올리기 (앱 → GitHub)'}},3000);return}ghPush()}
+function ghUndo(){try{const o=JSON.parse(localStorage.getItem(GKEY+'_bak'));if(!o||!o.m)throw 0;ghRead(o);msg('GitHub에서 불러오기 전 상태로 되돌렸어요')}catch(e){msg('되돌릴 데이터가 없거나 되돌리지 못했어요')}}
 function draw(){applyTh();const t=(id,l,c)=>`<button class="${T===id?'on '+c:''}" onclick="T='${id}';draw()">${l}</button>`;
  $('#app').innerHTML=`<div class="tabs"><button class="yb${YO?' on':''}" onclick="YO=!YO;draw()" aria-label="연도 선택 · 버전 ${APP_VER}">${Y} ▾<small class="ybv">v${APP_VER}</small></button>${t('a','가계부','a')}${t('v','투자','v')}${t('k','키즈룸','k')}${t('g','관리','b')}</div>`+(YO?yrBar():'')+
  (T==='a'?books():T==='v'?'<div class="ivw">'+invest()+'</div>':T==='k'?kids():manage());if(RVE&&T==='k'&&KS==='r')rvPrev()}
@@ -1206,7 +1215,6 @@ function quickAdd(){try{const q=new URLSearchParams(location.search);if(![...q.k
  srt(d[k]);M=m;T='a';B=k==='pay'?'p':k==='ex'?'x':'l';save();
  const L={liv:'환급',ex:'추가 지출',pay:'고정비'};setTimeout(()=>msg(n(e.a)+' '+(e.n||'')+' · '+L[k]+'에 기록했어요'),300)}catch(err){}}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
-const ghQ=location.search.length>1;
 quickAdd();
 draw();
 if(!ghQ)ghAutoPull();
