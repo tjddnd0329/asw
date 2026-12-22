@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 가계부 v1.5.1 (2026-12-22) -->
+<!-- 가계부 v1.5.2 (2026-12-22) -->
 <html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -138,7 +138,7 @@ div.sub.k>button{font-size:12.5px;padding-left:1px;padding-right:1px}div.sub.k>b
 .rpx.cl>*:not(.fdh){display:none}.rpx>.fdh{margin-bottom:6px}.tagx{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:8px;font-size:11px;font-weight:500;background:var(--bg);color:var(--mu);border:1px solid var(--ln);vertical-align:middle}
 .t-pr{background:color-mix(in srgb,#9b8cff 16%,transparent);color:#9b8cff}.t-yd{background:color-mix(in srgb,#e9a23b 16%,transparent);color:#e9a23b}.t-dn{background:color-mix(in srgb,#e0679a 16%,transparent);color:#e0679a}.acb{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;padding-bottom:2px;scrollbar-width:none}.acb::-webkit-scrollbar{display:none}.acb button{flex:0 0 auto;padding:7px 13px;border:1px solid var(--ln);background:var(--cd);color:var(--tx);border-radius:18px;font:500 13.5px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}.acb button.on{background:var(--ac);color:var(--ivt);border-color:var(--ac);font-weight:700}.acb button.ad{border-style:dashed;color:var(--mu)}
 .acm{margin:-4px 0 10px}.acr{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:5px 0;border-bottom:1px dashed var(--ln)}.acr span:first-child{font-weight:600}.acr small{color:var(--mu)}
-.sub.k button:nth-child(2){flex:1.7}</style></head><body><div id="app"></div>
+.ia>div:first-child{min-width:0;flex:1}.ia>div:first-child>b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ia>div:first-child>small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ia .rt{flex:0 0 auto}.ia .rt b,.ia .rt small{white-space:nowrap}.sub.k button:nth-child(2){flex:1.7}</style></head><body><div id="app"></div>
 <script>
 const KEY='ledger26';let Y=2026;
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
@@ -347,7 +347,7 @@ function dataTab(){const X=S.xs=Object.assign({s:1,p:1,l:1,e:1,k:1,o:1},S.xs||{}
 function togG(id){const a=S.gx=S.gx||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 function togY(id){const a=S.yh=S.yh||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 const ghQ=location.search.length>1;
-const APP_VER='1.5.1',APP_DATE='2026-12-22';
+const APP_VER='1.5.2',APP_DATE='2026-12-22';
 const save=()=>{try{S.ver=APP_VER;localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const blank=()=>({a:0,n:'',d:'',p:''});
 const D=m=>{const x=S.m[m]||(S.m[m]={sal:0,extra:0,liv0:700000,hw:0,he:0,pay:[],liv:[],ex:[],kd:[]});if(!x.pi){while(x.pay.length<10)x.pay.push(blank());x.pi=1}if(!x.xi)x.xi=x.extra?[{n:'',a:x.extra}]:[];if(!x.zi)x.zi=x.zb?[{n:'',a:x.zb}]:[];if(!x.oi)x.oi=x.ob?[{n:'',a:x.ob}]:[];if(!x.bi)x.bi=[];if(!x.si)x.si=x.os?[{r:'',a:x.os}]:[];return x};
@@ -958,7 +958,7 @@ function invest(){let body='';
   ${ser.L?`<div class="c A"><h2>${nm} 월별 합계</h2>${ivTable(ser,re)}</div>`:''}`}
  return ivSub()+(['0','st','co'].includes(VT)?accBar()+(VT==='0'&&selA()!=='all'?'<div class="lk" style="color:var(--mu);margin:-4px 0 10px">계좌를 고르면 주식·코인만 합산해요 (부동산은 전체에서만 보여요)</div>':''):'')+body}
 function ivAsset(c,a,i){const m=M,inv=c!=='re'?flowAt(a,m):invAt(a,m),val=netAt(a,m,c),g=val-inv,open=VA[c]===i,usd=c==='st'&&a.cur!=='KRW',re=c==='re',st=c==='st';
- let sub=`${M}월 원금 ${n(inv)}`;if(st){const sh=shAt(a,m);let uc=0,bq=0;a.tx.forEach(x=>{if(iM(x.d)<=m&&!x.k&&x.q>0){bq+=x.q;uc+=usd&&x.fx?x.a/x.fx:x.a}});sub=`${usd&&a.tk?esc(a.tk)+' · ':''}${num(sh)}주${usd?' · 달러':' · 원화'}${bq?` · 평균 매수가 ${usd?'$':''}${num(uc/bq)}${usd?'':'원'}`:''}`}
+ let sub=`${M}월 원금 ${n(inv)}`;if(st){const sh=shAt(a,m);let uc=0,bq=0;a.tx.forEach(x=>{if(iM(x.d)<=m&&!x.k&&x.q>0){bq+=x.q;uc+=usd&&x.fx?x.a/x.fx:x.a}});sub=`${usd&&a.tk?esc(a.tk)+' · ':''}${num(sh)}주${bq?` · 평균 매수가 ${usd?'$'+(uc/bq).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):Math.round(uc/bq).toLocaleString('ko-KR')+'원'}`:''}`}
  else if(re){sub=`시세 ${n(grossAt(a,m,c))} · 부채 ${n(dbAt(a,m))}`}{const cs=c!=='re'?0:cashAt(a,m);if(cs)sub+=` · 현금 ${n(cs)}`}
  let h=`<div class="c A"><div class="ia" onclick="VA['${c}']=${open?-1:i};VE=null;VD=null;draw()"><div><b>${esc(a.n)}</b>${!re&&selA()==='all'&&S.iv.acc.length>1?`<span class="tagx">${esc(accNm(aOf(a)))}</span>`:''}${re&&!reIn(a)?`<span class="tagx">${a.watch?'관심 단지':'매수가 미입력'} · 합계 제외</span>`:''}<small>${sub}</small></div>${re&&!reIn(a)?`<div class="rt"><b style="color:var(--mu)">참고용</b><small>내 손익 아님</small></div>`:`<div class="rt"><b>${n(val)}</b><small class="${cls(g)}">${sg(g)} · ${ivRate(g,inv)}</small></div>`}</div>`;
  if(open){const nm=c==='re'?'내용':'메모';
@@ -1279,15 +1279,16 @@ function ivHeld(c,a){if(!a.tx.length)return true;return c==='st'?Math.abs(shAt(a
 function ivSC(c){const nm=VC.find(x=>x[0]===c)[1],as=S.iv[c],ser=ivSer([c]),sa=saSt(M,c);
  const idx=as.map((a,i)=>i).filter(i=>inSel(as[i])),held=idx.filter(i=>ivHeld(c,as[i])).sort((x,y)=>grossAt(as[y],M,c)-grossAt(as[x],M,c)),sold=idx.filter(i=>!ivHeld(c,as[i]));
  const fk=lastK(S.iv.fx,M),fxv=fk?S.iv.fx[fk]:(has(S.iv,'fx0')?S.iv.fx0:0);
- const tops=ivFold(c+'acct',saCard(c),`현금 ${n(sa.c)} · 원금 ${n(sa.p)}`,SAE&&SAE.c===c)
-  +(c==='st'?ivFold('stq',ivAuto(),esc(QBZ?'불러오는 중…':(QST||(S.avk?'누르면 지난달까지 불러올 수 있어요':'키를 넣으면 종가도 불러와요'))),QBZ)
+  const cfg=(c==='st'?ivFold('stq',ivAuto(),esc(QBZ?'불러오는 중…':(QST||(S.avk?'누르면 지난달까지 불러올 수 있어요':'키를 넣으면 종가도 불러와요'))),QBZ)
   +ivFold('stfx',ivFxCard(),fxv?`${fk?fk+'월':'작년 말'} ${num(fxv)}원`:'입력 없음'):'')
   +ivFold(c+'add',`<div class="c A"><h2>${nm} 항목 추가</h2><div class="f"><input class="w" id="ivn-${c}" placeholder="${c==='st'?'종목 (예: 엔비디아, 삼성전자)':'예: 비트코인'}" onkeydown="if(event.key==='Enter')ivAdd('${c}')">${c==='st'?`<input class="w" id="ivk-st" autocapitalize="characters" placeholder="티커 (달러 종목, 예: NVDA)" aria-label="티커"><select class="w" id="ivc-st" aria-label="통화"><option value="USD">달러 종목 (환율 적용)</option><option value="KRW">원화 종목</option></select>`:''}${accSel(c)}<button onclick="ivAdd('${c}')">추가</button></div></div>`,`＋ 새 ${c==='st'?'종목':'항목'}${selA()!=='all'?' · '+esc(accNm(selA())):''}`);
+ const acctF=ivFold(c+'acct',saCard(c),`현금 ${n(sa.c)} · 원금 ${n(sa.p)}`,SAE&&SAE.c===c),cfgOpen=!!O['fd_'+c+'cfg']||QBZ||!as.length;
  const soldOpen=sold.includes(VA[c])||!!O['fd_'+c+'sold'],soldL=c==='st'?'매도 완료 종목':'매도 완료 항목';
  return `${ivMonths()}${ivTiles(ser,c)}<div class="c A"><h2>${nm} 증감 추이</h2>${ivChart(ser,'평가 금액')}</div>
- ${held.map(i=>ivAsset(c,as[i],i)).join('')||(as.length?'':`<div class="c A"><div class="emp">아직 ${nm} 항목이 없어요. 아래 ‘${nm} 항목 추가’에서 넣어 주세요.</div></div>`)}
- ${sold.length?`<div class="c A fd"><button class="fdh" onclick="O['fd_${c}sold']=${soldOpen?'false':'true'};draw()" aria-expanded="${soldOpen}"><b>${soldL} ${sold.length}개 보기</b><small></small><i>${soldOpen?'▲':'▼'}</i></button></div>${soldOpen?sold.map(i=>ivAsset(c,as[i],i)).join(''):''}`:''}
- <div class="fdg">${tops}${ser.L?ivFold(c+'tbl',`<div class="c A"><h2>${nm} 월별 합계</h2>${ivTable(ser,false)}</div>`,`${ser.L}개월`):''}</div>`}
+ ${held.map(i=>ivAsset(c,as[i],i)).join('')||(as.length?'':`<div class="c A"><div class="emp">아직 ${nm} 항목이 없어요. 아래 ‘설정 · 추가’에서 넣어 주세요.</div></div>`)}
+ <div class="fdg">${acctF}${ser.L?ivFold(c+'tbl',`<div class="c A"><h2>${nm} 월별 합계</h2>${ivTable(ser,false)}</div>`,`${ser.L}개월`):''}
+ ${sold.length?`<div class="c A fd"><button class="fdh" onclick="O['fd_${c}sold']=${soldOpen?'false':'true'};draw()" aria-expanded="${soldOpen}"><b>${soldL} ${sold.length}개</b><small>${soldOpen?'':'눌러서 보기'}</small><i>${soldOpen?'▲':'▼'}</i></button></div>${soldOpen?sold.map(i=>ivAsset(c,as[i],i)).join(''):''}`:''}
+ <div class="c A fd"><button class="fdh" onclick="O['fd_${c}cfg']=${cfgOpen?'false':'true'};draw()" aria-expanded="${cfgOpen}"><b>설정 · 추가</b><small>${c==='st'?'시세 불러오기 · 환율 · 종목 추가':'항목 추가'}</small><i>${cfgOpen?'▲':'▼'}</i></button></div>${cfgOpen?cfg:''}</div>`}
 
 /* ===== 부동산 화면 정리 ===== */
 const reIn=a=>!a.watch&&(+a.bp>0);
