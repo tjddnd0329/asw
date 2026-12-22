@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 가계부 v1.3.0 (2026-12-22) -->
+<!-- 가계부 v1.3.1 (2026-12-22) -->
 <html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -342,7 +342,7 @@ function dataTab(){const X=S.xs=Object.assign({s:1,p:1,l:1,e:1,k:1,o:1},S.xs||{}
 function togG(id){const a=S.gx=S.gx||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 function togY(id){const a=S.yh=S.yh||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 const ghQ=location.search.length>1;
-const APP_VER='1.3.0',APP_DATE='2026-12-22';
+const APP_VER='1.3.1',APP_DATE='2026-12-22';
 const save=()=>{try{S.ver=APP_VER;localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const blank=()=>({a:0,n:'',d:'',p:''});
 const D=m=>{const x=S.m[m]||(S.m[m]={sal:0,extra:0,liv0:700000,hw:0,he:0,pay:[],liv:[],ex:[],kd:[]});if(!x.pi){while(x.pay.length<10)x.pay.push(blank());x.pi=1}if(!x.xi)x.xi=x.extra?[{n:'',a:x.extra}]:[];if(!x.zi)x.zi=x.zb?[{n:'',a:x.zb}]:[];if(!x.oi)x.oi=x.ob?[{n:'',a:x.ob}]:[];if(!x.bi)x.bi=[];if(!x.si)x.si=x.os?[{r:'',a:x.os}]:[];return x};
@@ -945,7 +945,7 @@ function invest(){let body='';
   <div class="c A"><h2>${M}월 자산별 현황</h2><table class="tb ivt"><tr><th>자산</th><th>원금(${U})</th><th>평가(${U})</th><th>손익(${U})</th><th>수익률</th></tr>${rows}</table></div>
   ${ser.L?`<div class="c A"><h2>월별 합계</h2>${ivTable(ser)}</div>`:''}`}
  else{const c=VT,nm=VC.find(x=>x[0]===c)[1],as=S.iv[c],ser=ivSer([c]),re=c==='re';
-  body=`${ivMonths()}${ivTiles(ser,c)}${c==='st'?saCard('st')+ivAuto()+ivFxCard():c==='co'?saCard('co'):''}<div class="c A"><h2>${nm} 증감 추이</h2>${ivChart(ser,re?'순자산':'평가 금액')}</div>
+  body=`${ivMonths()}${ivTiles(ser,c)}${c==='st'?saCard('st')+ivAuto()+ivFxCard():c==='co'?saCard('co'):c==='re'?reInput():''}<div class="c A"><h2>${nm} 증감 추이</h2>${ivChart(ser,re?'순자산':'평가 금액')}</div>
   ${as.map((a,i)=>ivAsset(c,a,i)).join('')||`<div class="c A"><div class="emp">아직 ${nm} 항목이 없어요. 아래에서 추가하세요.</div></div>`}
   <div class="c A"><h2>${nm} 항목 추가</h2><div class="f"><input class="w" id="ivn-${c}" placeholder="${c==='re'?'예: 강남 아파트':c==='st'?'종목 (예: 엔비디아, 삼성전자)':'예: 비트코인'}" onkeydown="if(event.key==='Enter')ivAdd('${c}')">${c==='st'?`<input class="w" id="ivk-st" autocapitalize="characters" placeholder="티커 (달러 종목, 예: NVDA)" aria-label="티커"><select class="w" id="ivc-st" aria-label="통화"><option value="USD">달러 종목 (환율 적용)</option><option value="KRW">원화 종목</option></select>`:''}<button onclick="ivAdd('${c}')">추가</button></div></div>
   ${ser.L?`<div class="c A"><h2>${nm} 월별 합계</h2>${ivTable(ser,re)}</div>`:''}`}
@@ -1241,8 +1241,8 @@ function reTrades(a,i){const L=(a.tr||[]).map((x,j)=>[x,j]).sort((u,v)=>u[0].d<v
  const list=L.map(([x,j])=>`<div class="r"><small>${x.d?fmtD(x.d):''}</small><span>${x.f?x.f+'층 ':''}${esc(x.n||'')}</span><span>${n(x.p)}</span><small>${x.d.slice(0,4)!=String(Y)?x.d.slice(2,4)+'년':''}</small><span></span><button class="x" onclick="reDelT(${i},${j})" aria-label="삭제">✕</button></div>`).join('');
  return `<div class="ivs"><h3>실거래 내역 (같은 단지·평형)</h3>
  ${mt?`<table class="tb ivt"><tr><th>월</th><th>건수</th><th>최고(원)</th><th>평균(원)</th><th>최저(원)</th></tr>${mt}</table>`:''}${reChart(a)}
- <div class="f"><input id="rtp-${i}" inputmode="numeric" placeholder="거래가 (예: 615000000)" aria-label="거래가"><input id="rtf-${i}" inputmode="numeric" placeholder="층 (선택)" aria-label="층">${dateField('rtd-'+i,dflt())}<input class="w" id="rtn-${i}" placeholder="메모 (선택, 예: 84㎡)"><button onclick="reAddT(${i})">거래 추가</button></div>
- ${list?`<details class="hgt"><summary>전체 거래 ${L.length}건 보기</summary>${list}</details>`:'<div class="emp">아직 실거래 내역이 없어요. 국토부 실거래가 등에서 보고 넣어 주세요.</div>'}</div>`}
+ 
+ ${list?`<details class="hgt"><summary>전체 거래 ${L.length}건 보기</summary>${list}</details>`:'<div class="emp">아직 실거래 내역이 없어요. 위의 ‘시세 입력’에서 넣어 주세요.</div>'}</div>`}
 function reChart(a){const S3=[];for(let m=1;m<=12;m++){const g=(a.tr||[]).filter(x=>x.d.slice(0,7)===ymOf(m));S3.push(g.length?reAgg(g):null)}if(!S3.some(x=>x))return '';
  const bp=+a.bp||0,vals=S3.filter(x=>x).flatMap(x=>[x.max,x.min]).concat(bp?[bp]:[]),hi=Math.max(...vals),lo=Math.min(...vals),pad=(hi-lo)*.15||hi*.05,mx=hi+pad,mn=lo-pad,W=340,H=170,L=46,Bt=20,Tp=8,y=v=>Tp+(mx-v)/(mx-mn)*(H-Tp-Bt),cw=(W-L)/12,cx=i=>L+cw*i+cw/2;
  let g='';[mn,(mn+mx)/2,mx].forEach(v=>g+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--ln)" stroke-dasharray="3 3"/><text x="${L-4}" y="${y(v)+3}" text-anchor="end" font-size="10" fill="var(--mu)">${axF(v)}</text>`);
@@ -1250,8 +1250,17 @@ function reChart(a){const S3=[];for(let m=1;m<=12;m++){const g=(a.tr||[]).filter
  const pts=S3.map((A,i)=>A?cx(i)+','+y(A.avg):null).filter(Boolean).join(' ');if(pts.split(' ').length>1)g+=`<polyline points="${pts}" fill="none" stroke="var(--iv)" stroke-width="1.5"/>`;
  if(bp)g+=`<line x1="${L}" x2="${W}" y1="${y(bp)}" y2="${y(bp)}" stroke="var(--ho)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="월별 실거래가 범위와 평균, 매수가">${g}</svg><div class="lgd"><span><i style="background:var(--iv)"></i>평균 (막대: 최고~최저)</span>${bp?'<span><i style="background:var(--ho);height:3px"></i>내 매수가</span>':''}</div>`}
-function reAddT(i){const a=S.iv.re[i],p=ev($('#rtp-'+i).value);if(!(p>0))return msg('거래가를 입력해 주세요');const d=parseD($('#rtd-'+i).value);if(!d)return msg('날짜는 11/1 처럼 입력해 주세요');const f=$('#rtf-'+i).value.trim();
- (a.tr=a.tr||[]).push(Object.assign({d,p:Math.round(p)},f?{f}:{},$('#rtn-'+i).value.trim()?{n:$('#rtn-'+i).value.trim()}:{}));a.tr.sort((u,v)=>u.d<v.d?-1:u.d>v.d?1:0);save();draw()}
+let RSEL=0;
+function reInput(){const L=S.iv.re;if(!L.length)return `<div class="c A"><h2>시세 입력</h2><div class="emp">먼저 아래에서 부동산 항목을 추가하면 실거래 시세를 넣을 수 있어요.</div></div>`;
+ if(RSEL>=L.length)RSEL=0;const a=L[RSEL],R=(a.tr||[]).slice().sort((u,v)=>u.d<v.d?1:-1).slice(0,5),A=reMon(a,M),bp=+a.bp||0;
+ return `<div class="c A"><h2>시세 입력 <small class="hint" style="font-size:12px">실거래가</small></h2>
+ <div class="f">${L.length>1?`<select class="w" onchange="RSEL=+this.value;draw()" aria-label="항목">${L.map((x,j)=>`<option value="${j}"${j===RSEL?' selected':''}>${esc(x.n)}</option>`).join('')}</select>`:`<div class="w lk" style="margin:0"><b>${esc(a.n)}</b></div>`}
+ <input id="rtp" inputmode="numeric" placeholder="거래가 (예: 615000000)" aria-label="거래가"><input id="rtf" inputmode="numeric" placeholder="층 (선택)" aria-label="층">${dateField('rtd',dflt())}<input class="w" id="rtn" placeholder="메모 (선택, 예: 84㎡)"><button class="w" onclick="reAddT(RSEL)">거래 추가</button></div>
+ ${A?`<div class="lk" style="color:var(--mu)">${A.own?M+'월':(+A.ym.slice(5))+'월'} 실거래 ${A.n}건 · 평균 ${n(A.avg)} · 최고 ${n(A.max)} · 최저 ${n(A.min)}${bp?` · 평균 기준 차익 <b class="${cls(A.avg-bp)}">${sg(A.avg-bp)}</b>`:''}</div>`:''}
+ ${R.length?`<div class="ivs"><h3>최근 입력</h3>${R.map(x=>{const j=a.tr.indexOf(x);return `<div class="r"><small>${fmtD(x.d)}</small><span>${x.f?x.f+'층 ':''}${esc(x.n||'')}</span><span>${n(x.p)}</span><small>${x.d.slice(0,4)!=String(Y)?x.d.slice(2,4)+'년':''}</small><span></span><button class="x" onclick="reDelT(${RSEL},${j})" aria-label="삭제">✕</button></div>`}).join('')}</div>`:''}
+ <div class="lk" style="color:var(--mu)">차익 비교(최고가·평균가 등)는 아래 항목을 누르면 볼 수 있어요</div></div>`}
+function reAddT(i){const a=S.iv.re[i],p=ev($('#rtp').value);if(!(p>0))return msg('거래가를 입력해 주세요');const d=parseD($('#rtd').value);if(!d)return msg('날짜는 11/1 처럼 입력해 주세요');const f=$('#rtf').value.trim(),nm=$('#rtn').value.trim();
+ (a.tr=a.tr||[]).push(Object.assign({d,p:Math.round(p)},f?{f}:{},nm?{n:nm}:{}));a.tr.sort((u,v)=>u.d<v.d?-1:u.d>v.d?1:0);save();draw();msg(a.n+'에 거래를 추가했어요')}
 function reDelT(i,j){S.iv.re[i].tr.splice(j,1);save();draw()}
 function reBP(i,v){const x=ev(String(v).trim());const a=S.iv.re[i];if(String(v).trim()===''){delete a.bp}else{if(!(x>0)){msg('숫자를 입력해 주세요');return draw()}a.bp=Math.round(x)}save();draw()}
 function reSetB(i,k){S.iv.re[i].pb=k;save();draw()}
