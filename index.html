@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 가계부 v1.5.2 (2026-12-22) -->
+<!-- 가계부 v1.6.1 (2026-12-22) -->
 <html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -138,7 +138,9 @@ div.sub.k>button{font-size:12.5px;padding-left:1px;padding-right:1px}div.sub.k>b
 .rpx.cl>*:not(.fdh){display:none}.rpx>.fdh{margin-bottom:6px}.tagx{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:8px;font-size:11px;font-weight:500;background:var(--bg);color:var(--mu);border:1px solid var(--ln);vertical-align:middle}
 .t-pr{background:color-mix(in srgb,#9b8cff 16%,transparent);color:#9b8cff}.t-yd{background:color-mix(in srgb,#e9a23b 16%,transparent);color:#e9a23b}.t-dn{background:color-mix(in srgb,#e0679a 16%,transparent);color:#e0679a}.acb{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;padding-bottom:2px;scrollbar-width:none}.acb::-webkit-scrollbar{display:none}.acb button{flex:0 0 auto;padding:7px 13px;border:1px solid var(--ln);background:var(--cd);color:var(--tx);border-radius:18px;font:500 13.5px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}.acb button.on{background:var(--ac);color:var(--ivt);border-color:var(--ac);font-weight:700}.acb button.ad{border-style:dashed;color:var(--mu)}
 .acm{margin:-4px 0 10px}.acr{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:5px 0;border-bottom:1px dashed var(--ln)}.acr span:first-child{font-weight:600}.acr small{color:var(--mu)}
-.ia>div:first-child{min-width:0;flex:1}.ia>div:first-child>b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ia>div:first-child>small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ia .rt{flex:0 0 auto}.ia .rt b,.ia .rt small{white-space:nowrap}.sub.k button:nth-child(2){flex:1.7}</style></head><body><div id="app"></div>
+.ia>div:first-child{min-width:0;flex:1}.ia>div:first-child>b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ia>div:first-child>small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ia .rt{flex:0 0 auto}.ia .rt b,.ia .rt small{white-space:nowrap}.cd.cl{box-shadow:inset 0 0 0 2px color-mix(in srgb,#3fb8a8 70%,transparent)}.clb{font-size:11px;margin-right:2px}.cal7.cm .cd:not(.e){cursor:pointer;outline:1px dashed color-mix(in srgb,#3fb8a8 60%,transparent);outline-offset:-3px}
+.clr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}.clr input{width:110px;text-align:right}
+.sub.k button:nth-child(2){flex:1.7}</style></head><body><div id="app"></div>
 <script>
 const KEY='ledger26';let Y=2026;
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
@@ -347,7 +349,7 @@ function dataTab(){const X=S.xs=Object.assign({s:1,p:1,l:1,e:1,k:1,o:1},S.xs||{}
 function togG(id){const a=S.gx=S.gx||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 function togY(id){const a=S.yh=S.yh||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 const ghQ=location.search.length>1;
-const APP_VER='1.5.2',APP_DATE='2026-12-22';
+const APP_VER='1.6.1',APP_DATE='2026-12-22';
 const save=()=>{try{S.ver=APP_VER;localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const blank=()=>({a:0,n:'',d:'',p:''});
 const D=m=>{const x=S.m[m]||(S.m[m]={sal:0,extra:0,liv0:700000,hw:0,he:0,pay:[],liv:[],ex:[],kd:[]});if(!x.pi){while(x.pay.length<10)x.pay.push(blank());x.pi=1}if(!x.xi)x.xi=x.extra?[{n:'',a:x.extra}]:[];if(!x.zi)x.zi=x.zb?[{n:'',a:x.zb}]:[];if(!x.oi)x.oi=x.ob?[{n:'',a:x.ob}]:[];if(!x.bi)x.bi=[];if(!x.si)x.si=x.os?[{r:'',a:x.os}]:[];return x};
@@ -563,13 +565,13 @@ function rvBody(d,s){const r=rvSum(M),act=s.ni+s.mi,rv=d.rv||[],hc=(S.hol||[]).f
  const OV=rvOv(rv);let g=['일','월','화','수','목','금','토'].map(w=>`<div class="wh">${w}</div>`).join('');
  for(let i=0;i<f;i++)g+='<div class="cd e"></div>';
  for(let day=1;day<=dim;day++){const ds=Y+'-'+pd(M)+'-'+pd(day),wd=(f+day-1)%7,ev=rv.map((e,i)=>[e,i]).filter(([e])=>e.d===ds);
-  const ho=isHol(ds),th=Math.round(ev.reduce((s,[e])=>s+(e.x||e.cc?0:+e.h||0),0)*10)/10;g+=`<div class="cd${wd===0?' su':wd===6?' sa':''}${ho?' hd':''}${day===td?' td':''}" onclick="${HM?`togHol('${ds}')`:`rvOpen(-1,'${ds}')`}"><span class="dn">${ho?'<span class="hl">휴일</span>':''}${th?`<span class="th" title="하루 총 이용시간">${th}</span>`:''}<span class="dd">${day}</span></span>${ev.map(([e,i])=>`<div class="ev${e.x||e.cc?' bx':''}${OV[i]?' ov':''}" onclick="event.stopPropagation();${HM?`togHol('${ds}')`:`rvOpen(${i})`}"><b>${rvLbl(e)}</b>${esc(rvNm(e))||'&nbsp;'}</div>`).join('')}</div>`}
+  const ho=isHol(ds),cln=!!clD().d[ds],th=Math.round(ev.reduce((s,[e])=>s+(e.x||e.cc?0:+e.h||0),0)*10)/10;g+=`<div class="cd${wd===0?' su':wd===6?' sa':''}${ho?' hd':''}${day===td?' td':''}${cln?' cl':''}" onclick="${CM?`clTog('${ds}')`:HM?`togHol('${ds}')`:`rvOpen(-1,'${ds}')`}"><span class="dn">${cln?'<span class="clb" title="청소함">🧹</span>':''}${ho?'<span class="hl">휴일</span>':''}${th?`<span class="th" title="하루 총 이용시간">${th}</span>`:''}<span class="dd">${day}</span></span>${ev.map(([e,i])=>`<div class="ev${e.x||e.cc?' bx':''}${OV[i]?' ov':''}" onclick="event.stopPropagation();${CM?`clTog('${ds}')`:HM?`togHol('${ds}')`:`rvOpen(${i})`}"><b>${rvLbl(e)}</b>${esc(rvNm(e))||'&nbsp;'}</div>`).join('')}</div>`}
  const tl=(7-(f+dim)%7)%7;for(let i=0;i<tl;i++)g+='<div class="cd e"></div>';
  const nd=rv.map((e,i)=>[e,i]).filter(([e])=>!e.d);
  return `${depCard2(r,s)}
  <div class="c K"><div class="h2r"><h2 style="margin:0">${M}월 예약 캘린더</h2><span class="cnav"><button onclick="M=Math.max(1,M-1);draw()" aria-label="이전 달">‹</button><button onclick="M=Math.min(12,M+1);draw()" aria-label="다음 달">›</button><button class="hgb${O.hg?' on':''}" onclick="O.hg=!O.hg;draw()" aria-label="시간대별 그래프" aria-pressed="${!!O.hg}">📊</button><button class="rvadd" onclick="rvOpen(-1)">＋ 예약 추가</button></span></div>${O.hg?hgMonth():''}
- ${ovBan(rv,OV)}<div class="cal7${HM?' hm':''}">${g}</div>${rv.length?'':'<div style="text-align:center;margin-top:8px"><button class="tg" onclick="seedRVTap(this)"><i>🧪 예약 임시 데이터 넣기</i></button></div>'}
- <div class="h2r" style="margin-top:8px;gap:8px"><span class="lk" style="margin:0;color:${HM?'var(--rd)':'var(--mu)'}">${HM?'휴일로 정할 날짜를 누르세요 · 다시 누르면 해제돼요':'날짜를 누르면 예약 추가, 예약을 누르면 수정·삭제'}</span><button class="tg" style="flex:none" onclick="HM=!HM;draw()" aria-pressed="${HM}"><i style="color:var(--rd);font-weight:700">${HM?'완료 ✓':'휴일 설정 ●'}</i></button></div>${hc?`<div class="lk" style="color:var(--mu)">${M}월 휴일 ${hc}일 · 휴일은 휴일 요금으로 계산돼요</div>`:''}
+ ${ovBan(rv,OV)}<div class="cal7${HM?' hm':''}${CM?' cm':''}">${g}</div>${rv.length?'':'<div style="text-align:center;margin-top:8px"><button class="tg" onclick="seedRVTap(this)"><i>🧪 예약 임시 데이터 넣기</i></button></div>'}
+ <div class="h2r" style="margin-top:8px;gap:8px"><span class="lk" style="margin:0;color:${HM?'var(--rd)':'var(--mu)'}">${HM?'휴일로 정할 날짜를 누르세요 · 다시 누르면 해제돼요':'날짜를 누르면 예약 추가, 예약을 누르면 수정·삭제'}</span><button class="tg" style="flex:none" onclick="HM=!HM;CM=false;draw()" aria-pressed="${HM}"><i style="color:var(--rd);font-weight:700">${HM?'완료 ✓':'휴일 설정 ●'}</i></button></div>${hc?`<div class="lk" style="color:var(--mu)">${M}월 휴일 ${hc}일 · 휴일은 휴일 요금으로 계산돼요</div>`:''}${clRow()}
  ${xlBox()}${nd.length?`<h3 style="margin-top:10px">날짜 없는 예약</h3>${nd.map(([e,i])=>`<div class="kv" onclick="rvOpen(${i})" style="cursor:pointer"><span>${esc(rvNm(e))||'예약'}</span><b>${e.h}시간</b></div>`).join('')}`:''}
  ${d.hw||d.he?`<div class="lk" style="color:var(--mu)">이전에 직접 입력한 시간 포함: 평일 ${d.hw||0}h · 주말 ${d.he||0}h</div>`:''}
  <div class="kv" style="margin-top:8px;border-top:1px dashed var(--ln)"><span>요금 설정 <small class="hint">${TN.map((l,w)=>l+' '+n(rv0(w))).join(' · ')}</small></span><button class="tg" onclick="O.fee=!O.fee;draw()" aria-expanded="${!!O.fee}"><i>${O.fee?'접기 ▲':'펼치기 ▼'}</i></button></div>
@@ -827,7 +829,7 @@ function kYear(){let rows='';const A={ni:0,no:0,mi:0,mo:0,net:0,h:0,ra:0,dp:0,dn
   rows+=`<tr onclick="KT='m';M=${m};draw()"><td>${m}월</td><td class="ci">${n(s.ni)}</td><td class="co">${n(s.no)}</td><td class="ci">${n(s.mi)}</td><td class="co">${n(s.mo)}</td><td class="${cls(s.net)}">${n(s.net)}</td><td>${hr(r.wk+r.we)}h</td><td>${n(r.amt)}</td><td>${n(dp)}</td><td class="ci">${n(nnet(dp))}</td></tr>`}
  return `<div class="tiles">${tile('t-in','↙','연 매출',n(A.ni+A.mi))}${tile('t-out','↗','연 지출',n(A.no+A.mo))}${tile(A.net<0?'t-out':'t-sv','●','연 순이익',n(A.net))}${tile('t-bk','▣','누적 (이월 포함)',n(S.carry+A.net))}</div>
  <div class="c K"><h2>’${String(Y).slice(2)} 키즈룸 월별 종합</h2><div class="tw"><table class="tb"><tr><th></th><th>네이버 매출</th><th>고정 지출</th><th>매대 매출</th><th>매대 지출</th><th>순이익</th><th>예약</th><th>예약 매출</th><th>예상 정산</th><th>실 정산</th></tr>${rows}<tr class="cur"><td>합계</td><td class="ci">${n(A.ni)}</td><td class="co">${n(A.no)}</td><td class="ci">${n(A.mi)}</td><td class="co">${n(A.mo)}</td><td class="${cls(A.net)}">${n(A.net)}</td><td>${hr(A.h)}h</td><td>${n(A.ra)}</td><td>${n(A.dp)}</td><td class="ci">${n(A.dn)}</td></tr></table></div><div class="lk" style="color:var(--mu)">표를 옆으로 밀면 나머지가 보여요 · 달을 누르면 그 달로 가요</div></div>
- ${hgYear()}<div class="c K"><h2>이월</h2>${inp('’'+String(Y-1).slice(2)+'년 이월 누적','carry',S.carry)}</div>`}
+ ${hgYear()}${clYear()}<div class="c K"><h2>이월</h2>${inp('’'+String(Y-1).slice(2)+'년 이월 누적','carry',S.carry)}</div>`}
 function kids(){if(KT==='0')return kBar()+kYear();
  const d=D(M),s=kSum(M);let cum=S.carry;for(let m=1;m<=M;m++)cum+=kidNet(m);
  const sb=`<div class="sub k">${[['r','예약·정산 현황'],['n','네이버 정산·고정 지출'],['m','매대 매출·지출']].map(([id,l])=>`<button class="${KS===id?'on':''}" onclick="KS='${id}';draw()" aria-pressed="${KS===id}">${l}</button>`).join('')}</div>`;
@@ -1343,6 +1345,19 @@ function reInput2(){const L=S.iv.re;if(!L.length)return `<div class="c A"><h2>�
  ${all&&mt?`<table class="tb ivt"><tr><th>월</th><th>건수</th><th>최고(원)</th><th>평균(원)</th><th>최저(원)</th></tr>${mt}</table>`:''}</div>`:''}</div>`}
 function reTrades2(a,i){if(!(a.tr||[]).length)return `<div class="lk" style="color:var(--mu);margin-top:8px">실거래가는 위의 ‘시세 입력’에서 넣어요</div>`;const op=!!O['rch'+i],A=reMon(a,M);
  return `<div class="ivs rpx${op?'':' cl'}"><button class="fdh" onclick="O['rch${i}']=${op?'false':'true'};draw()"><b>실거래 추이 그래프</b><small>${(a.tr||[]).length}건${A?' · '+(A.own?M+'월':A.ym.slice(2,4)+'.'+(+A.ym.slice(5)))+' 평균 '+n(A.avg):''}</small><i>${op?'▲':'▼'}</i></button>${reChartSw(a)}</div>`}
+
+/* ===== 청소 스태프 출석 · 수당 ===== */
+let CM=false;
+const clD=()=>{S.cl=S.cl||{fee:0,d:{}};if(!S.cl.d)S.cl.d={};return S.cl};
+const clCnt=(y,m)=>Object.keys(clD().d).filter(k=>k.slice(0,7)===y+'-'+pd(m)).length;
+function clTog(ds){const d=clD().d;if(d[ds])delete d[ds];else d[ds]=1;save();draw()}
+function clFee(v){v=String(v).replace(/[,원\s]/g,'');const x=ev(v);if(v===''){clD().fee=0}else{if(!(x>=0)){msg('금액을 입력해 주세요');return draw()}clD().fee=Math.round(x)}save();draw()}
+function clRow(){const c=clCnt(Y,M),f=clD().fee||0;
+ return `<div class="clr"><span class="lk" style="margin:0;color:${CM?'#2a9d8f':'var(--mu)'}">${CM?'청소한 날짜를 누르세요 · 다시 누르면 해제돼요':`🧹 ${M}월 청소 ${c}회${f?` · 수당 <b>${n(c*f)}</b>`:''}`}</span><button class="tg" style="flex:none" onclick="CM=!CM;HM=false;draw()" aria-pressed="${CM}"><i style="color:#2a9d8f;font-weight:700">${CM?'완료 ✓':'청소 체크 🧹'}</i></button></div>
+ ${CM||!f?`<div class="clr"><span class="lk" style="margin:0;color:var(--mu)">1회 수당${f?'':' (먼저 입력해 주세요)'}</span><input inputmode="numeric" value="${f?n(f):''}" placeholder="예: 30,000원" onfocus="this.value=this.value.replace(/[^0-9.]/g,'')" oninput="const r=this.value.replace(/[^0-9]/g,'');this.value=r?(+r).toLocaleString('ko-KR'):''" onblur="clFee(this.value)" onkeydown="if(event.key==='Enter')this.blur()" aria-label="청소 1회 수당"></div>`:''}
+ ${CM?`<div class="lk" style="color:var(--mu)">${M}월 청소 ${c}회 × ${n(f)} = <b>${n(c*f)}</b> · 수당은 표시만 하고 지출에는 넣지 않아요 (이체 내역으로 들어가요)</div>`:''}`}
+function clYear(){const f=clD().fee||0;let r='',tc=0;for(let m=1;m<=12;m++){const c=clCnt(Y,m);if(!c)continue;tc+=c;r+=`<tr class="${m===M?'cur':''}" onclick="M=${m};KT='m';draw()"><td>${m}월</td><td>${c}회</td><td>${n(c*f)}</td></tr>`}
+ if(!tc)return '';return `<div class="c K"><h2>청소 스태프 <small class="hint" style="font-size:12px">1회 ${n(f)}</small></h2><table class="tb"><tr><th>월</th><th>청소</th><th>수당</th></tr>${r}<tr class="sm"><td>합계</td><td>${tc}회</td><td>${n(tc*f)}</td></tr></table><div class="lk" style="color:var(--mu)">표시용이에요 · 실제 지출은 이체 내역(고정 지출)으로 집계돼요</div></div>`}
 function draw(){applyTh();const t=(id,l,c)=>`<button class="${T===id?'on '+c:''}" onclick="T='${id}';draw()">${l}</button>`;
  $('#app').innerHTML=`<div class="tabs"><button class="yb${YO?' on':''}" onclick="YO=!YO;draw()" aria-label="연도 선택 · 버전 ${APP_VER}">${Y} ▾<small class="ybv">v${APP_VER}</small></button>${t('a','가계부','a')}${t('v','투자','v')}${t('k','키즈룸','k')}${t('g','관리','b')}</div>`+(YO?yrBar():'')+
  (T==='a'?books():T==='v'?'<div class="ivw">'+invest()+'</div>':T==='k'?kids():manage());if(RVE&&T==='k'&&KS==='r')rvPrev()}
