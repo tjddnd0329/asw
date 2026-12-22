@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 가계부 v1.7.1 (2026-12-23) -->
+<!-- 가계부 v1.7.2 (2026-12-23) -->
 <html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -138,7 +138,7 @@ div.sub.k>button{font-size:12.5px;padding-left:1px;padding-right:1px}div.sub.k>b
 .rpx.cl>*:not(.fdh){display:none}.rpx>.fdh{margin-bottom:6px}.tagx{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:8px;font-size:11px;font-weight:500;background:var(--bg);color:var(--mu);border:1px solid var(--ln);vertical-align:middle}
 .t-pr{background:color-mix(in srgb,#9b8cff 16%,transparent);color:#9b8cff}.t-yd{background:color-mix(in srgb,#e9a23b 16%,transparent);color:#e9a23b}.t-dn{background:color-mix(in srgb,#e0679a 16%,transparent);color:#e0679a}.acb{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;padding-bottom:2px;scrollbar-width:none}.acb::-webkit-scrollbar{display:none}.acb button{flex:0 0 auto;padding:7px 13px;border:1px solid var(--ln);background:var(--cd);color:var(--tx);border-radius:18px;font:500 13.5px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}.acb button.on{background:var(--ac);color:var(--ivt);border-color:var(--ac);font-weight:700}.acb button.ad{border-style:dashed;color:var(--mu)}
 .acm{margin:-4px 0 10px}.acr{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:5px 0;border-bottom:1px dashed var(--ln)}.acr span:first-child{font-weight:600}.acr small{color:var(--mu)}
-.ia>div:first-child{min-width:0;flex:1}.ia>div:first-child>b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ia>div:first-child>small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ia .rt{flex:0 0 auto}.ia .rt b,.ia .rt small{white-space:nowrap}.cd.cl{background:color-mix(in srgb,#3fb8a8 16%,var(--cd))}.clb{font-size:11px;margin-right:2px}.cal7.cm .cd:not(.e){cursor:pointer}
+.ia>div:first-child{min-width:0;flex:1}.ia>div:first-child>b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ia>div:first-child>small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ia .rt{flex:0 0 auto}.ia .rt b,.ia .rt small{white-space:nowrap}.cd.cl{background:color-mix(in srgb,#9b7cf0 18%,var(--cd))}.clb{font-size:11px;margin-right:2px}.cal7.cm .cd:not(.e){cursor:pointer}
 .clr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}.clr input{width:110px;text-align:right}
 .ybv.gs-ok{color:#3fa66b}.ybv.gs-up{color:#4f86f7}.ybv.gs-err{color:var(--rd)}.sub.k button:nth-child(2){flex:1.7}</style></head><body><div id="app"></div>
 <script>
@@ -349,7 +349,7 @@ function dataTab(){const X=S.xs=Object.assign({s:1,p:1,l:1,e:1,k:1,o:1},S.xs||{}
 function togG(id){const a=S.gx=S.gx||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 function togY(id){const a=S.yh=S.yh||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 const ghQ=location.search.length>1;
-const APP_VER='1.7.1',APP_DATE='2026-12-23';
+const APP_VER='1.7.2',APP_DATE='2026-12-23';
 const save=()=>{try{S.ver=APP_VER;localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}ghAfterSave()};
 const blank=()=>({a:0,n:'',d:'',p:''});
 const D=m=>{const x=S.m[m]||(S.m[m]={sal:0,extra:0,liv0:700000,hw:0,he:0,pay:[],liv:[],ex:[],kd:[]});if(!x.pi){while(x.pay.length<10)x.pay.push(blank());x.pi=1}if(!x.xi)x.xi=x.extra?[{n:'',a:x.extra}]:[];if(!x.zi)x.zi=x.zb?[{n:'',a:x.zb}]:[];if(!x.oi)x.oi=x.ob?[{n:'',a:x.ob}]:[];if(!x.bi)x.bi=[];if(!x.si)x.si=x.os?[{r:'',a:x.os}]:[];return x};
@@ -565,7 +565,7 @@ function rvBody(d,s){const r=rvSum(M),act=s.ni+s.mi,rv=d.rv||[],hc=(S.hol||[]).f
  const OV=rvOv(rv);let g=['일','월','화','수','목','금','토'].map(w=>`<div class="wh">${w}</div>`).join('');
  for(let i=0;i<f;i++)g+='<div class="cd e"></div>';
  for(let day=1;day<=dim;day++){const ds=Y+'-'+pd(M)+'-'+pd(day),wd=(f+day-1)%7,ev=rv.map((e,i)=>[e,i]).filter(([e])=>e.d===ds);
-  const ho=isHol(ds),cln=!!clD().d[ds],th=Math.round(ev.reduce((s,[e])=>s+(e.x||e.cc?0:+e.h||0),0)*10)/10;g+=`<div class="cd${wd===0?' su':wd===6?' sa':''}${ho?' hd':''}${day===td?' td':''}${cln?' cl':''}" onclick="${CM?`clTog('${ds}')`:HM?`togHol('${ds}')`:`rvOpen(-1,'${ds}')`}"><span class="dn">${cln?'<span class="clb" title="청소함">🧹</span>':''}${ho?'<span class="hl">휴일</span>':''}${th?`<span class="th" title="하루 총 이용시간">${th}</span>`:''}<span class="dd">${day}</span></span>${ev.map(([e,i])=>`<div class="ev${e.x||e.cc?' bx':''}${OV[i]?' ov':''}" onclick="event.stopPropagation();${CM?`clTog('${ds}')`:HM?`togHol('${ds}')`:`rvOpen(${i})`}"><b>${rvLbl(e)}</b>${esc(rvNm(e))||'&nbsp;'}</div>`).join('')}</div>`}
+  const ho=isHol(ds),cln=!!clD().d[ds],th=Math.round(ev.reduce((s,[e])=>s+(e.x||e.cc?0:+e.h||0),0)*10)/10;g+=`<div class="cd${wd===0?' su':wd===6?' sa':''}${ho?' hd':''}${day===td?' td':''}${cln?' cl':''}" onclick="${CM?`clTog('${ds}')`:HM?`togHol('${ds}')`:`rvOpen(-1,'${ds}')`}"><span class="dn">${ho?'<span class="hl">휴일</span>':''}${th?`<span class="th" title="하루 총 이용시간">${th}</span>`:''}<span class="dd">${day}</span></span>${ev.map(([e,i])=>`<div class="ev${e.x||e.cc?' bx':''}${OV[i]?' ov':''}" onclick="event.stopPropagation();${CM?`clTog('${ds}')`:HM?`togHol('${ds}')`:`rvOpen(${i})`}"><b>${rvLbl(e)}</b>${esc(rvNm(e))||'&nbsp;'}</div>`).join('')}</div>`}
  const tl=(7-(f+dim)%7)%7;for(let i=0;i<tl;i++)g+='<div class="cd e"></div>';
  const nd=rv.map((e,i)=>[e,i]).filter(([e])=>!e.d);
  return `${depCard2(r,s)}
@@ -1353,7 +1353,7 @@ const clCnt=(y,m)=>Object.keys(clD().d).filter(k=>k.slice(0,7)===y+'-'+pd(m)).le
 function clTog(ds){const d=clD().d;if(d[ds])delete d[ds];else d[ds]=1;save();draw()}
 function clFee(v){v=String(v).replace(/[,원\s]/g,'');const x=ev(v);if(v===''){clD().fee=0}else{if(!(x>=0)){msg('금액을 입력해 주세요');return draw()}clD().fee=Math.round(x)}save();draw()}
 function clRow(){const c=clCnt(Y,M),f=clD().fee||0;
- return `<div class="clr"><span class="lk" style="margin:0;color:${CM?'#2a9d8f':'var(--mu)'}">${CM?'청소한 날짜를 누르세요 · 다시 누르면 해제돼요':`🧹 ${M}월 청소 ${c}회${f?` · 수당 <b>${n(c*f)}</b>`:''}`}</span><button class="tg" style="flex:none" onclick="CM=!CM;HM=false;draw()" aria-pressed="${CM}"><i style="color:#2a9d8f;font-weight:700">${CM?'완료 ✓':'청소 체크 🧹'}</i></button></div>
+ return `<div class="clr"><span class="lk" style="margin:0;color:${CM?'#8a6be0':'var(--mu)'}">${CM?'청소한 날짜를 누르세요 · 다시 누르면 해제돼요':`<span style=\"display:inline-block;width:10px;height:10px;border-radius:3px;background:color-mix(in srgb,#9b7cf0 45%,transparent);vertical-align:-1px;margin-right:4px\"></span>${M}월 청소 ${c}회${f?` · 수당 <b>${n(c*f)}</b>`:''}`}</span><button class="tg" style="flex:none" onclick="CM=!CM;HM=false;draw()" aria-pressed="${CM}"><i style="color:#8a6be0;font-weight:700">${CM?'완료 ✓':'청소 체크 🧹'}</i></button></div>
  ${CM||!f?`<div class="clr"><span class="lk" style="margin:0;color:var(--mu)">1회 수당${f?'':' (먼저 입력해 주세요)'}</span><input inputmode="numeric" value="${f?n(f):''}" placeholder="예: 30,000원" onfocus="this.value=this.value.replace(/[^0-9.]/g,'')" oninput="const r=this.value.replace(/[^0-9]/g,'');this.value=r?(+r).toLocaleString('ko-KR'):''" onblur="clFee(this.value)" onkeydown="if(event.key==='Enter')this.blur()" aria-label="청소 1회 수당"></div>`:''}
  ${CM?`<div class="lk" style="color:var(--mu)">${M}월 청소 ${c}회 × ${n(f)} = <b>${n(c*f)}</b> · 수당은 표시만 하고 지출에는 넣지 않아요 (이체 내역으로 들어가요)</div>`:''}`}
 function clYear(){const f=clD().fee||0;let r='',tc=0;for(let m=1;m<=12;m++){const c=clCnt(Y,m);if(!c)continue;tc+=c;r+=`<tr class="${m===M?'cur':''}" onclick="M=${m};KT='m';draw()"><td>${m}월</td><td>${c}회</td><td>${n(c*f)}</td></tr>`}
