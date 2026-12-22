@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 가계부 v1.4.1 (2026-12-22) -->
+<!-- 가계부 v1.4.2 (2026-12-22) -->
 <html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -136,7 +136,7 @@ div.sub.k>button{font-size:12.5px;padding-left:1px;padding-right:1px}div.sub.k>b
 .fd{padding-top:10px;padding-bottom:10px}.fdh{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:2px 0;color:var(--tx);font:inherit;cursor:pointer;text-align:left}.fdh b{font-size:15px;white-space:nowrap}.fdh small{flex:1;min-width:0;color:var(--mu);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}.fdh i{font-style:normal;color:var(--mu);font-size:12px;width:14px;text-align:center}.fdb{margin-top:8px}
 .fdg{margin-top:4px}.fdg .fd{margin-bottom:6px}
 .rpx.cl>*:not(.fdh){display:none}.rpx>.fdh{margin-bottom:6px}.tagx{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:8px;font-size:11px;font-weight:500;background:var(--bg);color:var(--mu);border:1px solid var(--ln);vertical-align:middle}
-.sub.k button:nth-child(2){flex:1.7}</style></head><body><div id="app"></div>
+.t-pr{background:color-mix(in srgb,#9b8cff 16%,transparent);color:#9b8cff}.t-yd{background:color-mix(in srgb,#e9a23b 16%,transparent);color:#e9a23b}.t-dn{background:color-mix(in srgb,#e0679a 16%,transparent);color:#e0679a}.sub.k button:nth-child(2){flex:1.7}</style></head><body><div id="app"></div>
 <script>
 const KEY='ledger26';let Y=2026;
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
@@ -345,7 +345,7 @@ function dataTab(){const X=S.xs=Object.assign({s:1,p:1,l:1,e:1,k:1,o:1},S.xs||{}
 function togG(id){const a=S.gx=S.gx||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 function togY(id){const a=S.yh=S.yh||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 const ghQ=location.search.length>1;
-const APP_VER='1.4.1',APP_DATE='2026-12-22';
+const APP_VER='1.4.2',APP_DATE='2026-12-22';
 const save=()=>{try{S.ver=APP_VER;localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const blank=()=>({a:0,n:'',d:'',p:''});
 const D=m=>{const x=S.m[m]||(S.m[m]={sal:0,extra:0,liv0:700000,hw:0,he:0,pay:[],liv:[],ex:[],kd:[]});if(!x.pi){while(x.pay.length<10)x.pay.push(blank());x.pi=1}if(!x.xi)x.xi=x.extra?[{n:'',a:x.extra}]:[];if(!x.zi)x.zi=x.zb?[{n:'',a:x.zb}]:[];if(!x.oi)x.oi=x.ob?[{n:'',a:x.ob}]:[];if(!x.bi)x.bi=[];if(!x.si)x.si=x.os?[{r:'',a:x.os}]:[];return x};
@@ -924,7 +924,7 @@ const num=x=>(+x).toLocaleString('ko-KR',{maximumFractionDigits:4});
 const axF=v=>Math.abs(v)>=1e8?(v/1e8).toFixed(1).replace(/\.0$/,'')+'억':Math.round(v/1e4).toLocaleString('ko-KR')+'만';
 function ivStat(ser,m){const mm=Math.min(m,ser.L);if(!mm)return{inv:0,val:0,g:0,debt:0,mm:0};const inv=ser.inv[mm-1],val=ser.val[mm-1];return{inv,val,g:val-inv,debt:ser.debt[mm-1],mm}}
 function ivTiles(ser,c){const t=ivStat(ser,M),pv=M>1&&ser.L>=M-1&&ser.val[M-2]!=null?ser.val[M-2]:null,dv=pv===null||ser.L<M?null:t.val-pv,re=c==='re';
- return `<div class="tiles">${tile('t-in','◎',re?'내 투자 원금':'투자 원금',n(t.inv))}${tile('t-bk','▣',re?'순자산 (시세−부채)':'평가 금액',n(t.val))}${tile(t.g<0?'t-out':'t-sv','●','평가 손익',sg(t.g))}${tile(t.g<0?'t-out':'t-sv','%','수익률',ivRate(t.g,t.inv))}</div>
+ return `<div class="tiles">${tile('t-pr','◎',re?'내 투자 원금':'투자 원금',n(t.inv))}${tile('t-bk','▣',re?'순자산 (시세−부채)':'평가 금액',n(t.val))}${tile(t.g<0?'t-out':'t-sv','●','평가 손익',sg(t.g))}${tile(t.g<0?'t-dn':'t-yd','%','수익률',ivRate(t.g,t.inv))}</div>
  ${re&&t.mm?`<div class="lk" style="color:var(--mu);margin:-4px 0 10px">시세 ${n(t.val+t.debt)} − 부채 ${n(t.debt)} = 순자산 ${n(t.val)}</div>`:''}
  ${ser.L&&M>ser.L?`<div class="lk" style="color:var(--mu);margin:-4px 0 10px">${M}월 입력이 아직 없어 ${ser.L}월 기준으로 보여요</div>`:''}${dv===null?'':`<div class="lk" style="color:var(--mu);margin:-4px 0 10px">지난달 대비 ${re?'순자산':'평가 금액'} <b class="${cls(dv)}">${sg(dv)}</b></div>`}`}
 function ivChart(ser,lab){lab=lab||'평가 금액';if(!ser.L)return '<div class="emp">투자 내역이나 시세를 입력하면 증감 추이가 그려져요.</div>';
