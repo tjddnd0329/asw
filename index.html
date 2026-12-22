@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 가계부 v1.6.3 (2026-12-22) -->
+<!-- 가계부 v1.7.0 (2026-12-23) -->
 <html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -140,7 +140,7 @@ div.sub.k>button{font-size:12.5px;padding-left:1px;padding-right:1px}div.sub.k>b
 .acm{margin:-4px 0 10px}.acr{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:5px 0;border-bottom:1px dashed var(--ln)}.acr span:first-child{font-weight:600}.acr small{color:var(--mu)}
 .ia>div:first-child{min-width:0;flex:1}.ia>div:first-child>b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ia>div:first-child>small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ia .rt{flex:0 0 auto}.ia .rt b,.ia .rt small{white-space:nowrap}.cd.cl{background:color-mix(in srgb,#3fb8a8 16%,var(--cd))}.clb{font-size:11px;margin-right:2px}.cal7.cm .cd:not(.e){cursor:pointer}
 .clr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}.clr input{width:110px;text-align:right}
-.sub.k button:nth-child(2){flex:1.7}</style></head><body><div id="app"></div>
+.ybv.gs-ok{color:#3fa66b}.ybv.gs-up{color:#4f86f7}.ybv.gs-err{color:var(--rd)}.sub.k button:nth-child(2){flex:1.7}</style></head><body><div id="app"></div>
 <script>
 const KEY='ledger26';let Y=2026;
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
@@ -349,8 +349,8 @@ function dataTab(){const X=S.xs=Object.assign({s:1,p:1,l:1,e:1,k:1,o:1},S.xs||{}
 function togG(id){const a=S.gx=S.gx||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 function togY(id){const a=S.yh=S.yh||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 const ghQ=location.search.length>1;
-const APP_VER='1.6.3',APP_DATE='2026-12-22';
-const save=()=>{try{S.ver=APP_VER;localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const APP_VER='1.7.0',APP_DATE='2026-12-23';
+const save=()=>{try{S.ver=APP_VER;localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}ghAfterSave()};
 const blank=()=>({a:0,n:'',d:'',p:''});
 const D=m=>{const x=S.m[m]||(S.m[m]={sal:0,extra:0,liv0:700000,hw:0,he:0,pay:[],liv:[],ex:[],kd:[]});if(!x.pi){while(x.pay.length<10)x.pay.push(blank());x.pi=1}if(!x.xi)x.xi=x.extra?[{n:'',a:x.extra}]:[];if(!x.zi)x.zi=x.zb?[{n:'',a:x.zb}]:[];if(!x.oi)x.oi=x.ob?[{n:'',a:x.ob}]:[];if(!x.bi)x.bi=[];if(!x.si)x.si=x.os?[{r:'',a:x.os}]:[];return x};
 const ev=v=>{v=String(v).replace(/[,\s₩원]/g,'');if(!v||!/^[\d+\-*/().]+$/.test(v))return NaN;let i=0;
@@ -1175,9 +1175,9 @@ const ghBak=()=>{try{return !!localStorage.getItem(GKEY+'_bak')}catch(e){return 
 const ghCur=()=>{const d=gDef();return{repo:String(GS.repo||d.repo).trim(),path:String(GS.path||d.path).trim(),tok:String(GS.tok||'').trim()}};
 const ghAutoOn=()=>GS.auto!==false;
 function ghAutoTog(){GS.auto=!ghAutoOn();ghSav();draw();msg('앱 열 때 자동 불러오기를 '+(ghAutoOn()?'켰어요':'껐어요'))}
-function ghRead(o){o.pm=o.pm||PM0.slice();o.sr=o.sr||SR0.slice();S=o;Y=S.yr||2026;S.Y=S.Y||{};S.yr=Y;ivFix();save();draw()}
+function ghRead(o,keep){o.pm=o.pm||PM0.slice();o.sr=o.sr||SR0.slice();S=o;Y=S.yr||2026;S.Y=S.Y||{};S.yr=Y;GH_SUP=1;try{ivFix();save()}finally{GH_SUP=0}if(!keep)ghMark();draw()}
 let ghAutoBusy=false;
-async function ghAutoPull(){if(!ghAutoOn()||ghAutoBusy)return;const c=ghCur();if(!c.tok||!c.repo||!c.path)return;
+async function ghAutoPull(){if(!ghAutoOn()||ghAutoBusy)return;const c=ghCur();if(!c.tok||!c.repo||!c.path)return;if(ghDirty()){try{const r=await ghReq(c);if(r.ok&&r.j&&r.j.sha&&r.j.sha!==(GS.sha||''))msg('GitHub에 새 내용이 있지만, 이 기기에 아직 안 올린 변경이 있어서 자동으로 불러오지 않았어요. 관리 → GitHub 동기화에서 직접 골라 주세요');else ghAutoPush()}catch(e){}return}
  ghAutoBusy=true;const before=JSON.stringify(S),sha0=GS.sha||'';
  try{let r;try{r=await ghReq(c)}catch(e){return}
   if(!r.ok||!r.j||!r.j.sha)return;
@@ -1190,7 +1190,7 @@ async function ghAutoPull(){if(!ghAutoOn()||ghAutoBusy)return;const c=ghCur();if
   try{localStorage.setItem(GKEY+'_bak',JSON.stringify(S))}catch(e){}
   GS.at=new Date().toISOString();GS.dir='pull';GS.sha=sha;ghSav();
   ghRead(o);msg('GitHub에서 최신 내역을 불러왔어요')}finally{ghAutoBusy=false}}
-async function ghPull(){const c=ghCfg();if(!c.tok)return msg('GitHub 토큰을 입력해 주세요');
+async function ghPull(){const c=ghCfg();if(!c.tok)return msg('GitHub 토큰을 입력해 주세요');if(ghDirty()&&Date.now()-GHPULL>4000){GHPULL=Date.now();return msg('아직 GitHub에 안 올린 변경이 있어요. 불러오면 이 기기의 변경이 덮어써져요. 그래도 불러오려면 4초 안에 ‘불러오기’를 한 번 더 누르세요')}GHPULL=0;clearTimeout(GHT);
  let r;try{r=await ghReq(c)}catch(e){return msg('GitHub에 연결하지 못했어요. 인터넷 연결을 확인해 주세요')}
  if(!r.ok)return msg(ghErr(r.s,r.j,'pull'));
  if(!r.j||!r.j.content)return msg('GitHub 파일이 비어 있어요. 먼저 ‘올리기’로 데이터를 올려 주세요');
@@ -1205,9 +1205,9 @@ async function ghPush(){const c=ghCfg();if(!c.tok)return msg('GitHub 토큰을 �
  const body={message:'가계부 데이터 동기화 '+ghStamp(),content:b64e(JSON.stringify(S,null,2))};if(sha)body.sha=sha;
  let r;try{r=await ghReq(c,'PUT',body)}catch(e){return msg('GitHub에 올리지 못했어요. 인터넷 연결을 확인해 주세요')}
  if(!r.ok)return msg(ghErr(r.s,r.j,'push'));
- GS.at=new Date().toISOString();GS.dir='push';GS.sha=(r.j&&r.j.content&&r.j.content.sha)||sha;ghSav();draw();msg('GitHub에 올렸어요')}
+ GS.at=new Date().toISOString();GS.dir='push';GS.sha=(r.j&&r.j.content&&r.j.content.sha)||sha;ghSav();ghMark();draw();msg('GitHub에 올렸어요')}
 function ghPushTap(el){if(!el.dataset.ok){el.dataset.ok=1;el.textContent='한 번 더 누르면 GitHub 파일을 지금 화면 데이터로 덮어써요';setTimeout(()=>{if(el.isConnected){delete el.dataset.ok;el.textContent='올리기 (앱 → GitHub)'}},3000);return}ghPush()}
-function ghUndo(){try{const o=JSON.parse(localStorage.getItem(GKEY+'_bak'));if(!o||!o.m)throw 0;ghRead(o);msg('GitHub에서 불러오기 전 상태로 되돌렸어요')}catch(e){msg('되돌릴 데이터가 없거나 되돌리지 못했어요')}}
+function ghUndo(){try{const o=JSON.parse(localStorage.getItem(GKEY+'_bak'));if(!o||!o.m)throw 0;ghRead(o,1);ghAfterSave();msg('GitHub에서 불러오기 전 상태로 되돌렸어요')}catch(e){msg('되돌릴 데이터가 없거나 되돌리지 못했어요')}}
 
 /* ===== 주식·코인 계좌: 입금·출금·현금은 계좌 하나로 ===== */
 const AK={st:'sa',co:'ca'},ANM={st:'주식',co:'코인'};
@@ -1358,8 +1358,29 @@ function clRow(){const c=clCnt(Y,M),f=clD().fee||0;
  ${CM?`<div class="lk" style="color:var(--mu)">${M}월 청소 ${c}회 × ${n(f)} = <b>${n(c*f)}</b> · 수당은 표시만 하고 지출에는 넣지 않아요 (이체 내역으로 들어가요)</div>`:''}`}
 function clYear(){const f=clD().fee||0;let r='',tc=0;for(let m=1;m<=12;m++){const c=clCnt(Y,m);if(!c)continue;tc+=c;r+=`<tr class="${m===M?'cur':''}" onclick="M=${m};KT='m';draw()"><td>${m}월</td><td>${c}회</td><td>${n(c*f)}</td></tr>`}
  if(!tc)return '';return `<div class="c K"><h2>청소 스태프 <small class="hint" style="font-size:12px">1회 ${n(f)}</small></h2><table class="tb"><tr><th>월</th><th>청소</th><th>수당</th></tr>${r}<tr class="sm"><td>합계</td><td>${tc}회</td><td>${n(tc*f)}</td></tr></table><div class="lk" style="color:var(--mu)">표시용이에요 · 실제 지출은 이체 내역(고정 지출)으로 집계돼요</div></div>`}
+
+/* ===== GitHub 자동 올리기 (수정 3초 뒤) · 안 올린 변경 보호 ===== */
+let GH_SUP=0,GHT=null,GHB=false,GHST='',GHPULL=0;
+const ghHash=str=>{let h=5381;for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))|0;return (h>>>0).toString(36)+':'+str.length};
+const ghOn=()=>{try{return !!(GS&&String(GS.tok||'').trim())}catch(e){return false}};
+const ghDirty=()=>{try{return ghOn()&&ghHash(JSON.stringify(S))!==(GS.h||'')}catch(e){return false}};
+function ghSetSt(v){GHST=v;const e=document.getElementById('ghst');if(e){e.textContent=ghStTxt();e.className='ybv gs-'+v}}
+const ghStTxt=()=>GHST==='up'?'올리는 중':GHST==='err'?'실패':GHST==='ok'?'저장됨':'';
+function ghAfterSave(){try{if(GH_SUP||!ghOn())return;if(!ghDirty()){if(GHST!=='up')ghSetSt('ok');return}clearTimeout(GHT);ghSetSt('up');GHT=setTimeout(ghAutoPush,3000)}catch(e){}}
+async function ghAutoPush(){if(GHB){clearTimeout(GHT);GHT=setTimeout(ghAutoPush,1500);return}if(!ghOn()||!ghDirty()){ghSetSt(ghOn()?'ok':'');return}
+ GHB=true;ghSetSt('up');const c=ghCur(),snap=JSON.stringify(S),h=ghHash(snap);
+ try{let cur;try{cur=await ghReq(c)}catch(e){throw 'net'}
+  let sha='';if(cur.ok&&cur.j&&cur.j.sha)sha=cur.j.sha;else if(cur.s!==404)throw 'http';
+  if(sha&&GS.sha&&sha!==GS.sha){GHB=false;ghSetSt('err');msg('GitHub에 다른 기기에서 바뀐 내용이 있어 자동으로 올리지 않았어요. 관리 → GitHub 동기화에서 불러오기나 올리기를 직접 골라 주세요');return}
+  const body={message:'가계부 자동 저장 '+ghStamp(),content:b64e(JSON.stringify(JSON.parse(snap),null,2))};if(sha)body.sha=sha;
+  let r;try{r=await ghReq(c,'PUT',body)}catch(e){throw 'net'}if(!r.ok)throw 'http';
+  GS.at=new Date().toISOString();GS.dir='push';GS.sha=(r.j&&r.j.content&&r.j.content.sha)||sha;GS.h=h;ghSav();GHB=false;
+  if(ghDirty()){GHT=setTimeout(ghAutoPush,3000);ghSetSt('up')}else ghSetSt('ok')}
+ catch(e){GHB=false;ghSetSt('err')}}
+function ghInit(){try{if(!ghOn())return;if(!GS.h){ghSetSt("");return}if(ghDirty()){ghSetSt("up");clearTimeout(GHT);GHT=setTimeout(ghAutoPush,3000)}else ghSetSt("ok");draw()}catch(e){}}
+function ghMark(){try{GS.h=ghHash(JSON.stringify(S));ghSav();ghSetSt('ok')}catch(e){}}
 function draw(){applyTh();const t=(id,l,c)=>`<button class="${T===id?'on '+c:''}" onclick="T='${id}';draw()">${l}</button>`;
- $('#app').innerHTML=`<div class="tabs"><button class="yb${YO?' on':''}" onclick="YO=!YO;draw()" aria-label="연도 선택 · 버전 ${APP_VER}">${Y} ▾<small class="ybv">v${APP_VER}</small></button>${t('a','가계부','a')}${t('v','투자','v')}${t('k','키즈룸','k')}${t('g','관리','b')}</div>`+(YO?yrBar():'')+
+ $('#app').innerHTML=`<div class="tabs"><button class="yb${YO?' on':''}" onclick="YO=!YO;draw()" aria-label="연도 선택 · 버전 ${APP_VER}">${Y} ▾${ghOn()&&GHST?`<small id="ghst" class="ybv gs-${GHST}">${ghStTxt()}</small>`:`<small class="ybv">v${APP_VER}</small>`}</button>${t('a','가계부','a')}${t('v','투자','v')}${t('k','키즈룸','k')}${t('g','관리','b')}</div>`+(YO?yrBar():'')+
  (T==='a'?books():T==='v'?'<div class="ivw">'+invest()+'</div>':T==='k'?kids():manage());if(RVE&&T==='k'&&KS==='r')rvPrev()}
 if(!S.nd2){S.ndst={};S.nd2=1}
 if(!S.bi1){let p=0;for(let m=1;m<=12;m++){const d=D(m);if(d.bal&&!d.bi.length)d.bi.push({n:'기존 입력 잔액',a:d.bal-p});p+=sum(d.bi)}S.bi1=1;save()}
@@ -1378,5 +1399,5 @@ function quickAdd(){try{const q=new URLSearchParams(location.search);if(![...q.k
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 quickAdd();
 draw();
-if(!ghQ)ghAutoPull();
+ghInit();if(!ghQ)ghAutoPull();
 </script></body></html>
