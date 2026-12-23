@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 가계부 v1.9.3 (2026-12-23) -->
+<!-- 가계부 v1.9.4 (2026-12-23) -->
 <html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -346,7 +346,7 @@ function dataTab(){const X=S.xs=Object.assign({s:1,p:1,l:1,e:1,k:1,o:1},S.xs||{}
 function togG(id){const a=S.gx=S.gx||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 function togY(id){const a=S.yh=S.yh||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 const ghQ=location.search.length>1;
-const APP_VER='1.9.3',APP_DATE='2026-12-23';
+const APP_VER='1.9.4',APP_DATE='2026-12-23';
 const save=()=>{try{S.ver=APP_VER;localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}ghAfterSave()};
 const blank=()=>({a:0,n:'',d:'',p:''});
 const D=m=>{const x=S.m[m]||(S.m[m]={sal:0,extra:0,liv0:700000,hw:0,he:0,pay:[],liv:[],ex:[],kd:[]});if(x.pi!==2){x.pay=x.pay.filter(e=>e.a||String(e.n||'').trim()||e.p||e.d||e.h||e.fx);x.pi=2}if(!x.xi)x.xi=x.extra?[{n:'',a:x.extra}]:[];if(!x.zi)x.zi=x.zb?[{n:'',a:x.zb}]:[];if(!x.oi)x.oi=x.ob?[{n:'',a:x.ob}]:[];if(!x.bi)x.bi=[];if(!x.si)x.si=x.os?[{r:'',a:x.os}]:[];return x};
@@ -431,7 +431,7 @@ function list(k,bal,flt){const d=D(M),a=d[k],kd=k==='kd',A=k==='liv'?mix(d):a.ma
   <input class="w" id="ea" value="${e.a||''}" placeholder="${k==='pay'&&e.h&&e.h.a?'지난달 '+n(e.h.a)+(e.h.d?' · '+fmtD(e.h.d):''):'금액 (비워 둘 수 있어요)'}" aria-label="금액"><input id="en" value="${esc(e.n).replace(/"/g,'&quot;')}" placeholder="사용처">${dateField('ed',e.d)}
   ${kd?'':`<select class="w" id="ep" aria-label="결제방식"><option value="">결제방식 없음</option>${pl.map(x=>`<option${x===e.p?' selected':''}>${esc(x)}</option>`).join('')}</select>`}
   ${k==='pay'?`<label class="w kv ck"><span>매달 같은 금액 <small class="hint">다음 달에 금액도 자동으로 채워요</small></span><input type="checkbox" id="efx"${e.fx?' checked':''}></label>`:''}<button class="h" onclick="saveEdit('${k}',${i})">저장</button><button class="h g" onclick="EDIT=null;draw()">취소</button>${kd?`<button class="w h g" style="color:var(--rd)" onclick="EDIT=null;del('kd',${i})">삭제</button>`:''}</div></div>`}
- return `<div class="r${kd?' kd':''}${sm?' cont':''}"${k==='pay'?` onclick="EDIT={k:'pay',i:${i},m:M};draw()" style="cursor:pointer"`:''}><small>${sm?'':e.d?fmtD(e.d):'<span class="ph">'+(k==='pay'?pcDay(e):'날짜')+'</span>'}</small><span class="rn"><span class="nm">${esc(e.n)||'<span class="ph">사용처</span>'}</span>${!kd&&(i<0||e.p)?`<span class="tag" title="${i<0?'추가 지출':esc(e.p)}">${i<0?'추가':esc(pAb(e.p))}</span>`:''}${k==='pay'&&e.fx?'<span class="tag">매달 같음</span>':''}</span>${kd?`<span class="ci">${e.t==='in'?(e.a?n(e.a):'<span class="ph">금액</span>'):''}</span><span class="co">${e.t!=='in'?(e.a?n(e.a):'<span class="ph">금액</span>'):''}</span>`:`<span class="co">${!e.a?'<span class="ph">'+(k==='pay'&&e.h&&e.h.a?'지난달 '+n(e.h.a):'금액')+'</span>':n(e.a)}</span><small>${bal?n(b):''}</small>`}${i<0?'<span></span><span></span>':`<button class="x" onclick="event.stopPropagation();EDIT={k:'${k}',i:${i},m:M};draw()" aria-label="수정">✎</button><button class="x" onclick="event.stopPropagation();del('${k}',${i})" aria-label="삭제">✕</button>`}</div>`}).join('')}
+ return `<div class="r${kd?' kd':''}${sm?' cont':''}"${k==='pay'?` onclick="EDIT={k:'pay',i:${i},m:M};draw()" style="cursor:pointer"`:''}><small>${sm?'':e.d?fmtD(e.d):'<span class="ph">'+(k==='pay'?pcDay(e):'날짜')+'</span>'}</small><span class="rn"><span class="nm">${esc(e.n)||'<span class="ph">사용처</span>'}</span>${!kd&&(i<0||e.p)?`<span class="tag" title="${i<0?'추가 지출':esc(e.p)}">${i<0?'추가':esc(e.p)}</span>`:''}${k==='pay'&&e.fx?'<span class="tag">매달 같음</span>':''}</span>${kd?`<span class="ci">${e.t==='in'?(e.a?n(e.a):'<span class="ph">금액</span>'):''}</span><span class="co">${e.t!=='in'?(e.a?n(e.a):'<span class="ph">금액</span>'):''}</span>`:`<span class="co">${!e.a?'<span class="ph">'+(k==='pay'&&e.h&&e.h.a?'지난달 '+n(e.h.a):'금액')+'</span>':n(e.a)}</span><small>${bal?n(b):''}</small>`}${i<0?'<span></span><span></span>':`<button class="x" onclick="event.stopPropagation();EDIT={k:'${k}',i:${i},m:M};draw()" aria-label="수정">✎</button><button class="x" onclick="event.stopPropagation();del('${k}',${i})" aria-label="삭제">✕</button>`}</div>`}).join('')}
 function kdList(flt,il,ol){const a=D(M).kd,ix=a.map((e,i)=>i).filter(i=>flt(a[i]));if(!ix.length)return '<div class="emp">아직 내역이 없어요. 아래에서 추가하세요.</div>';
  const g=[];ix.forEach(i=>{const d=a[i].d||'';let x=g[g.length-1];if(!x||x.d!==d)g.push(x={d,i:[],o:[]});(a[i].t==='in'?x.i:x.o).push(i)});
  const ed=EDIT&&EDIT.k==='kd'&&EDIT.m===M?EDIT.i:-1;
