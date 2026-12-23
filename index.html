@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 가계부 v1.7.4 (2026-12-23) -->
+<!-- 가계부 v1.7.5 (2026-12-23) -->
 <html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -140,7 +140,7 @@ div.sub.k>button{font-size:12.5px;padding-left:1px;padding-right:1px}div.sub.k>b
 .acm{margin:-4px 0 10px}.acr{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:5px 0;border-bottom:1px dashed var(--ln)}.acr span:first-child{font-weight:600}.acr small{color:var(--mu)}
 .ia>div:first-child{min-width:0;flex:1}.ia>div:first-child>b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ia>div:first-child>small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ia .rt{flex:0 0 auto}.ia .rt b,.ia .rt small{white-space:nowrap}.cd.cl{background:color-mix(in srgb,#f2a65a 18%,var(--cd))}.clb{font-size:11px;margin-right:2px}.cal7.cm .cd:not(.e){cursor:pointer}
 .clr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}.clr input{width:110px;text-align:right}
-.ybv.gs-ok{color:#3fa66b}.ybv.gs-up{color:#4f86f7}.ybv.gs-err{color:var(--rd)}.tabs button{padding-top:6px;padding-bottom:6px;font-size:14.5px}.tabs button.rfb{flex:0 0 50px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;color:var(--mu)}.rfb .rfi{font-size:15px}.rfb .ybv{font-size:9.5px;white-space:nowrap;margin-top:1px}.sub.k button:nth-child(2){flex:1.7}</style></head><body><div id="app"></div>
+.ybv.gs-ok{color:#3fa66b}.ybv.gs-up{color:#4f86f7}.ybv.gs-err{color:var(--rd)}.tabs button{padding-top:6px;padding-bottom:6px}.tabs button.rfb{flex:0 0 50px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;color:var(--mu)}.rfb .rfi{font-size:15px}.rfb .ybv{font-size:9.5px;white-space:nowrap;margin-top:1px}.sub.k button:nth-child(2){flex:1.7}</style></head><body><div id="app"></div>
 <script>
 const KEY='ledger26';let Y=2026;
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
@@ -349,7 +349,7 @@ function dataTab(){const X=S.xs=Object.assign({s:1,p:1,l:1,e:1,k:1,o:1},S.xs||{}
 function togG(id){const a=S.gx=S.gx||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 function togY(id){const a=S.yh=S.yh||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 const ghQ=location.search.length>1;
-const APP_VER='1.7.4',APP_DATE='2026-12-23';
+const APP_VER='1.7.5',APP_DATE='2026-12-23';
 const save=()=>{try{S.ver=APP_VER;localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}ghAfterSave()};
 const blank=()=>({a:0,n:'',d:'',p:''});
 const D=m=>{const x=S.m[m]||(S.m[m]={sal:0,extra:0,liv0:700000,hw:0,he:0,pay:[],liv:[],ex:[],kd:[]});if(!x.pi){while(x.pay.length<10)x.pay.push(blank());x.pi=1}if(!x.xi)x.xi=x.extra?[{n:'',a:x.extra}]:[];if(!x.zi)x.zi=x.zb?[{n:'',a:x.zb}]:[];if(!x.oi)x.oi=x.ob?[{n:'',a:x.ob}]:[];if(!x.bi)x.bi=[];if(!x.si)x.si=x.os?[{r:'',a:x.os}]:[];return x};
