@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 가계부 v1.12.1 (2026-12-23) -->
+<!-- 가계부 v1.12.2 (2026-12-23) -->
 <html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -346,7 +346,7 @@ function dataTab(){const X=S.xs=Object.assign({s:1,p:1,l:1,e:1,k:1,o:1},S.xs||{}
 function togG(id){const a=S.gx=S.gx||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 function togY(id){const a=S.yh=S.yh||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 const ghQ=location.search.length>1;
-const APP_VER='1.12.1',APP_DATE='2026-12-23';
+const APP_VER='1.12.2',APP_DATE='2026-12-23';
 const save=()=>{try{S.ver=APP_VER;localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}ghAfterSave()};
 const blank=()=>({a:0,n:'',d:'',p:''});
 const D=m=>{const x=S.m[m]||(S.m[m]={sal:0,extra:0,liv0:700000,hw:0,he:0,pay:[],liv:[],ex:[],kd:[]});if(x.pi!==2){x.pay=x.pay.filter(e=>e.a||String(e.n||'').trim()||e.p||e.d||e.h||e.fx);x.pi=2}if(!x.xi)x.xi=x.extra?[{n:'',a:x.extra}]:[];if(!x.zi)x.zi=x.zb?[{n:'',a:x.zb}]:[];if(!x.oi)x.oi=x.ob?[{n:'',a:x.ob}]:[];if(!x.bi)x.bi=[];if(!x.ri)x.ri=[];if(!x.si)x.si=x.os?[{r:'',a:x.os}]:[];return x};
@@ -915,7 +915,7 @@ const dbAt=(as,m)=>{const k=lastK(as.db,m);return k?as.db[k]:((as.op&&as.op.d)||
 const opInv=as=>as.tx.reduce((s,x)=>!x.k&&x.d&&+x.d.slice(0,4)<Y?s+x.a:s,0);
 function grossAt(as,m,c){const inv=flowAt(as,m),op=as.op||{};
  if(c==='st'){if(as.tx.some(x=>x.q)&&Math.abs(shAt(as,m))<1e-9)return 0;const k=lastK(as.px,m),p=k?as.px[k]:op.p,f=fxAt(as,m);if(p==null||p===''||!f)return inv;return shAt(as,m)*p*f}
- if(c==='re'){const tv=reTV(as,m);if(tv!=null)return tv;const k=lastK(as.px,m);return k?as.px[k]:(has(op,'v')?op.v:inv+dbAt(as,m))}
+ if(c==='re'){const tv=reTV(as,m);if(tv!=null)return tv;const k=lastK(as.px,m);return k?as.px[k]:(has(op,'v')?op.v:(+as.bp>0?+as.bp:inv+dbAt(as,m)))}
  const lp=lastK(as.px,m);if(lp)return as.px[lp]+inv-flowAt(as,lp);if(has(op,'v'))return op.v+inv-opInv(as);return inv}
 const netAt=(as,m,c)=>grossAt(as,m,c)-(c==='re'?dbAt(as,m):0)+(c==='re'?cashAt(as,m):0);
 function ivSer(ks){const as=ks.flatMap(k=>S.iv[k].filter(a=>k==='re'?((selA()==='all'||VT==='re'||(ks.length===1&&ks[0]==='re'))&&reIn(a)):inSel(a)).map(a=>[a,k]));let L=0;['st','co'].filter(c=>ks.includes(c)).map(c=>[{tx:S.iv[AK[c]].tx},'acct']).concat(as).forEach(([a,k])=>{a.tx.forEach(x=>{const m=iM(x.d);if(m<=12)L=Math.max(L,m)});for(let q=1;q<=12;q++)if(has(a.px,q)||has(a.db,q))L=Math.max(L,q);(a.tr||[]).forEach(x=>{if(x.d&&+x.d.slice(0,4)===Y)L=Math.max(L,+x.d.slice(5,7))})});
@@ -1401,7 +1401,7 @@ function reIP(i,v){const a=S.iv.re[i];v=String(v).trim();if(v===''){delete a.ip}
 function reG(m){return S.iv.re.filter(reIn).reduce((s,a)=>s+grossAt(a,m,'re')+cashAt(a,m)-(+a.bp),0)}
 function reSrc(a,m){if(reTV(a,m)!=null){const b=a.pb||'avg';return '실거래 '+((RB.find(x=>x[0]===b)||[,''])[1])}const k=lastK(a.px,m);if(k)return '직접 입력 시세 ('+k+'월)';if(has(a.op,'v'))return '작년 말 시세';return '시세 없음 · 매수 가격으로 봐요'}
 function reTop(a,i){const m=M,bp=+a.bp||0,db=dbAt(a,m),hd=has(a.db,m),auto=Math.max(0,bp-db),man=has(a,'ip'),ip=man?+a.ip:auto,gr=grossAt(a,m,'re'),cs=cashAt(a,m),net=gr-db+cs,g=gr+cs-bp;
- const F=(l,hint,val,ph,fn,extra)=>`<label class="reb"><span><b>${l}</b><small>${hint}</small></span><input inputmode="numeric" value="${val}" placeholder="${ph}" oninput="${CMA}" onchange="${fn}" aria-label="${l}">${extra||''}</label>`;
+ const F=(l,hint,val,ph,fn,extra)=>{const f=fn.startsWith('reBP')?'bp':fn.startsWith('ivDb')?'db':'ip';return `<label class="reb"><span><b>${l}</b><small>${hint}</small></span><input inputmode="decimal" enterkeyhint="done" value="${val}" data-v="${val}" placeholder="${ph}" onfocus="this.value=this.value.replace(/[,원\s]/g,'')" oninput="reQ(this,${i},'${f}')" onblur="reBl(this,${i},'${f}')" onkeydown="if(event.key==='Enter')this.blur()" aria-label="${l}">${extra||''}</label>`};
  return `<div class="ivs reb3">${F('매수 가격','계약서 총액 (대출 포함)',bp?num(bp):'','예: 520,000,000',`reBP(${i},this.value)`,bp&&(a.tx||[]).length?'<div class="lk" style="color:var(--ho);margin:2px 0 0">매수 가격이 있어서 ‘고급 · 상세 내역’의 투자 내역 '+a.tx.length+'건은 원금·손익 계산에 쓰지 않아요</div>':'')}
  ${F('대출 잔액',m+'월 기준 · 현재 남은 대출금',hd?num(a.db[m]):'',db?num(db):'0',`ivDb(${i},${m},this.value)`)}
  ${F('투자 원금',man?'직접 입력한 값':'자동 = 매수 가격 − 대출 잔액',man?num(ip):'',num(auto),`reIP(${i},this.value)`,man?`<button class="tg rbk" onclick="event.preventDefault();reIP(${i},'')"><i>자동 계산으로 되돌리기</i></button>`:'')}
@@ -1449,6 +1449,16 @@ function ivMetaF(c,a,i){const I=(f,ph,l,im)=>`<input class="w" value="${qa(a[f]!
  if(c==='re')return I('lc','법정동코드 5자리 (예: 11650)','법정동코드','numeric')+I('apt','단지명 (국토부 표기, 예: 래미안퍼스티지)','단지명')+I('ar','전용면적 ㎡ (예: 84.93)','전용면적','decimal')+'<div class="w lk" style="color:var(--mu);margin:0">세 칸을 채우면 매월 GitHub Actions가 새 실거래를 시세 입력에 넣어요 · 단지명은 비우면 항목 이름으로 찾아요</div>';
  if(c==='co')return I('tk','코인 코드 (예: BTC, ETH)','코인 코드')+I('qty','보유 수량 (예: 0.0523)','보유 수량','decimal')+'<div class="w lk" style="color:var(--mu);margin:0">두 칸을 채우면 매월 말 평가액(수량 × 업비트 종가)을 자동으로 넣어요 · 수량이 바뀌면 여기도 고쳐 주세요</div>';
  return ''}
+
+/* ===== 부동산 3칸: iOS에서도 저장이 빠지지 않게 ===== */
+function reQ(el,i,f){clearTimeout(el._t);el._t=setTimeout(()=>{const a=S.iv.re[i];if(!a)return;const v=String(el.value).replace(/[,원\s]/g,'');
+ if(v===''){if(f==='bp')delete a.bp;else if(f==='db'){if(a.db)delete a.db[M]}else delete a.ip}
+ else{const x=ev(v);if(isNaN(x)||x<0||(f==='bp'&&!(x>0)))return;if(f==='bp')a.bp=Math.round(x);else if(f==='db'){a.db=a.db||{};a.db[M]=Math.round(x)}else a.ip=Math.round(x)}
+ save();el.dataset.sv=1},600)}
+function reBl(el,i,f){clearTimeout(el._t);const raw=String(el.value).replace(/[,원\s]/g,''),orig=el.dataset.v||'';
+ if(raw===orig.replace(/[,원\s]/g,'')&&!el.dataset.sv){el.value=raw?(+raw).toLocaleString('ko-KR'):'';return}
+ el.value=raw&&!isNaN(+raw)?(+raw).toLocaleString('ko-KR'):el.value;
+ setTimeout(()=>{if(f==='bp')reBP(i,raw);else if(f==='db')ivDb(i,M,raw);else reIP(i,raw)},120)}
 function draw(){applyTh();const t=(id,l,c)=>`<button class="${T===id?'on '+c:''}" onclick="T='${id}';draw()">${l}</button>`;
  $('#app').innerHTML=`<div class="tabs"><button class="yb${YO?' on':''}" onclick="YO=!YO;draw()" aria-label="연도 선택 · 버전 ${APP_VER}">${Y} ▾<small class="ybv">v${APP_VER}</small></button>${ghOn()?`<button class="rfb" onclick="ghPull()" aria-label="GitHub에서 불러오기 · 상태: ${ghStTxt()||'대기'}" title="GitHub에서 불러오기"><span class="rfi">↻</span><small id="ghst" class="ybv gs-${GHST}">${ghStTxt()}</small></button>`:''}${t('a','가계부','a')}${t('v','투자','v')}${t('k','키즈룸','k')}${t('g','관리','b')}</div>`+(YO?yrBar():'')+
  (T==='a'?books():T==='v'?'<div class="ivw">'+invest()+'</div>':T==='k'?kids():manage());if(RVE&&T==='k'&&KS==='r')rvPrev()}
