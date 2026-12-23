@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 가계부 v1.7.5 (2026-12-23) -->
+<!-- 가계부 v1.8.0 (2026-12-23) -->
 <html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -56,7 +56,7 @@ html,body{overflow-x:clip}.ph{color:var(--mu);opacity:.55}
 .emp{color:var(--mu);font-size:13px;padding:6px 0}
 .tg{border:0;background:none;color:var(--tx);font:inherit;padding:2px 0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}.tg i{font-style:normal;color:var(--mu);font-size:12px}
 .xr{display:grid;grid-template-columns:1fr 120px 26px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--ln)}.xr input,.xr select{background:var(--cd)}
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}.tiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles.t3 .tile b{font-size:15px}.cfgw{margin:-4px 0 12px;padding:0 0 0 10px;border-left:3px solid var(--ln)}.cfgw>.c{margin-bottom:8px}.sub{padding:3px}.sub button{padding-top:4px;padding-bottom:4px}
 .tile{border-radius:14px;padding:12px 14px;min-width:0}.tile small{display:block;font-size:12px;font-weight:500;opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bar{height:8px;border-radius:4px;background:var(--ln);overflow:hidden;margin:-4px 0 4px}.bar i{display:block;height:100%;border-radius:4px}
 .pcs{display:flex;gap:6px;overflow-x:auto;margin:-2px 0 12px;padding-bottom:2px}.pc{flex:none;font-size:12px;padding:5px 10px;border-radius:14px;background:var(--cd);border:1px solid var(--ln);color:var(--mu)}.pc b{color:var(--tx);font-weight:700;margin-left:3px}
@@ -162,7 +162,7 @@ function applyTh(){const t=S.th=Object.assign({},TH0,S.th||{}),r=document.docume
 function setTh(k,v,live){S.th[k]=v;applyTh();if(!live){save();draw()}}
 function preTh(i){const p=PRE[i];S.th=Object.assign({},S.th,{mode:p[1],bg:'',cd:'',ac:'',ho:'',tx:'',iv:''},p[2]);save();draw()}
 function resetTh(){S.th=Object.assign({},TH0);save();draw();msg('기본 색상과 글씨로 되돌렸어요')}
-const mgBar=()=>`<div class="sub">${[['p','사진 입력'],['l','결제·사유'],['c','색상·글씨'],['d','데이터'],['b','백업']].map(([id,l])=>`<button class="${MG===id?'on':''}" onclick="MG='${id}';draw()">${l}</button>`).join('')}</div>`;
+const mgBar=()=>`<div class="sub">${[['l','결제·사유'],['c','색상·글씨'],['d','데이터'],['b','백업']].map(([id,l])=>`<button class="${MG===id?'on':''}" onclick="MG='${id}';draw()">${l}</button>`).join('')}</div>`;
 function colors(){const t=S.th,cs=getComputedStyle(document.documentElement),cv=k=>{const v=(t[k]||cs.getPropertyValue('--'+k)).trim();return /^#[0-9a-f]{6}$/i.test(v)?v:/^#[0-9a-f]{3}$/i.test(v)?v.replace(/[0-9a-f]/gi,'$&$&'):'#888888'},
  row=(k,l)=>`<div class="kv"><span>${l}</span><span class="cp">${t[k]?`<button class="x" onclick="setTh('${k}','')" aria-label="${l} 기본값으로" title="기본값으로">↺</button>`:''}<input type="color" value="${cv(k)}" oninput="setTh('${k}',this.value,1)" onchange="setTh('${k}',this.value)" aria-label="${l}"></span></div>`,
  sg=(k,a)=>`<span class="seg">${a.map(([v,l])=>`<button class="${t[k]==v?'on':''}" onclick="setTh('${k}',${typeof v==='number'?v:`'${v}'`})" aria-pressed="${t[k]==v}">${l}</button>`).join('')}</span>`,
@@ -210,7 +210,7 @@ function xSheets(f,t){const X=S.xs,out=[],MS=[];for(let m=f;m<=t;m++)MS.push(m);
 const xRange=()=>{const R=S.xr=Object.assign({f:1,t:12},S.xr||{});return[Math.min(R.f,R.t),Math.max(R.f,R.t)]};
 function xName(){const[f,t]=xRange(),d=new Date();return `가계부_${Y}_${f===t?f+'월':f+'-'+t+'월'}_${d.getFullYear()}${pd(d.getMonth()+1)}${pd(d.getDate())}.xlsx`}
 function mkX(){const[f,t]=xRange(),sh=xSheets(f,t);if(!sh.length){msg('내보낼 시트를 하나 이상 골라 주세요');return null}return{b:xlsxB(sh),n:xName()}}
-let SP=null,PIMG=[],PURL=[],PR=null,PST='',PCH=null;(async()=>{try{SP=window.claude&&window.claude.use?await window.claude.use('sample'):null}catch(e){SP=null}if((T==='g'&&MG==='p')||(T==='k'&&KT!=='0'))draw()})();
+let SP=null,PIMG=[],PURL=[],PR=null,PST='',PCH=null;(async()=>{try{SP=window.claude&&window.claude.use?await window.claude.use('sample'):null}catch(e){SP=null}if(T==='k'&&KT!=='0')draw()})();
 const DST=[['kn_in','키즈룸 · 네이버 매출','in'],['km_in','키즈룸 · 매대 매출','in'],['xi','가계부 · 추가 수입','in'],['kn_out','키즈룸 · 고정 지출','out'],['km_out','키즈룸 · 매대 지출','out'],['liv','가계부 · 생활비','out'],['ex','가계부 · 추가 지출','out'],['pay','가계부 · 고정비','out'],['skip','넣지 않기','']];
 const qa=s=>esc(s).replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 const dDst=t=>PCH?(PCH==='매대'?(t==='in'?'km_in':'km_out'):(t==='in'?'kn_in':'kn_out')):t==='in'?(S.pdi||'kn_in'):(S.pdo||'liv');
@@ -342,17 +342,14 @@ function dataTab(){const X=S.xs=Object.assign({s:1,p:1,l:1,e:1,k:1,o:1},S.xs||{}
   SH=xSheets(f,t),ci=Math.min(XC,Math.max(0,SH.length-1));
  return `<div class="c"><h2>엑셀로 내보내기</h2><div class="kv"><span>기간</span><span class="cp"><select onchange="S.xr.f=+this.value;save();draw()" aria-label="시작 월">${ms(R.f)}</select> ~ <select onchange="S.xr.t=+this.value;save();draw()" aria-label="끝 월">${ms(R.t)}</select></span></div>
  <h3 style="margin-top:10px">넣을 시트</h3>${ck('s','월별 요약','수입·지출·저축·잔액 '+(t-f+1)+'개월')}${ck('p','고정비',c.p+'건')}${ck('l','환급',c.l+'건')}${ck('e','추가 지출',c.e+'건')}${ck('k','키즈룸',c.k+'건')}${ck('o','기타 항목','추가 수입·구매·송금·잔액 조정 '+c.o+'건')}
- ${DL?`<div class="f"><button class="h" style="grid-column:1/3" onclick="dlX()">엑셀 파일로 저장·보내기</button></div><p class="emp">파일 이름: ${esc(xName())} · 고른 시트가 한 파일에 탭으로 들어가요.</p>`:''}</div>
- <div class="c"><h2>표 복사해서 붙여넣기</h2>${SH.length?`<div class="kv"><span>복사할 시트</span><select onchange="XC=+this.value;draw()" aria-label="복사할 시트">${SH.map((s,i)=>`<option value="${i}"${i===ci?' selected':''}>${esc(s.n)} (${s.r.length-1}줄)</option>`).join('')}</select></div>
- <textarea id="xtv" readonly style="height:110px;margin-top:6px">${esc(tsv(SH[ci]))}</textarea><div class="f"><button onclick="cpX()">표 복사하기</button></div>
- <p class="emp">엑셀이나 구글 스프레드시트의 빈 시트 A1 칸에 붙여넣으면 칸이 나뉘어 들어가요. 카톡·메일에 붙여넣어 보낼 수도 있어요.</p>`:'<div class="emp">위에서 시트를 하나 이상 골라 주세요.</div>'}</div>`}
+ ${DL?`<div class="f"><button class="h" style="grid-column:1/3" onclick="dlX()">엑셀 파일로 저장·보내기</button></div><p class="emp">파일 이름: ${esc(xName())} · 고른 시트가 한 파일에 탭으로 들어가요.</p>`:''}</div>`}
 function togG(id){const a=S.gx=S.gx||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 function togY(id){const a=S.yh=S.yh||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 const ghQ=location.search.length>1;
-const APP_VER='1.7.5',APP_DATE='2026-12-23';
+const APP_VER='1.8.0',APP_DATE='2026-12-23';
 const save=()=>{try{S.ver=APP_VER;localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}ghAfterSave()};
 const blank=()=>({a:0,n:'',d:'',p:''});
-const D=m=>{const x=S.m[m]||(S.m[m]={sal:0,extra:0,liv0:700000,hw:0,he:0,pay:[],liv:[],ex:[],kd:[]});if(!x.pi){while(x.pay.length<10)x.pay.push(blank());x.pi=1}if(!x.xi)x.xi=x.extra?[{n:'',a:x.extra}]:[];if(!x.zi)x.zi=x.zb?[{n:'',a:x.zb}]:[];if(!x.oi)x.oi=x.ob?[{n:'',a:x.ob}]:[];if(!x.bi)x.bi=[];if(!x.si)x.si=x.os?[{r:'',a:x.os}]:[];return x};
+const D=m=>{const x=S.m[m]||(S.m[m]={sal:0,extra:0,liv0:700000,hw:0,he:0,pay:[],liv:[],ex:[],kd:[]});if(x.pi!==2){x.pay=x.pay.filter(e=>e.a||String(e.n||'').trim()||e.p||e.d||e.h||e.fx);x.pi=2}if(!x.xi)x.xi=x.extra?[{n:'',a:x.extra}]:[];if(!x.zi)x.zi=x.zb?[{n:'',a:x.zb}]:[];if(!x.oi)x.oi=x.ob?[{n:'',a:x.ob}]:[];if(!x.bi)x.bi=[];if(!x.si)x.si=x.os?[{r:'',a:x.os}]:[];return x};
 const ev=v=>{v=String(v).replace(/[,\s₩원]/g,'');if(!v||!/^[\d+\-*/().]+$/.test(v))return NaN;let i=0;
  const num=()=>{if(v[i]==='('){i++;const r=ex();if(v[i]!==')')throw 0;i++;return r}
   if(v[i]==='-'){i++;return -num()}const m=/^\d*\.?\d+/.exec(v.slice(i));if(!m)throw 0;i+=m[0].length;return parseFloat(m[0])};
@@ -392,7 +389,7 @@ function chart0(G,sel){const W=340,H=200,L=38,Bt=20,Tp=10,mx=Math.max(1,...G.map
  ${sel||''}<div class="lk" style="color:var(--mu)">막대를 누르면 그 달 금액이 아래에 나와요</div>`}
 const UP='<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1.5 12 6 7.5 9 10.5 14.5 4"/><polyline points="10 4 14.5 4 14.5 8.5"/></svg>';
 const tile=(c,ic,l,v)=>`<div class="tile ${c}"><small>${ic} ${l}</small><b>${v}</b></div>`;
-const tiles=(tin,tout,ts,bal,yr)=>`<div class="tiles">${tile('t-in','↙','총 수입',n(tin))}${tile('t-out','↗','총 지출',n(tout))}${tile(ts<0?'t-out':'t-sv','●',(yr?'저축':'저축액')+' · '+pct(ts,tin),n(ts))}${yr?tile('t-iv',UP,'투자 누계',bal):tile('t-bk','▣','통장 잔액',bal)}</div>`;
+const tiles=(tin,tout,ts,bal,yr)=>`<div class="tiles${yr&&!ivTotNow()?' t3':''}">${tile('t-in','↙','총 수입',n(tin))}${tile('t-out','↗','총 지출',n(tout))}${tile(ts<0?'t-out':'t-sv','●',(yr?'저축':'저축액')+' · '+pct(ts,tin),n(ts))}${yr?(()=>{const v=ivTotNow();return v?tile('t-iv',UP,'투자 평가 · '+v.mm+'월',n(v.val)):''})():tile('t-bk','▣','통장 잔액',bal)}</div>`;
 function addSR(){const v=$('#sn-bk').value.trim();if(!v)return msg('사유를 입력해 주세요');if(S.sr.includes(v))return msg('이미 있는 사유예요');S.sr.push(v);save();draw()}
 function delSR(i){S.sr.splice(i,1);save();draw()}
 function renameSR(i){const v=$('#se').value.trim(),o=S.sr[i];if(!v)return msg('이름을 입력해 주세요');if(v!==o&&S.sr.includes(v))return msg('이미 있는 사유예요');
@@ -482,7 +479,7 @@ function ledger(k,title){if(k==='pay')pcFill(M);const d=D(M),a=d[k],tot=k==='liv
  <div class="lk">${k==='liv'?'추가 지출에서 제로페이로 넣은 항목도 여기에 같이 쌓여요':'0원부터 사용한 만큼 쌓여요'}</div>
  <div class="r hd"><small>날짜</small><span>사용처</span><span>금액</span><small>${isL?'잔액':'누적'}</small><span></span><span></span></div>
  ${list(k,1)}${k==='pay'?`<div class="f"><button class="h" onclick="addLine()">＋ 라인 추가</button><button class="h g" onclick="pcPull()">↻ 지난달 항목 가져오기</button></div><div class="lk" style="color:var(--mu)">빈 달을 처음 열면 지난달 항목을 자동으로 가져와요 · 흐린 금액은 지난달 금액이에요</div>`:form(k)}${PHL}</div>`}
-const PHL=`<div style="text-align:center;margin-top:8px"><button class="tg" onclick="T='g';MG='p';draw();scrollTo(0,0)"><i>📷 이체 내역 사진으로 한 번에 추가</i></button></div>`;
+const PHL='';
 function addLine(){const a=D(M).pay;a.push(blank());EDIT={k:'pay',i:a.length-1,m:M};save();draw()}
 function books(){
  const c=calc(M),d=c.d;
@@ -840,7 +837,7 @@ function kids(){if(KT==='0')return kBar()+kYear();
   body=`<div class="c K"><h2>${M}월 ${il} · ${ol} <small class="hint" style="font-size:13px">${cnt}건</small></h2>${kdList(e=>(e.c==='매대'?'매대':'네이버')===ch,il,ol)}${form('kd',ch)}${photo(ch)}</div>`}
  return kBar()+head+sb+body+(KS==='r'?rvModal():'')}
 function manage(){return manage0()+`<div class="lk" style="color:var(--mu);text-align:center;margin:14px 0 4px">가계부 v${APP_VER} · ${APP_DATE}</div>`}
-function manage0(){if(MG==='p')return mgBar()+photo();if(MG==='c')return mgBar()+colors();if(MG==='d')return mgBar()+dataTab();if(MG==='b')return mgBar()+backup();return mgBar()+`<div class="c"><h2>결제방식 관리</h2><div class="chips">${S.pm.map((x,i)=>EPM===i?`<span><input id="pe" value="${esc(x).replace(/"/g,'&quot;')}"><button class="h" onclick="renamePM(${i})">저장</button><button class="h" onclick="EPM=null;draw()">취소</button></span>`:`<span>${esc(x)}<button onclick="EPM=${i};draw()" aria-label="${esc(x)} 이름 수정">✎</button><button onclick="delPM(${i})" aria-label="${esc(x)} 삭제">✕</button></span>`).join('')}</div><div class="f"><input id="pn-bk" placeholder="새 결제방식 (예: 우리카드)"><button class="h" onclick="addPMbk()">추가</button></div><p class="emp">이름을 고치면 이미 입력한 내역의 결제방식도 함께 바뀌어요.</p></div>
+function manage0(){if(MG==='c')return mgBar()+colors();if(MG==='d')return mgBar()+dataTab();if(MG==='b')return mgBar()+backup2();return mgBar()+`<div class="c"><h2>결제방식 관리</h2><div class="chips">${S.pm.map((x,i)=>EPM===i?`<span><input id="pe" value="${esc(x).replace(/"/g,'&quot;')}"><button class="h" onclick="renamePM(${i})">저장</button><button class="h" onclick="EPM=null;draw()">취소</button></span>`:`<span>${esc(x)}<button onclick="EPM=${i};draw()" aria-label="${esc(x)} 이름 수정">✎</button><button onclick="delPM(${i})" aria-label="${esc(x)} 삭제">✕</button></span>`).join('')}</div><div class="f"><input id="pn-bk" placeholder="새 결제방식 (예: 우리카드)"><button class="h" onclick="addPMbk()">추가</button></div><p class="emp">이름을 고치면 이미 입력한 내역의 결제방식도 함께 바뀌어요.</p></div>
 <div class="c"><h2>송금 사유 관리</h2><div class="chips">${S.sr.map((x,i)=>ESR===i?`<span><input id="se" value="${esc(x).replace(/"/g,'&quot;')}"><button class="h" onclick="renameSR(${i})">저장</button><button class="h" onclick="ESR=null;draw()">취소</button></span>`:`<span>${esc(x)}<button onclick="ESR=${i};draw()" aria-label="${esc(x)} 이름 수정">✎</button><button onclick="delSR(${i})" aria-label="${esc(x)} 삭제">✕</button></span>`).join('')}</div><div class="f"><input id="sn-bk" placeholder="새 사유 (예: 적금)"><button class="h" onclick="addSR()">추가</button></div><p class="emp">사유 이름에 ‘투자’가 들어가면 ’${String(Y).slice(2)}년 종합의 투자액 누계에 더해져요. 이름을 고치면 입력한 송금 내역도 함께 바뀌어요.</p></div>`}
 function backup(){return `<div class="c"><h2>백업 · 복원</h2><p class="emp">데이터는 이 기기의 브라우저에만 저장돼요. 기기를 바꾸기 전에 아래 내용을 복사해 두세요.</p>
  <textarea id="bk">${esc(JSON.stringify(S))}</textarea><div class="f"><button onclick="restore()">붙여넣은 내용으로 복원</button></div></div>
@@ -1281,16 +1278,15 @@ function ivHeld(c,a){if(!a.tx.length)return true;return c==='st'?Math.abs(shAt(a
 function ivSC(c){const nm=VC.find(x=>x[0]===c)[1],as=S.iv[c],ser=ivSer([c]),sa=saSt(M,c);
  const idx=as.map((a,i)=>i).filter(i=>inSel(as[i])),held=idx.filter(i=>ivHeld(c,as[i])).sort((x,y)=>grossAt(as[y],M,c)-grossAt(as[x],M,c)),sold=idx.filter(i=>!ivHeld(c,as[i]));
  const fk=lastK(S.iv.fx,M),fxv=fk?S.iv.fx[fk]:(has(S.iv,'fx0')?S.iv.fx0:0);
-  const cfg=(c==='st'?ivFold('stq',ivAuto(),esc(QBZ?'불러오는 중…':(QST||(S.avk?'누르면 지난달까지 불러올 수 있어요':'키를 넣으면 종가도 불러와요'))),QBZ)
-  +ivFold('stfx',ivFxCard(),fxv?`${fk?fk+'월':'작년 말'} ${num(fxv)}원`:'입력 없음'):'')
-  +ivFold(c+'add',`<div class="c A"><h2>${nm} 항목 추가</h2><div class="f"><input class="w" id="ivn-${c}" placeholder="${c==='st'?'종목 (예: 엔비디아, 삼성전자)':'예: 비트코인'}" onkeydown="if(event.key==='Enter')ivAdd('${c}')">${c==='st'?`<input class="w" id="ivk-st" autocapitalize="characters" placeholder="티커 (달러 종목, 예: NVDA)" aria-label="티커"><select class="w" id="ivc-st" aria-label="통화"><option value="USD">달러 종목 (환율 적용)</option><option value="KRW">원화 종목</option></select>`:''}${accSel(c)}<button onclick="ivAdd('${c}')">추가</button></div></div>`,`＋ 새 ${c==='st'?'종목':'항목'}${selA()!=='all'?' · '+esc(accNm(selA())):''}`);
+  const cfg=`<div class="cfgw">`+(c==='st'?ivAuto()+ivFxCard():'')
+  +((h)=>h)(`<div class="c A"><h2>${nm} 항목 추가</h2><div class="f"><input class="w" id="ivn-${c}" placeholder="${c==='st'?'종목 (예: 엔비디아, 삼성전자)':'예: 비트코인'}" onkeydown="if(event.key==='Enter')ivAdd('${c}')">${c==='st'?`<input class="w" id="ivk-st" autocapitalize="characters" placeholder="티커 (달러 종목, 예: NVDA)" aria-label="티커"><select class="w" id="ivc-st" aria-label="통화"><option value="USD">달러 종목 (환율 적용)</option><option value="KRW">원화 종목</option></select>`:''}${accSel(c)}<button onclick="ivAdd('${c}')">추가</button></div></div>`)+'</div>';
  const acctF=ivFold(c+'acct',saCard(c),`현금 ${n(sa.c)} · 원금 ${n(sa.p)}`,SAE&&SAE.c===c),cfgOpen=!!O['fd_'+c+'cfg']||QBZ||!as.length;
  const soldOpen=sold.includes(VA[c])||!!O['fd_'+c+'sold'],soldL=c==='st'?'매도 완료 종목':'매도 완료 항목';
  return `${ivMonths()}${ivTiles(ser,c)}<div class="c A"><h2>${nm} 증감 추이</h2>${ivChart(ser,'평가 금액')}</div>
  ${held.map(i=>ivAsset(c,as[i],i)).join('')||(as.length?'':`<div class="c A"><div class="emp">아직 ${nm} 항목이 없어요. 아래 ‘설정 · 추가’에서 넣어 주세요.</div></div>`)}
  <div class="fdg">${acctF}${ser.L?ivFold(c+'tbl',`<div class="c A"><h2>${nm} 월별 합계</h2>${ivTable(ser,false)}</div>`,`${ser.L}개월`):''}
  ${sold.length?`<div class="c A fd"><button class="fdh" onclick="O['fd_${c}sold']=${soldOpen?'false':'true'};draw()" aria-expanded="${soldOpen}"><b>${soldL} ${sold.length}개</b><small>${soldOpen?'':'눌러서 보기'}</small><i>${soldOpen?'▲':'▼'}</i></button></div>${soldOpen?sold.map(i=>ivAsset(c,as[i],i)).join(''):''}`:''}
- <div class="c A fd"><button class="fdh" onclick="O['fd_${c}cfg']=${cfgOpen?'false':'true'};draw()" aria-expanded="${cfgOpen}"><b>설정 · 추가</b><small>${c==='st'?'시세 불러오기 · 환율 · 종목 추가':'항목 추가'}</small><i>${cfgOpen?'▲':'▼'}</i></button></div>${cfgOpen?cfg:''}</div>`}
+ <div class="c A fd"><button class="fdh" onclick="O['fd_${c}cfg']=${cfgOpen?'false':'true'};draw()" aria-expanded="${cfgOpen}"><b>설정 · 추가</b><small>${c==='st'?'시세 자동 불러오기 · 월별 환율 · 종목 추가':'항목 추가'}</small><i>${cfgOpen?'▲':'▼'}</i></button></div>${cfgOpen?cfg:''}</div>`}
 
 /* ===== 부동산 화면 정리 ===== */
 const reIn=a=>!a.watch&&(+a.bp>0);
@@ -1379,6 +1375,23 @@ async function ghAutoPush(){if(GHB){clearTimeout(GHT);GHT=setTimeout(ghAutoPush,
  catch(e){GHB=false;ghSetSt('err')}}
 function ghInit(){try{if(!ghOn())return;if(!GS.h){ghSetSt("");return}if(ghDirty()){ghSetSt("up");clearTimeout(GHT);GHT=setTimeout(ghAutoPush,3000)}else ghSetSt("ok");draw()}catch(e){}}
 function ghMark(){try{GS.h=ghHash(JSON.stringify(S));ghSav();ghSetSt('ok')}catch(e){}}
+
+/* ===== 관리 → 백업 정리 ===== */
+function backup2(){const bo=!!O.bkOpen,go=!!O.ghAdv;
+ return `<div class="c fd"><button class="fdh" onclick="O.bkOpen=${bo?'false':'true'};draw()" aria-expanded="${bo}"><b>백업 · 복원</b><small>${bo?'':'복사해 두기 · 붙여넣어 복원'}</small><i>${bo?'▲':'▼'}</i></button>${bo?`<div class="fdb"><p class="emp">데이터는 이 기기의 브라우저에만 저장돼요. 기기를 바꾸기 전에 아래 내용을 복사해 두세요.</p>
+ <textarea id="bk">${esc(JSON.stringify(S))}</textarea><div class="f"><button onclick="restore()">붙여넣은 내용으로 복원</button></div></div>`:''}</div>
+ <div class="c"><h2>GitHub 동기화</h2><p class="emp">${ghWhen()}</p>
+ <div class="f"><button onclick="ghPull()">불러오기 (GitHub → 앱)</button><button class="h g" style="grid-column:1/3" onclick="ghPushTap(this)">올리기 (앱 → GitHub)</button>${ghBak()?'<button class="h g" style="grid-column:1/3" onclick="ghUndo()">불러오기 전 상태로 되돌리기</button>':''}</div>
+ <div class="kv" style="margin-top:8px;border-top:1px dashed var(--ln)"><span>고급 설정 <small class="hint">${ghOn()?'연결됨':'토큰을 넣어야 동기화돼요'}</small></span><button class="tg" onclick="O.ghAdv=${go?'false':'true'};draw()" aria-expanded="${go}"><i>${go?'접기 ▲':'펼치기 ▼'}</i></button></div>
+ ${go?`<div class="ed"><p class="emp">가계부를 비공개 저장소에 올려 두면 다른 기기에서도 같은 데이터로 이어서 쓸 수 있어요. 저장소 이름·경로·토큰은 이 기기의 브라우저에만 저장되고, 가계부 데이터나 공개 저장소에는 들어가지 않아요.</p>
+ <div class="f"><input id="gh-repo" class="w" value="${gq(GS.repo||gDef().repo)}" placeholder="저장소 (예: tjddnd0329/asw-data)" oninput="ghCfg()" autocapitalize="off" autocorrect="off" spellcheck="false">
+ <input id="gh-path" class="w" value="${gq(GS.path||gDef().path)}" placeholder="파일 경로 (예: ledger26.json)" oninput="ghCfg()" autocapitalize="off" autocorrect="off" spellcheck="false">
+ <input id="gh-tok" class="w" type="password" value="${gq(GS.tok||'')}" placeholder="GitHub 토큰 (Contents 읽기·쓰기)" oninput="ghCfg()" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+ <button class="h g" style="grid-column:1/3" onclick="ghAutoTog()" aria-pressed="${ghAutoOn()}">앱 열 때 자동 불러오기: ${ghAutoOn()?'켜짐 ●':'꺼짐 ○'}</button></div>
+ <p class="emp">토큰은 GitHub → Settings → Developer settings → Personal access tokens에서 만들어 그 저장소의 Contents만 읽기·쓰기로 주세요. 올리기는 한 번 더 눌러야 실행되고, 불러오기 전 데이터는 이 기기에 따로 보관돼요. 앱을 열 때 GitHub에 새 내용이 있으면 자동으로 불러오고, 수정하면 3초 뒤 자동으로 올려요.</p></div>`:''}</div>`}
+
+/* ===== 정리: 투자 평가금액 연동 ===== */
+function ivTotNow(){try{if(!S.iv)return null;const sv=S.iv.sel;S.iv.sel='all';let ser;try{ser=ivSer(['re','st','co'])}finally{S.iv.sel=sv}if(!ser.L)return null;const t=ivStat(ser,12);return{val:t.val,inv:t.inv,mm:t.mm}}catch(e){return null}}
 function draw(){applyTh();const t=(id,l,c)=>`<button class="${T===id?'on '+c:''}" onclick="T='${id}';draw()">${l}</button>`;
  $('#app').innerHTML=`<div class="tabs"><button class="yb${YO?' on':''}" onclick="YO=!YO;draw()" aria-label="연도 선택 · 버전 ${APP_VER}">${Y} ▾<small class="ybv">v${APP_VER}</small></button>${ghOn()?`<button class="rfb" onclick="ghPull()" aria-label="GitHub에서 불러오기 · 상태: ${ghStTxt()||'대기'}" title="GitHub에서 불러오기"><span class="rfi">↻</span><small id="ghst" class="ybv gs-${GHST}">${ghStTxt()}</small></button>`:''}${t('a','가계부','a')}${t('v','투자','v')}${t('k','키즈룸','k')}${t('g','관리','b')}</div>`+(YO?yrBar():'')+
  (T==='a'?books():T==='v'?'<div class="ivw">'+invest()+'</div>':T==='k'?kids():manage());if(RVE&&T==='k'&&KS==='r')rvPrev()}
