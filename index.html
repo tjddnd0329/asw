@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 가계부 v1.13.0 (2026-12-23) -->
+<!-- 가계부 v1.13.1 (2026-12-23) -->
 <html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -139,7 +139,7 @@ div.sub.k>button{font-size:12.5px;padding-left:1px;padding-right:1px}div.sub.k>b
 .t-pr{background:color-mix(in srgb,#9b8cff 16%,transparent);color:#9b8cff}.t-yd{background:color-mix(in srgb,#e9a23b 16%,transparent);color:#e9a23b}.t-dn{background:color-mix(in srgb,#e0679a 16%,transparent);color:#e0679a}.acb{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;padding-bottom:2px;scrollbar-width:none}.acb::-webkit-scrollbar{display:none}.acb button{flex:0 0 auto;padding:7px 13px;border:1px solid var(--ln);background:var(--cd);color:var(--tx);border-radius:18px;font:500 13.5px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}.acb button.on{background:var(--ac);color:var(--ivt);border-color:var(--ac);font-weight:700}.acb button.ad{border-style:dashed;color:var(--mu)}
 .acm{margin:-4px 0 10px}.acr{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:5px 0;border-bottom:1px dashed var(--ln)}.acr span:first-child{font-weight:600}.acr small{color:var(--mu)}
 .ia>div:first-child{min-width:0;flex:1}.ia>div:first-child>b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ia>div:first-child>small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ia .rt{flex:0 0 auto}.ia .rt b,.ia .rt small{white-space:nowrap}.cd.cl{background:color-mix(in srgb,#f2a65a 18%,var(--cd))}.clb{font-size:11px;margin-right:2px}.cal7.cm .cd:not(.e){cursor:pointer}
-.clr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}.clr input{width:110px;text-align:right}.clr .hint{font-size:11px}.ev.mo{background:rgba(155,110,230,.22)!important;border-left:3px solid #9b6ee6;color:inherit}.ev.mo b{color:#9b6ee6}.kv.ck.mo span{color:#9b6ee6}.sym{display:flex;justify-content:flex-end;margin:-4px 0 6px}.sym .tg i{font-size:11.5px}.syb{border-left:4px solid var(--rd);padding:10px 12px;font-size:13.5px;cursor:pointer;margin-bottom:8px}.syb b{color:var(--rd)}.syb small{display:block;color:var(--mu);margin-top:3px;font-size:11.5px}.syl .kv small{white-space:nowrap}
+.clr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}.clr input{width:110px;text-align:right}.clr .hint{font-size:11px}.bkc{display:inline-block;font-size:11px;font-weight:400;padding:1px 6px;border-radius:6px;margin-left:6px;white-space:nowrap;vertical-align:1px;line-height:1.4}.bkc.p{background:rgba(92,201,138,.16);color:#3fa66b}.bkc.m{background:rgba(239,138,122,.16);color:#e0705d}.kv>b,.kv>.tg{white-space:nowrap;flex-shrink:0}.ev.mo{background:rgba(155,110,230,.22)!important;border-left:3px solid #9b6ee6;color:inherit}.ev.mo b{color:#9b6ee6}.kv.ck.mo span{color:#9b6ee6}.sym{display:flex;justify-content:flex-end;margin:-4px 0 6px}.sym .tg i{font-size:11.5px}.syb{border-left:4px solid var(--rd);padding:10px 12px;font-size:13.5px;cursor:pointer;margin-bottom:8px}.syb b{color:var(--rd)}.syb small{display:block;color:var(--mu);margin-top:3px;font-size:11.5px}.syl .kv small{white-space:nowrap}
 .ybv.gs-ok{color:#3fa66b}.ybv.gs-up{color:#4f86f7}.ybv.gs-err{color:var(--rd)}.tabs button{padding-top:6px;padding-bottom:6px}.tabs button.rfb{flex:0 0 50px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;color:var(--mu)}.rfb .rfi{font-size:15px}.rfb .ybv{font-size:9.5px;white-space:nowrap;margin-top:1px}.sub.k button:nth-child(2){flex:1.7}</style></head><body><div id="app"></div>
 <script>
 const KEY='ledger26';let Y=2026;
@@ -346,7 +346,7 @@ function dataTab(){const X=S.xs=Object.assign({s:1,p:1,l:1,e:1,k:1,o:1},S.xs||{}
 function togG(id){const a=S.gx=S.gx||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 function togY(id){const a=S.yh=S.yh||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 const ghQ=location.search.length>1;
-const APP_VER='1.13.0',APP_DATE='2026-12-23';
+const APP_VER='1.13.1',APP_DATE='2026-12-23';
 const save=()=>{try{S.ver=APP_VER;localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}ghAfterSave()};
 const blank=()=>({a:0,n:'',d:'',p:''});
 const D=m=>{const x=S.m[m]||(S.m[m]={sal:0,extra:0,liv0:700000,hw:0,he:0,pay:[],liv:[],ex:[],kd:[]});if(x.pi!==2){x.pay=x.pay.filter(e=>e.a||String(e.n||'').trim()||e.p||e.d||e.h||e.fx);x.pi=2}if(!x.xi)x.xi=x.extra?[{n:'',a:x.extra}]:[];if(!x.zi)x.zi=x.zb?[{n:'',a:x.zb}]:[];if(!x.oi)x.oi=x.ob?[{n:'',a:x.ob}]:[];if(!x.bi)x.bi=[];if(!x.ri)x.ri=[];if(!x.si)x.si=x.os?[{r:'',a:x.os}]:[];return x};
@@ -401,8 +401,9 @@ function setXI(k,i,f,v){const e=D(M)[k][i];if(f!=='a'){e[f]=v;return syncX(k)}
  const x=ev(v);if(isNaN(x)&&String(v).trim()!=='')return msg('숫자나 식(예: 50000+30000)을 입력해 주세요');e.a=x||0;syncX(k);draw()}
 function addXI(k){D(M)[k].push({n:'',a:0});O[k]=true;syncX(k);draw();const el=document.querySelectorAll('.xr[data-k="'+k+'"] input:not(.am)');if(el.length)el[el.length-1].focus()}
 function delXI(k,i){D(M)[k].splice(i,1);syncX(k);draw()}
+const BK=s=>`<span class="bkc ${s}">통장 ${s==='p'?'+':'−'}</span>`,BKF={zi:'m',ri:'p',oi:'m',si:'m'};
 function fold(k,l,t,ph,add,emp,tot,pre){const a=D(M)[k],on=O[k];
- return `<div class="kv ${k==='xi'||k==='ri'?'ci':k==='bi'?'':'co'}"><span>${l} <small class="hint">${t}</small></span><button class="tg" onclick="O.${k}=!O.${k};draw()" aria-expanded="${!!on}"><b>${n(tot===undefined?sum(a):tot)}</b><i>${on?'접기 ▲':'펼치기 ▼'}</i></button></div>`+
+ return `<div class="kv ${k==='xi'||k==='ri'?'ci':k==='bi'?'':'co'}"><span>${l} <small class="hint">${t}</small>${BKF[k]?BK(BKF[k]):''}</span><button class="tg" onclick="O.${k}=!O.${k};draw()" aria-expanded="${!!on}"><b>${n(tot===undefined?sum(a):tot)}</b><i>${on?'접기 ▲':'펼치기 ▼'}</i></button></div>`+
  (on?`<div class="ed">${pre||''}${a.length?a.map((e,i)=>`<div class="xr ${k==='xi'||k==='ri'?'ci':k==='bi'?'':'co'}" data-k="${k}">${k==='si'?`<select onchange="setXI('si',${i},'r',this.value)" aria-label="송금 사유"><option value="">사유 선택</option>${(S.sr.includes(e.r)||!e.r?S.sr:S.sr.concat(e.r)).map(x=>`<option${x===e.r?' selected':''}>${esc(x)}</option>`).join('')}</select>`:`<input placeholder="${ph}" value="${esc(e.n).replace(/"/g,'&quot;')}" onchange="setXI('${k}',${i},'n',this.value)" aria-label="내용">`}<input class="am" inputmode="text" placeholder="금액" value="${e.a?n(e.a):''}" onchange="setXI('${k}',${i},'a',this.value)" aria-label="금액"><button class="x" onclick="delXI('${k}',${i})" aria-label="삭제">✕</button></div>`).join(''):`<div class="emp">${emp}</div>`}<div class="f"><button onclick="addXI('${k}')">＋ ${add}</button></div></div>`:'')}
 const pd=x=>String(x).padStart(2,'0');
 const parseD=t=>{t=String(t||'').trim();if(!t)return'';let y=Y,m,d,x;
@@ -514,17 +515,17 @@ function books(){
  }else if(B==='m'){
   const h=t=>`<small class="hint">${t}</small>`;
   body=`${tiles(c.tin,c.tout,c.ts,n(balOf(M)))}<div class="c A"><h2>${M}월 수입 & 지출 종합</h2><div class="sec sec-fixed"><p class="sec-l">고정</p>
-  ${kv('고정 지출액 '+h('고정비 탭 합계'),n(c.pay),'co')}
+  ${kv('고정 지출액 '+h('고정비 탭 합계')+BK('m'),n(c.pay),'co')}
   <div class="kv ci"><span>고정 수입액 ${h('웅 + 쩡·꿀잼')}</span><button class="tg" onclick="O.fi=!O.fi;draw()" aria-expanded="${!!O.fi}"><b>${n(c.inc)}</b><i>${O.fi?'접기 ▲':'펼치기 ▼'}</i></button></div>
-  ${O.fi?`<div class="ed"><div class="kv ci"><span>고정 수입(웅) ${h('직접 입력')}</span><input class="in" inputmode="text" placeholder="금액 입력" value="${d.sal?n(d.sal):''}" onchange="setF('sal',this.value)" aria-label="고정 수입(웅)" style="background:var(--cd)"></div>${kv('고정 수입(쩡, 꿀잼) '+h('키즈룸 순이익 자동'),n(c.k),'ci')}</div>`:''}
+  ${O.fi?`<div class="ed"><div class="kv ci"><span>고정 수입(웅) ${h('직접 입력')}${BK('p')}</span><input class="in" inputmode="text" placeholder="금액 입력" value="${d.sal?n(d.sal):''}" onchange="setF('sal',this.value)" aria-label="고정 수입(웅)" style="background:var(--cd)"></div>${kv('고정 수입(쩡, 꿀잼) '+h('키즈룸 순이익 자동'),n(c.k),'ci')}</div>`:''}
   ${kv('고정 저축액 '+h('고정 수입액 − 고정 지출액'),`<span class="${cls(c.sav)}">${n(c.sav)}</span>`,'big')}${kv('고정 저축률 '+h('고정 저축액 ÷ 고정 수입액'),pct(c.sav,c.inc))}</div>
   <div class="sec sec-extra"><p class="sec-l">추가</p>${fold('xi','추가 수입액','항목 합계','출처 (예: 중고판매)','수입 항목 추가','아직 추가 수입이 없어요.')}${kv('추가 지출액 '+h('추가 지출 탭 누적'),n(c.ex),'co')}</div>
   <div class="sec sec-total"><p class="sec-l">총계</p>${kv('총 수입액 '+h('고정 수입액 + 추가 수입'),n(c.tin),'ci')}${kv('총 지출액 '+h('고정 지출액 + 추가 지출'),n(c.tout),'co')}
   ${kv('총 저축액 '+h('총 수입 − 총 지출'),`<span class="${cls(c.ts)}">${n(c.ts)}</span>`,'big')}${kv('총 저축률 '+h('총 저축액 ÷ 총 수입'),pct(c.ts,c.tin))}</div>
   <div class="sec sec-flow"><p class="sec-l">환급·구매·송금</p>
-  ${kv('제로페이 환급 '+h('환급 탭·추가 지출 중 제로페이 합계'),n(c.zr),'ci')}${fold('zi','제로페이 구매','구매 항목 합계','메모 (예: 11/3 충전)','구매 항목 추가','아직 구매 내역이 없어요.')}
-  ${fold('ri','기타 환급','자동 합산 + 직접 입력','내용 (예: 12/5 보험금)','환급 항목 추가','직접 입력한 환급이 없어요. 보험금처럼 지출과 상관없는 입금은 여기에 넣어 주세요.',c.or,`<div class="kv ci"><span>자동 합산 <small class="hint">추가 지출 중 ‘기타’ 포함 결제방식</small></span><b style="font-weight:500">${n(c.ora)}</b></div><div class="lk" style="color:var(--mu);margin:2px 0 6px">직접 입력 항목 · 통장 잔액에는 더해지고 추가 지출에는 들어가지 않아요</div>`)}${fold('oi','기타 지출','지출 항목 합계','메모 (예: 11/3 상품권)','지출 항목 추가','아직 기타 지출 내역이 없어요.')}${fold('si','기타 송금','송금 항목 합계','','송금 항목 추가','아직 송금 내역이 없어요. 사유는 관리 탭에서 만들 수 있어요.')}
-  </div><div class="sec sec-balance"><p class="sec-l">통장 잔액</p>${fold('bi','통장 잔액','지난달 잔액 ± 이번 달 입출금 + 조정','사유 (예: 이자 입금)','조정 항목 추가',(M>1?'조정 항목이 없어요. 지난달 잔액을 그대로 가져와요.':'아래에서 시작 잔액을 추가해 주세요.'),balOf(M),`<div class="kv"><span>${M>1?(M-1)+'월 잔액 (자동)':'시작 잔액'}</span><b>${n(balOf(M-1))}</b></div>${[['+ 고정 수입(웅)',d.sal],['+ 제로페이 환급',c.zr],['+ 기타 환급',c.or],['− 고정 지출액',c.pay],['− 제로페이 구매',c.zb],['− 기타 지출',c.ob],['− 기타 송금',c.os]].map(([l,v])=>`<div class="kv ${l[0]==='+'?'ci':'co'}"><span>${l}</span><b style="font-weight:500">${n(v)}</b></div>`).join('')}<div class="lk" style="color:var(--mu)">추가 수입·추가 지출은 여기 넣지 않아요 · 이 통장을 거치지 않고 카드·다른 통장으로 오가는 돈으로 봐요</div><div class="lk">조정 항목 · 금액 앞에 -를 붙이면 빠져요 (예: -50000)</div>`)}</div></div>`;
+  ${kv('제로페이 환급 '+h('환급 탭·추가 지출 중 제로페이 합계')+BK('p'),n(c.zr),'ci')}${fold('zi','제로페이 구매','구매 항목 합계','메모 (예: 11/3 충전)','구매 항목 추가','아직 구매 내역이 없어요.')}
+  ${fold('ri','기타 환급','자동 합산 + 직접 입력','내용 (예: 12/5 보험금)','환급 항목 추가','직접 입력한 환급이 없어요. 보험금처럼 지출과 상관없는 입금은 여기에 넣어 주세요.',c.or,`<div class="kv ci"><span>자동 합산 <small class="hint">추가 지출 중 ‘기타’ 포함 결제방식</small></span><b style="font-weight:500">${n(c.ora)}</b></div><div class="lk" style="color:var(--mu);margin:2px 0 6px">직접 입력 항목 · 추가 지출에는 들어가지 않아요</div>`)}${fold('oi','기타 지출','지출 항목 합계','메모 (예: 11/3 상품권)','지출 항목 추가','아직 기타 지출 내역이 없어요.')}${fold('si','기타 송금','송금 항목 합계','','송금 항목 추가','아직 송금 내역이 없어요. 사유는 관리 탭에서 만들 수 있어요.')}
+  </div><div class="sec sec-balance"><p class="sec-l">통장 잔액</p>${fold('bi','통장 잔액','지난달 잔액 ± 이번 달 입출금 + 조정','사유 (예: 이자 입금)','조정 항목 추가',(M>1?'조정 항목이 없어요. 지난달 잔액을 그대로 가져와요.':'아래에서 시작 잔액을 추가해 주세요.'),balOf(M),`<div class="kv"><span>${M>1?(M-1)+'월 잔액 (자동)':'시작 잔액'}</span><b>${n(balOf(M-1))}</b></div>${[['+ 고정 수입(웅)',d.sal],['+ 제로페이 환급',c.zr],['+ 기타 환급',c.or],['− 고정 지출액',c.pay],['− 제로페이 구매',c.zb],['− 기타 지출',c.ob],['− 기타 송금',c.os]].map(([l,v])=>`<div class="kv ${l[0]==='+'?'ci':'co'}"><span>${l}</span><b style="font-weight:500">${n(v)}</b></div>`).join('')}<div class="lk">조정 항목 · 금액 앞에 -를 붙이면 빠져요 (예: -50000)</div>`)}</div></div>`;
  }else if(B==='p'){
   body=ledger('pay','고정비');
  }else if(B==='l'){
