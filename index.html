@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 가계부 v1.13.2 (2026-12-23) -->
+<!-- 가계부 v1.13.3 (2026-12-23) -->
 <html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -146,7 +146,7 @@ const KEY='ledger26';let Y=2026;
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 S=S||{carry:0,wk:30600,we:41800,m:{}};if(S.yr)Y=S.yr;
 const PM0=['현금','카드','계좌이체','제로페이'];S.pm=S.pm||PM0.slice();if(!S.pm.includes('제로페이'))S.pm.push('제로페이');const SR0=['투자액','용돈','경조사'];S.sr=S.sr||SR0.slice();
-let M=Math.min(12,Math.max(1,new Date().getMonth()+1)),T='a',B='y',EDIT=null,EPM=null,O={},ESR=null,YE=false;
+let M=Math.min(12,Math.max(1,new Date().getMonth()+1)),T='a',B='m',EDIT=null,EPM=null,O={},ESR=null,YE=false;
 const TH0={mode:'auto',bg:'',cd:'',ac:'',ho:'',tx:'',font:'Noto Sans KR',z:1};let MG='l';
 const FONTS=[['Noto Sans KR','노토 산스 (기본)'],['Nanum Gothic','나눔고딕'],['Gowun Dodum','고운돋움'],['IBM Plex Sans KR','IBM 플렉스 산스'],['Nanum Myeongjo','나눔명조'],['Jua','주아 (둥글둥글)'],['system','기기 기본 글꼴']];
 const PRE=[['기본','auto',{},['#f2f4f8','#ffffff','#3a49c9']],['라벤더','light',{bg:'#f4f1fb',cd:'#ffffff',ac:'#7a4fd1',ho:'#e0a100'}],['민트','light',{bg:'#edf7f2',cd:'#ffffff',ac:'#1f8a5b',ho:'#d99a00'}],['피치','light',{bg:'#fdf2ec',cd:'#ffffff',ac:'#d9603f',ho:'#c98a00'}],['밤하늘','dark',{bg:'#10131c',cd:'#1b2030',ac:'#8c98ff',ho:'#f0b83a'}],['숲','dark',{bg:'#111915',cd:'#1a2620',ac:'#52d19b',ho:'#f0b83a'}]];
@@ -346,7 +346,7 @@ function dataTab(){const X=S.xs=Object.assign({s:1,p:1,l:1,e:1,k:1,o:1},S.xs||{}
 function togG(id){const a=S.gx=S.gx||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 function togY(id){const a=S.yh=S.yh||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 const ghQ=location.search.length>1;
-const APP_VER='1.13.2',APP_DATE='2026-12-23';
+const APP_VER='1.13.3',APP_DATE='2026-12-23';
 const save=()=>{try{S.ver=APP_VER;localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}ghAfterSave()};
 const blank=()=>({a:0,n:'',d:'',p:''});
 const D=m=>{const x=S.m[m]||(S.m[m]={sal:0,extra:0,liv0:700000,hw:0,he:0,pay:[],liv:[],ex:[],kd:[]});if(x.pi!==2){x.pay=x.pay.filter(e=>e.a||String(e.n||'').trim()||e.p||e.d||e.h||e.fx);x.pi=2}if(!x.xi)x.xi=x.extra?[{n:'',a:x.extra}]:[];if(!x.zi)x.zi=x.zb?[{n:'',a:x.zb}]:[];if(!x.oi)x.oi=x.ob?[{n:'',a:x.ob}]:[];if(!x.bi)x.bi=[];if(!x.ri)x.ri=[];if(!x.si)x.si=x.os?[{r:'',a:x.os}]:[];return x};
