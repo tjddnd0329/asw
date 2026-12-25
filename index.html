@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 가계부 v1.15.0 (2026-12-23) -->
+<!-- 가계부 v1.15.1 (2026-12-23) -->
 <html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -159,12 +159,12 @@ function applyTh(){const t=S.th=Object.assign({},TH0,S.th||{}),r=document.docume
  if(base||t.tx){st.setProperty('--mu','color-mix(in srgb,var(--tx) 62%,var(--cd))');st.setProperty('--ln','color-mix(in srgb,var(--tx) 14%,var(--cd))')}
  if(t.font!=='system'&&t.font!=='Noto Sans KR')loadFont(t.font);document.body.style.fontFamily=(t.font==='system'?'':'"'+t.font+'",')+'system-ui,sans-serif';
  const a=document.getElementById('app');if(a)a.style.zoom=t.z==1?'':t.z}
-function setTh(k,v,live){S.th[k]=v;applyTh();if(!live){save();draw()}}
+function setTh(k,v,live){S.th[k]=v;applyTh();if(!live){save();draw()}else if(live===2)save()}
 function preTh(i){const p=PRE[i];S.th=Object.assign({},S.th,{mode:p[1],bg:'',cd:'',ac:'',ho:'',tx:'',iv:''},p[2]);save();draw()}
 function resetTh(){S.th=Object.assign({},TH0);save();draw();msg('기본 색상과 글씨로 되돌렸어요')}
 const mgBar=()=>`<div class="sub">${[['l','결제·사유'],['c','색상·글씨'],['d','데이터'],['b','백업']].map(([id,l])=>`<button class="${MG===id?'on':''}" onclick="MG='${id}';draw()">${l}</button>`).join('')}</div>`;
 function colors(){const t=S.th,cs=getComputedStyle(document.documentElement),cv=k=>{const v=(t[k]||cs.getPropertyValue('--'+k)).trim();return /^#[0-9a-f]{6}$/i.test(v)?v:/^#[0-9a-f]{3}$/i.test(v)?v.replace(/[0-9a-f]/gi,'$&$&'):'#888888'},
- row=(k,l)=>`<div class="kv"><span>${l}</span><span class="cp">${t[k]?`<button class="x" onclick="setTh('${k}','')" aria-label="${l} 기본값으로" title="기본값으로">↺</button>`:''}<input type="color" value="${cv(k)}" oninput="setTh('${k}',this.value,1)" onchange="setTh('${k}',this.value)" aria-label="${l}"></span></div>`,
+ row=(k,l)=>`<div class="kv"><span>${l}</span><span class="cp">${t[k]?`<button class="x" onclick="setTh('${k}','')" aria-label="${l} 기본값으로" title="기본값으로">↺</button>`:''}<input type="color" value="${cv(k)}" oninput="setTh('${k}',this.value,1)" onchange="this.dataset.c=1;setTh('${k}',this.value,2)" onblur="if(this.dataset.c)setTimeout(draw,50)" aria-label="${l}"></span></div>`,
  sg=(k,a)=>`<span class="seg">${a.map(([v,l])=>`<button class="${t[k]==v?'on':''}" onclick="setTh('${k}',${typeof v==='number'?v:`'${v}'`})" aria-pressed="${t[k]==v}">${l}</button>`).join('')}</span>`,
  cur=PRE.findIndex(p=>p[1]===t.mode&&['bg','cd','ac','ho'].every(k=>(p[2][k]||'')===(t[k]||''))&&!t.tx);
  return `<div class="c"><h2>테마</h2><div class="pre">${PRE.map((p,i)=>{const s=p[3]||[p[2].bg,p[2].cd,p[2].ac];return `<button class="${i===cur?'on':''}" onclick="preTh(${i})"><div class="sw">${s.map(c=>`<i style="background:${c}"></i>`).join('')}</div>${p[0]}</button>`}).join('')}</div>
@@ -346,7 +346,7 @@ function dataTab(){const X=S.xs=Object.assign({s:1,p:1,l:1,e:1,k:1,o:1},S.xs||{}
 function togG(id){const a=S.gx=S.gx||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 function togY(id){const a=S.yh=S.yh||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 const ghQ=location.search.length>1;
-const APP_VER='1.15.0',APP_DATE='2026-12-23';
+const APP_VER='1.15.1',APP_DATE='2026-12-23';
 const save=()=>{try{S.ver=APP_VER;localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}ghAfterSave()};
 const blank=()=>({a:0,n:'',d:'',p:''});
 const D=m=>{const x=S.m[m]||(S.m[m]={sal:0,extra:0,liv0:700000,hw:0,he:0,pay:[],liv:[],ex:[],kd:[]});if(x.pi!==2){x.pay=x.pay.filter(e=>e.a||String(e.n||'').trim()||e.p||e.d||e.h||e.fx);x.pi=2}if(!x.xi)x.xi=x.extra?[{n:'',a:x.extra}]:[];if(!x.zi)x.zi=x.zb?[{n:'',a:x.zb}]:[];if(!x.oi)x.oi=x.ob?[{n:'',a:x.ob}]:[];if(!x.bi)x.bi=[];if(!x.ri)x.ri=[];if(!x.si)x.si=x.os?[{r:'',a:x.os}]:[];return x};
