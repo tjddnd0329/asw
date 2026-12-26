@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 가계부 v1.16.1 (2026-12-26) -->
+<!-- 가계부 v1.16.2 (2026-12-26) -->
 <html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -346,7 +346,7 @@ function dataTab(){const X=S.xs=Object.assign({s:1,p:1,l:1,e:1,k:1,o:1},S.xs||{}
 function togG(id){const a=S.gx=S.gx||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 function togY(id){const a=S.yh=S.yh||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 const ghQ=location.search.length>1;
-const APP_VER='1.16.1',APP_DATE='2026-12-26';
+const APP_VER='1.16.2',APP_DATE='2026-12-26';
 const save=()=>{try{S.ver=APP_VER;localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}ghAfterSave()};
 const blank=()=>({a:0,n:'',d:'',p:''});
 const D=m=>{const x=S.m[m]||(S.m[m]={sal:0,extra:0,liv0:700000,hw:0,he:0,pay:[],liv:[],ex:[],kd:[]});if(x.pi!==2){x.pay=x.pay.filter(e=>e.a||String(e.n||'').trim()||e.p||e.d||e.h||e.fx);x.pi=2}if(!x.xi)x.xi=x.extra?[{n:'',a:x.extra}]:[];if(!x.zi)x.zi=x.zb?[{n:'',a:x.zb}]:[];if(!x.oi)x.oi=x.ob?[{n:'',a:x.ob}]:[];if(!x.bi)x.bi=[];if(!x.ri)x.ri=[];if(!x.si)x.si=x.os?[{r:'',a:x.os}]:[];return x};
@@ -566,14 +566,14 @@ function rvBody(d,s){const r=rvSum(M),act=s.ni+s.mi,rv=d.rv||[],hc=(S.hol||[]).f
   const ho=isHol(ds),cln=!!clD().d[ds],th=Math.round(ev.reduce((s,[e])=>s+(e.x||e.cc?0:+e.h||0),0)*10)/10;g+=`<div class="cd${wd===0?' su':wd===6?' sa':''}${ho?' hd':''}${day===td?' td':''}${cln?' cl':''}" onclick="${CM?`clTog('${ds}')`:HM?`togHol('${ds}')`:`rvOpen(-1,'${ds}')`}"><span class="dn">${ho?'<span class="hl">휴일</span>':''}${th?`<span class="th" title="하루 총 이용시간">${th}</span>`:''}<span class="dd">${day}</span></span>${ev.map(([e,i])=>`<div class="ev${e.x||e.cc?' bx':''}${e.mo?' mo':''}${OV[i]?' ov':''}" onclick="event.stopPropagation();${CM?`clTog('${ds}')`:HM?`togHol('${ds}')`:`rvOpen(${i})`}"><b>${rvLbl(e)}</b>${esc(rvNm(e))||'&nbsp;'}</div>`).join('')}</div>`}
  const tl=(7-(f+dim)%7)%7;for(let i=0;i<tl;i++)g+='<div class="cd e"></div>';
  const nd=rv.map((e,i)=>[e,i]).filter(([e])=>!e.d);
- return `${depCard2(r,s)}
+ return `
  <div class="c K"><div class="h2r"><h2 style="margin:0">${M}월 예약 캘린더</h2><span class="cnav"><button onclick="M=Math.max(1,M-1);draw()" aria-label="이전 달">‹</button><button onclick="M=Math.min(12,M+1);draw()" aria-label="다음 달">›</button><button class="hgb${O.hg?' on':''}" onclick="O.hg=!O.hg;draw()" aria-label="시간대별 그래프" aria-pressed="${!!O.hg}">📊</button><button class="rvadd" onclick="rvOpen(-1)">＋ 예약 추가</button></span></div>${O.hg?hgMonth():''}
  ${ovBan(rv,OV)}<div class="cal7${HM?' hm':''}${CM?' cm':''}">${g}</div>${rv.length?'':'<div style="text-align:center;margin-top:8px"><button class="tg" onclick="seedRVTap(this)"><i>🧪 예약 임시 데이터 넣기</i></button></div>'}
  <div class="h2r" style="margin-top:8px;gap:8px"><span class="lk" style="margin:0;color:${HM?'var(--rd)':'var(--mu)'}">${HM?'휴일로 정할 날짜를 누르세요 · 다시 누르면 해제돼요':'날짜를 누르면 예약 추가, 예약을 누르면 수정·삭제'}</span><button class="tg" style="flex:none" onclick="HM=!HM;CM=false;draw()" aria-pressed="${HM}"><i style="color:var(--rd);font-weight:700">${HM?'완료 ✓':'휴일 설정 ●'}</i></button></div>${hc?`<div class="lk" style="color:var(--mu)">${M}월 휴일 ${hc}일 · 휴일은 휴일 요금으로 계산돼요</div>`:''}${clRow()}
  ${xlBox()}${nd.length?`<h3 style="margin-top:10px">날짜 없는 예약</h3>${nd.map(([e,i])=>`<div class="kv" onclick="rvOpen(${i})" style="cursor:pointer"><span>${esc(rvNm(e))||'예약'}</span><b>${e.h}시간</b></div>`).join('')}`:''}
  ${d.hw||d.he?`<div class="lk" style="color:var(--mu)">이전에 직접 입력한 시간 포함: 평일 ${d.hw||0}h · 주말 ${d.he||0}h</div>`:''}
  <div class="kv" style="margin-top:8px;border-top:1px dashed var(--ln)"><span>요금 설정 <small class="hint">${TN.map((l,w)=>l+' '+n(rv0(w))).join(' · ')}</small></span><button class="tg" onclick="O.fee=!O.fee;draw()" aria-expanded="${!!O.fee}"><i>${O.fee?'접기 ▲':'펼치기 ▼'}</i></button></div>
- ${O.fee?`<div class="ed"><div class="fg hd"><span>구분</span><span>미적용가(시간당)</span><span>쿠폰 할인</span><span>쿠폰 적용가</span></div>${TN.map((l,w)=>`<div class="fg"><span>${l}</span><input inputmode="text" value="${rv0(w)}" onchange="setF('${RK[w]}',this.value)" aria-label="${l} 시간당 요금"><span class="pc2"><input inputmode="decimal" value="${DC(w)}" onchange="setF('${DK[w]}',this.value)" aria-label="${l} 할인율">%</span><b>${n(rate(w))}</b></div>`).join('')}<div class="lk" style="color:var(--mu)">쿠폰을 쓴 예약은 쿠폰 적용가, 안 쓴 예약은 미적용가로 계산돼요 · 휴일은 캘린더의 ‘휴일 설정’으로 정한 날이에요</div>${d.hw||d.he?inp('이전 입력 평일 시간','hw',d.hw)+inp('이전 입력 주말 시간','he',d.he):''}</div>`:''}</div>`}
+ ${O.fee?`<div class="ed"><div class="fg hd"><span>구분</span><span>미적용가(시간당)</span><span>쿠폰 할인</span><span>쿠폰 적용가</span></div>${TN.map((l,w)=>`<div class="fg"><span>${l}</span><input inputmode="text" value="${rv0(w)}" onchange="setF('${RK[w]}',this.value)" aria-label="${l} 시간당 요금"><span class="pc2"><input inputmode="decimal" value="${DC(w)}" onchange="setF('${DK[w]}',this.value)" aria-label="${l} 할인율">%</span><b>${n(rate(w))}</b></div>`).join('')}<div class="lk" style="color:var(--mu)">쿠폰을 쓴 예약은 쿠폰 적용가, 안 쓴 예약은 미적용가로 계산돼요 · 휴일은 캘린더의 ‘휴일 설정’으로 정한 날이에요</div>${d.hw||d.he?inp('이전 입력 평일 시간','hw',d.hw)+inp('이전 입력 주말 시간','he',d.he):''}</div>`:''}</div>${depCard2(r,s)}`}
 let RPI=[],RPU=[],RPR=null,RPS='';
 function rpClear(){RPU.forEach(u=>{try{URL.revokeObjectURL(u)}catch(e){}});RPI=[];RPU=[]}
 function rpPick(el){const f=[...(el.files||[])].filter(x=>/^image\//.test(x.type));el.value='';if(!f.length)return;if(RPI.length+f.length>20)msg('캡처는 한 번에 20장까지 읽을 수 있어요');f.slice(0,Math.max(0,20-RPI.length)).forEach(x=>{RPI.push(x);RPU.push(URL.createObjectURL(x))});draw()}
