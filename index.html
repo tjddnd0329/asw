@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 가계부 v1.16.3 (2026-12-26) -->
+<!-- 가계부 v1.16.4 (2026-12-26) -->
 <html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -346,7 +346,7 @@ function dataTab(){const X=S.xs=Object.assign({s:1,p:1,l:1,e:1,k:1,o:1},S.xs||{}
 function togG(id){const a=S.gx=S.gx||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 function togY(id){const a=S.yh=S.yh||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 const ghQ=location.search.length>1;
-const APP_VER='1.16.3',APP_DATE='2026-12-26';
+const APP_VER='1.16.4',APP_DATE='2026-12-26';
 const save=()=>{try{S.ver=APP_VER;localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}ghAfterSave()};
 const blank=()=>({a:0,n:'',d:'',p:''});
 const D=m=>{const x=S.m[m]||(S.m[m]={sal:0,extra:0,liv0:700000,hw:0,he:0,pay:[],liv:[],ex:[],kd:[]});if(x.pi!==2){x.pay=x.pay.filter(e=>e.a||String(e.n||'').trim()||e.p||e.d||e.h||e.fx);x.pi=2}if(!x.xi)x.xi=x.extra?[{n:'',a:x.extra}]:[];if(!x.zi)x.zi=x.zb?[{n:'',a:x.zb}]:[];if(!x.oi)x.oi=x.ob?[{n:'',a:x.ob}]:[];if(!x.bi)x.bi=[];if(!x.ri)x.ri=[];if(!x.si)x.si=x.os?[{r:'',a:x.os}]:[];return x};
@@ -837,7 +837,7 @@ function kYear(){let rows='';const A={ni:0,no:0,mi:0,mo:0,net:0,h:0,ra:0,dp:0,dn
 function kids(){if(KT==='0')return kBar()+kYear();
  const d=D(M),s=kSum(M);let cum=S.carry;for(let m=1;m<=M;m++)cum+=kidNet(m);
  const sb=`<div class="sub k">${[['r','예약·정산 현황'],['n','네이버 정산·고정 지출'],['m','매대 매출·지출']].map(([id,l])=>`<button class="${KS===id?'on':''}" onclick="KS='${id}';draw()" aria-pressed="${KS===id}">${l}</button>`).join('')}</div>`;
- const head=`<div class="c K"><div class="h2r" style="margin-bottom:8px;gap:8px"><h2 style="margin:0">${M}월 꿀잼키즈룸</h2><button class="tg" onclick="O.kh=!O.kh;draw()" aria-expanded="${!!O.kh}"><i>${O.kh?'설명 접기 ▲':'설명 ▼'}</i></button></div><div class="ks3"><div><small>매출</small><b class="ci">${n(s.ni+s.mi)}</b></div><div><small>지출</small><b class="co">${n(s.no+s.mo)}</b></div><div><small>순이익</small><b class="${cls(s.net)}">${n(s.net)}</b></div></div>${O.kh?`<div class="lk" style="color:var(--mu)">매출 = 네이버 정산 ${n(s.ni)} + 매대 ${n(s.mi)}<br>지출 = 고정 지출 ${n(s.no)} + 매대 ${n(s.mo)}<br>누적 순이익(~${M}월) ${n(cum)} · 순이익은 가계부 ‘고정 수입(쩡, 꿀잼)’으로 자동 전달돼요</div>`:''}</div>`;
+ const head=`<div class="tiles">${tile('t-in','↙','매출',n(s.ni+s.mi))}${tile('t-out','↗','지출',n(s.no+s.mo))}${tile(s.net<0?'t-out':'t-sv','●','순이익',n(s.net))}${tile('t-bk','▣','누적 순이익 (~'+M+'월)',n(cum))}</div><div class="sym"><button class="tg" onclick="O.kh=!O.kh;draw()" aria-expanded="${!!O.kh}"><i>${O.kh?'설명 접기 ▲':'설명 ▼'}</i></button></div>${O.kh?`<div class="lk" style="color:var(--mu);margin:0 2px 8px">매출 = 네이버 정산 ${n(s.ni)} + 매대 ${n(s.mi)}<br>지출 = 고정 지출 ${n(s.no)} + 매대 ${n(s.mo)}<br>누적 순이익(~${M}월) ${n(cum)} · 순이익은 가계부 ‘고정 수입(쩡, 꿀잼)’으로 자동 전달돼요</div>`:''}`;
  let body;
  if(KS==='r'){body=rvBody(d,s)}
  else{const ch=KS==='m'?'매대':'네이버',I=KS==='m'?s.mi:s.ni,O=KS==='m'?s.mo:s.no,cnt=d.kd.filter(e=>(e.c==='매대'?'매대':'네이버')===ch).length,il=KS==='m'?'매대 매출':'네이버 정산',ol=KS==='m'?'매대 지출':'고정 지출';
