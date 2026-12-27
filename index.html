@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 가계부 v1.16.5 (2026-12-26) -->
+<!-- 가계부 v1.16.6 (2026-12-27) -->
 <html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -346,7 +346,7 @@ function dataTab(){const X=S.xs=Object.assign({s:1,p:1,l:1,e:1,k:1,o:1},S.xs||{}
 function togG(id){const a=S.gx=S.gx||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 function togY(id){const a=S.yh=S.yh||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 const ghQ=location.search.length>1;
-const APP_VER='1.16.5',APP_DATE='2026-12-26';
+const APP_VER='1.16.6',APP_DATE='2026-12-27';
 const save=()=>{try{S.ver=APP_VER;localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}ghAfterSave()};
 const blank=()=>({a:0,n:'',d:'',p:''});
 const D=m=>{const x=S.m[m]||(S.m[m]={sal:0,extra:0,liv0:700000,hw:0,he:0,pay:[],liv:[],ex:[],kd:[]});if(x.pi!==2){x.pay=x.pay.filter(e=>e.a||String(e.n||'').trim()||e.p||e.d||e.h||e.fx);x.pi=2}if(!x.xi)x.xi=x.extra?[{n:'',a:x.extra}]:[];if(!x.zi)x.zi=x.zb?[{n:'',a:x.zb}]:[];if(!x.oi)x.oi=x.ob?[{n:'',a:x.ob}]:[];if(!x.bi)x.bi=[];if(!x.ri)x.ri=[];if(!x.si)x.si=x.os?[{r:'',a:x.os}]:[];return x};
@@ -484,7 +484,7 @@ const PHL='';
 function addLine(){const a=D(M).pay;a.push(blank());EDIT={k:'pay',i:a.length-1,m:M};save();draw()}
 function books(){
  const c=calc(M),d=c.d;
- const subs=[['y','’'+String(Y).slice(2)+' 종합'],['m','월 종합'],['p','고정비'],['l','환급'],['x','추가 지출']];
+ const subs=[['y','’'+String(Y).slice(2)+' 종합'],['m','월 종합'],['p','고정비'],['x','추가 지출'],['l','환급']];
  const bar=`<div class="sub">${subs.map(([id,l])=>`<button class="${B===id?'on':''}" onclick="B='${id}';draw()">${l}</button>`).join('')}</div>`;
  let body='';
  if(B==='y'){
