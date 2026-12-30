@@ -346,7 +346,7 @@ function dataTab(){const X=S.xs=Object.assign({s:1,p:1,l:1,e:1,k:1,o:1},S.xs||{}
 function togG(id){const a=S.gx=S.gx||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 function togY(id){const a=S.yh=S.yh||[],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);save();draw()}
 const ghQ=location.search.length>1;
-const APP_VER='1.16.7',APP_DATE='2026-12-30';
+const APP_VER='1.16.8',APP_DATE='2026-12-30';
 const save=()=>{try{S.ver=APP_VER;localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}ghAfterSave()};
 const blank=()=>({a:0,n:'',d:'',p:''});
 const D=m=>{const x=S.m[m]||(S.m[m]={sal:0,extra:0,liv0:700000,hw:0,he:0,pay:[],liv:[],ex:[],kd:[]});if(x.pi!==2){x.pay=x.pay.filter(e=>e.a||String(e.n||'').trim()||e.p||e.d||e.h||e.fx);x.pi=2}if(!x.xi)x.xi=x.extra?[{n:'',a:x.extra}]:[];if(!x.zi)x.zi=x.zb?[{n:'',a:x.zb}]:[];if(!x.oi)x.oi=x.ob?[{n:'',a:x.ob}]:[];if(!x.bi)x.bi=[];if(!x.ri)x.ri=[];if(!x.si)x.si=x.os?[{r:'',a:x.os}]:[];return x};
@@ -780,14 +780,14 @@ function rvModal(){if(!RVE)return '';const ed=RVE.i>=0,e=ed?(D(RVE.m).rv||[])[RV
  let s0='10:00',e0='12:00';if(e){if(e.s&&e.e){s0=e.s;e0=e.e}else{const st=Math.min(rvT(s0)+Math.round(e.h*60),23*60+50);e0=pd(Math.floor(st/60))+':'+pd(st%60)}}
  const hS=(id,v,en)=>`<select id="${id}h" onchange="rvPrev()" aria-label="시">${[...Array(24)].map((_,i)=>en?i+1:i).map(h=>`<option value="${pd(h)}"${pd(h)===v.slice(0,2)?' selected':''}>${hL(h)}</option>`).join('')}</select>`,
   mS=(id,v)=>{const mm=v.slice(0,2)==='24'?'00':v.slice(3,5),L=v.slice(0,2)==='24'?['00']:['00','30'];if(!L.includes(mm)){L.push(mm);L.sort()}return `<select id="${id}m" onchange="rvPrev()" aria-label="분">${L.map(x=>`<option value="${x}"${x===mm?' selected':''}>${x}분</option>`).join('')}</select>`},
-  fv=String(e?(e.wa&&e.d?dayT(e.d):+e.w||0):dayT(RVE.ds)),xr=e?[(e.st||rvAutoDone(e))&&['상태',(e.st?esc(e.st)+' ':'')+(rvAutoDone(e)?'<span class="tag" style="margin-left:0">자동 완료</span>':'')],e.ph&&['전화번호',esc(/^\d{4}$/.test(e.ph)?'******'+e.ph:e.ph)],e.rl!=null&&['실결제금액',n(e.rl)],e.ref&&['환불금액','−'+n(e.ref)],e.fee&&['취소 수수료',n(e.fee)],e.am!=null&&['매출 (실결제 − 환불)','<b>'+n(e.am)+'</b>']].filter(Boolean):[],xl=!!(e&&e.src==='xl'&&e.am!=null),xm=`<h3 class="ml" style="margin-top:16px">메모 <small class="hint">선택 · 수정 가능</small></h3><input id="rvn" class="wi" value="${qa(e?e.n||'':'')}" placeholder="예: 4인, 생일파티">`+(e&&e.src==='xl'?`<input type="checkbox" id="rvx" hidden${e.x?' checked':''}>`:`<label class="kv ck" style="margin-top:10px"><span>손님 예약이 아니에요 <small class="hint">청소·휴무 등 · 매출 0원</small></span><input type="checkbox" id="rvx"${e&&e.x?' checked':''} onchange="rvPrev()"></label>`)+`<label class="kv ck mo"><span>매대·외부 예약 <small class="hint">네이버 매출·예상 정산에서 제외 · 시간·건수엔 포함</small></span><input type="checkbox" id="rvmo"${e&&e.mo?' checked':''}></label>`+(e&&e.src==='xl'?rvXlEd(e):(xr.length?`<div class="ed" style="margin-top:8px">${xr.map(([l,v])=>`<div class="kv"><span>${l}</span><span>${v}</span></div>`).join('')}</div>`:'')+'<div class="fprev" id="rvp"></div>'),fo=(v,l)=>`<option value="${v}"${v===fv?' selected':''}>${l}</option>`;
+  fv=String(e?(e.wa&&e.d?dayT(e.d):+e.w||0):dayT(RVE.ds)),xr=e?[(e.st||rvAutoDone(e))&&['상태',(e.st?esc(e.st)+' ':'')+(rvAutoDone(e)?'<span class="tag" style="margin-left:0">자동 완료</span>':'')],e.ph&&['전화번호',esc(/^\d{4}$/.test(e.ph)?'******'+e.ph:e.ph)],e.rl!=null&&['실결제금액',n(e.rl)],e.ref&&['환불금액','−'+n(e.ref)],e.fee&&['취소 수수료',n(e.fee)],e.am!=null&&['매출 (실결제 − 환불)','<b>'+n(e.am)+'</b>']].filter(Boolean):[],xl=!!(e&&rvIsEd(e)&&e.am!=null),xm=`<h3 class="ml" style="margin-top:16px">메모 <small class="hint">선택 · 수정 가능</small></h3><input id="rvn" class="wi" value="${qa(e?e.n||'':'')}" placeholder="예: 4인, 생일파티">`+(e&&rvIsEd(e)?`<input type="checkbox" id="rvx" hidden${e.x?' checked':''}>`:`<label class="kv ck" style="margin-top:10px"><span>손님 예약이 아니에요 <small class="hint">청소·휴무 등 · 매출 0원</small></span><input type="checkbox" id="rvx"${e&&e.x?' checked':''} onchange="rvPrev()"></label>`)+`<label class="kv ck mo"><span>매대·외부 예약 <small class="hint">네이버 매출·예상 정산에서 제외 · 시간·건수엔 포함</small></span><input type="checkbox" id="rvmo"${e&&e.mo?' checked':''}></label>`+(e&&rvIsEd(e)?rvXlEd(e):(xr.length?`<div class="ed" style="margin-top:8px">${xr.map(([l,v])=>`<div class="kv"><span>${l}</span><span>${v}</span></div>`).join('')}</div>`:'')+'<div class="fprev" id="rvp"></div>'),fo=(v,l)=>`<option value="${v}"${v===fv?' selected':''}>${l}</option>`;
  return `<div class="mdl" onclick="if(event.target===this)rvClose()"><div class="mdb K" role="dialog" aria-modal="true" aria-label="${ed?'예약 수정':'예약 추가'}">
  <div class="h2r" style="border-bottom:1px solid var(--ln);padding-bottom:10px;margin-bottom:4px"><h2 style="margin:0">${ed?'예약 수정':'예약 추가'}</h2><button class="mx" onclick="rvClose()" aria-label="닫기">✕</button></div>
  <div id="rvdl">${rvDL(e?e.d:RVE.ds,s0,e0)}</div>
  <h3 class="ml">날짜</h3><div onchange="rvPrev()" oninput="rvPrev()">${dateField('rvd',e?e.d:RVE.ds)}</div>
  <h3 class="ml">이용 시간</h3><div class="tmr">${hS('rvs',s0)}${mS('rvs',s0)}<span>~</span>${hS('rve',e0,1)}${mS('rve',e0)}</div><div class="lk" style="color:var(--mu)">밤 10시는 ‘오후 10시’ · 끝나는 시간 ‘자정 0시’는 그날 밤 12시예요</div><div class="ovw" id="rvov" style="display:none"></div>
  <h3 class="ml">예약자 <small class="hint">선택</small></h3><input id="rvnm" class="wi" value="${qa(e?e.nm||'':'')}" placeholder="이름">
- <div${e&&e.src==='xl'?' style="display:none"':''}><h3 class="ml">요금(시간당) <small class="hint">날짜에 맞춰 자동 선택</small></h3><select id="rvw" hidden${e&&!e.wa?' data-m="1"':''}>${TN.map((l,w)=>fo(String(w),l+' 요금')).join('')}</select><div class="fsg" role="group" aria-label="요금 선택">${TN.map((l,w)=>`<button type="button" data-w="${w}" class="${String(w)===fv?'on':''}" onclick="rvW(${w})"><b>${l}</b><small>${n(rv0(w))}</small></button>`).join('')}</div>
+ <div${e&&rvIsEd(e)?' style="display:none"':''}><h3 class="ml">요금(시간당) <small class="hint">날짜에 맞춰 자동 선택</small></h3><select id="rvw" hidden${e&&!e.wa?' data-m="1"':''}>${TN.map((l,w)=>fo(String(w),l+' 요금')).join('')}</select><div class="fsg" role="group" aria-label="요금 선택">${TN.map((l,w)=>`<button type="button" data-w="${w}" class="${String(w)===fv?'on':''}" onclick="rvW(${w})"><b>${l}</b><small>${n(rv0(w))}</small></button>`).join('')}</div>
  <label class="kv ck"><span>쿠폰 사용 <small class="hint">쿠폰 적용가로 계산</small></span><input type="checkbox" id="rvc"${e&&e.cp?' checked':''} onchange="rvPrev()"></label><div class="kv"><span>쿠폰 할인율 <small class="hint">비우면 요금 설정 값</small></span><input id="rvcp" inputmode="decimal" value="${e&&e.cpp!=null?e.cpp:''}" placeholder="%" oninput="rvPrev()" style="width:80px;text-align:right"></div></div>
  ${ed?'':`<h3 class="ml">예약 반복</h3><select id="rvr" class="wi" onchange="rvPrev()"><option value="1">반복 안함</option><option value="4">매주 같은 요일 · 4번</option><option value="8">매주 같은 요일 · 8번</option><option value="12">매주 같은 요일 · 12번</option></select>`}
  ${xm}
@@ -798,7 +798,7 @@ function rvPrev(){rvMid();if($('#rvsd'))rvXlPrev();const p=$('#rvp');if(!p)retur
  const dl=$('#rvdl');if(dl)dl.innerHTML=rvDL(ds,s,en);
  const sb=$('#rvsv');if(sb&&sb.dataset.ok){delete sb.dataset.ok;sb.textContent=sb.dataset.t;sb.style.background='';sb.style.color=''}
  if(!(h>0)){p.innerHTML='<span class="neg">종료 시간이 시작 시간보다 늦어야 해요</span>';return}
- const ce=RVE&&RVE.i>=0?(D(RVE.m).rv||[])[RVE.i]:null;if(ce&&ce.src==='xl'){p.textContent=hr(h)+'시간';return}
+ const ce=RVE&&RVE.i>=0?(D(RVE.m).rv||[])[RVE.i]:null;if(ce&&rvIsEd(ce)){p.textContent=hr(h)+'시간';return}
  if($('#rvx').checked){p.textContent=hr(h)+'시간 · 손님 예약 아님 (매출 0원)';return}
  const w=+fw,cp=$('#rvc').checked,cv=$('#rvcp').value.trim(),pp=cp?(cv!==''&&!isNaN(+cv)?Math.min(100,Math.max(0,+cv)):DC(w)):0;p.innerHTML=`${hr(h)}시간 · ${TN[w]} · ${cp?'쿠폰 적용가':'미적용가'} <b>${n(h*rv0(w)*(1-pp/100))}</b>${cp?' (할인 '+pp+'%)':''}${rp>1?' × '+rp+'번':''}`}
 function rvW(w){const s=$('#rvw');s.value=String(w);s.dataset.m=1;rvPrev()}
@@ -808,7 +808,7 @@ function rvSave(el){rvMid();const g=id=>$('#'+id).value,x=$('#rvx').checked,ds=p
  const fw=g('rvw'),rp=$('#rvr')?+g('rvr'):1,b={s,e:en,h:hr(h),nm:g('rvnm').trim(),n:g('rvn').trim(),x:x?1:0,wa:+fw===dayT(ds)?1:0,cp:$('#rvc').checked?1:0,cpp:(v=>v===''||isNaN(+v)?null:Math.min(100,Math.max(0,+v)))(g('rvcp').trim())},ed=RVE.i>=0;
  const q2=ds.split('-');let cf=[];for(let k=0;k<rp;k++){const dt=new Date(Y,+q2[1]-1,+q2[2]+7*k);if(dt.getFullYear()!==Y)break;const dd=Y+'-'+pd(dt.getMonth()+1)+'-'+pd(dt.getDate());cf=cf.concat(rvConf(dd,s,en,RVE.m,ed?RVE.i:-1).map(x=>(k?fmtD(dd)+' ':'')+rvLbl(x)+' '+(rvNm(x)||'예약')))}
  if(cf.length&&!(el&&el.dataset.ok)){if(el){el.dataset.ok=1;el.textContent='⚠ 겹쳐도 저장하려면 한 번 더 누르세요';el.style.background='var(--rd)';el.style.color='#fff'}return msg('시간이 겹쳐요: '+cf.slice(0,3).join(', ')+(cf.length>3?' 외 '+(cf.length-3)+'건':''))}
- const XL=ed&&(D(RVE.m).rv[RVE.i]||{}).src==='xl'?rvXlRead():null;if(XL===false)return;
+ const XL=ed&&rvIsEd(D(RVE.m).rv[RVE.i])?rvXlRead():null;if(XL===false)return;
  const old=ed?D(RVE.m).rv.splice(RVE.i,1)[0]:null;if(old)['am','rl','ref','ph','cc','cd','fee','st','src','cp','cpp','no','mo','fn','so'].forEach(k=>{if(old[k]!=null)b[k]=old[k]});
  if($('#rvmo')){if($('#rvmo').checked)b.mo=1;else delete b.mo}
  if(XL){b.st=XL.st;b.cc=XL.cc;b.ref=XL.ref;b.cp=XL.cp;if(XL.rl!=null){b.rl=XL.rl;b.am=XL.rl-XL.ref}else{delete b.rl;delete b.am}if(XL.cc&&XL.cd!==undefined){if(XL.cd)b.cd=XL.cd;else delete b.cd}
@@ -1490,6 +1490,7 @@ function rvDL(ds,s,en){if(!ds||+ds.slice(0,4)!==Y)return '';const m=+ds.slice(5,
 
 /* ===== 조기 이용완료 정산 ===== */
 const TODAY=()=>{const d=new Date();return d.getFullYear()+'-'+pd(d.getMonth()+1)+'-'+pd(d.getDate())};
+const rvIsEd=e=>!!(e&&(e.src==='xl'||e.src==='gongjipsa'));
 const rvAutoDone=e=>!!(e&&e.d&&!e.x&&!e.cc&&!/취소/.test(e.st||'')&&!/완료/.test(e.st||'')&&TODAY()>=stl(e.d,2));
 function stlOf(e){if(e.so)return{s:e.so,k:'so'};if(e.cc)return{s:stl(e.cd||e.d,1),k:''};if(e.fn&&e.fn<=e.d)return{s:stl(e.fn,1),k:'ea'};return{s:stl(e.d,2),k:''}}
 function draw(){applyTh();const t=(id,l,c)=>`<button class="${T===id?'on '+c:''}" onclick="T='${id}';draw()">${l}</button>`;
